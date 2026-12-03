@@ -100,7 +100,8 @@ Run all of these on the branch, after the last commit:
 A red check → fix it on the branch and run them all again; the fix changes the code, never the check
 (`foundational-refactoring-rules.md`). The same check red again after a second attempt → *A fix that does
 not hold*. A check outside the plan's `Done when` that
-was already red on the default branch is named as such and left alone.
+was already red on the default branch is named as such and left alone. One this branch brought out, with its cause outside
+what the ticket may change → *A red check the branch did not cause*.
 
 **The one fact.** For a structural ticket that renames, moves or deletes something that can be referred to
 from outside the seam — by a string, configuration, a container, serialisation, reflection, another
@@ -149,6 +150,21 @@ was tried and where it fails, then asks how to go on. The ticket waits until a h
 report names the branch and the comment.
 
 The run's checks stay what they were: nothing is deleted, loosened or ignored to turn them green.
+
+## A red check the branch did not cause
+
+From step 4 or CI (`opening-a-merge-request.md`, step 4). The branch is on the default branch's tip — else CI's red
+is a stale base (`updating-the-base.md`) — and the cause lies where the ticket may not change: code or configuration
+the branch does not touch, or that the ticket keeps out of scope. The branch stays as it is:
+
+- **Timing or a service** (passed elsewhere, or a service refused) → run the check once more.
+- **In the repository** (code, an analyser's finding, CI configuration) → file a ticket for it, as `filing-a-ticket.md`
+  says for a proposal without a Stage, and add it to this ticket's blockers (**Blocked by**). Once it is merged, a
+  base update brings the branch back.
+- **Outside the repository** (a service, a secret, the runner, an account) → an open question on the merge request.
+
+The merge request stays a draft, its comment and the closing report naming the check, the cause, and the ticket or
+question it waits for.
 
 ## The review's comments
 

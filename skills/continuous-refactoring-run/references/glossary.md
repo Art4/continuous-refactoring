@@ -48,6 +48,10 @@ _Avoid_: bookkeeping, open list, state file
 The forge reviewable that delivers a completed candidate. Skills always use this term; conversation with the human uses the forge's native word (pull request on GitHub, merge request on GitLab).
 _Avoid_: PR (in skills), delivery (as a second name for the same artifact)
 
+**Waiting**:
+Held until something outside the suite's own work happens. A **ticket** waits while its newest open question has no answer after it. A **merge request** waits — the **Driver**'s verdict for it — when its red check comes from a cause the branch did not create: until the ticket filed for that cause is merged, or the human answers the question on it. A waiting merge request stays a draft and gets no rework.
+_Avoid_: stuck, on hold
+
 **Issue tracker**:
 Where a project's tickets live — described, not named: the **tracker file** says how an agent reaches it, and its `## Refactoring operations` section holds the **Refactoring operations**. May be a different system than the **forge**.
 _Avoid_: native-label tracker (the suite no longer sorts trackers by name or by label support)
