@@ -1,7 +1,7 @@
 # 03 — A red check the merge request did not cause
 
 Type: task
-Status: open
+Status: done
 Blocked by: —
 
 **What was seen**
@@ -33,3 +33,14 @@ known.
 - When an open question on a merge request counts as settled: by the human only, or also when its cause is gone.
 
 ## Comments
+
+> **2026-12-03:** Decided with the maintainer:
+> - **Who acts:** the run. At *The forge's checks* it files a ticket for the cause, adds it to its own ticket's
+>   blockers, and leaves the merge request a draft with a comment. The Driver's review returns the new verdict
+>   **waiting**, no rework. Once the blocker is merged, the existing stale-base rule brings the merge request back
+>   through a base update.
+> - **Ticket or question:** a cause in the repository that refactoring or tooling work can change (code, analyser
+>   findings, CI configuration) → ticket; a cause outside it (external service, secret, runner, account) → open
+>   question on the merge request; a timing- or service-dependent failure is re-run once first.
+> - **When a question is settled:** by the human only. A merge request with an unanswered question is never
+>   mergeable, even when its checks turn green.
