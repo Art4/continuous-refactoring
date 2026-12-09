@@ -74,7 +74,7 @@ subagents of its own, and a subagent cannot start any.
    reviewer: in scope of its ticket, behaviour kept, checks green (run them where there is no CI), the description
    says why the change is safe. A red check is a request for changes, unless the run left it waiting
    (`../continuous-refactoring-run/references/implement-point.md`, *A red check the branch did not cause*) and the
-   review agrees: then **waiting**. A question the human has not answered rules out mergeable.
+   review agrees: then **waiting**. So is one with a question the human has not answered, however green its checks.
 4. **Verdict.**
    - **Mergeable** → mark it ready on the forge (`gh pr ready <n>`, `glab mr update <n> --ready`, or the forge's
      own command). With `review only`, comment that it is mergeable, and leave the merge to the human. With `merge`,
@@ -83,7 +83,7 @@ subagents of its own, and a subagent cannot start any.
      with a run that names the ticket. Rework has no cadence. After two reworks without a mergeable result, the same
      comment says so and asks the human.
    - **Ask the human** → post the question on the merge request.
-   - **Waiting** → no rework.
+   - **Waiting** → no rework and no new question; the comment names what it waits for.
 
    Anything but mergeable keeps it a draft, or makes a ready one a draft, its comment saying why
    (`../continuous-refactoring-run/references/opening-a-merge-request.md`, *Draft and ready*).
