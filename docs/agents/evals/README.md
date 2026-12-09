@@ -31,6 +31,8 @@ has the line and that each path exists; which files belong on it is the author's
 | `d12-a-conflict-after-a-human-merge` | the Driver | walk-through |
 | `d13-a-draft-left-behind` | the Driver | walk-through |
 | `d14-the-human-holds-a-draft` | the Driver | walk-through |
+| `d15-a-red-check-the-branch-did-not-cause` | the Driver | walk-through |
+| `d16-a-question-then-green-checks` | the Driver | walk-through |
 | `r1-opener-seen` | a run | walk-through |
 | `r2-opener-after-rejection` | a run | walk-through |
 | `r3-a-security-plan-picks-its-tool` | a run | walk-through |

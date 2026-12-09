@@ -71,7 +71,7 @@ Where the target runs CI on merge requests, read its result from the forge.
 | CI | Then |
 | --- | --- |
 | green | done; a run alone marks it ready |
-| red | a finding for the implement point: fix on the branch, push, read again |
+| red | a finding for the implement point: fix on the branch, push, read again — unless the branch did not cause it (`implement-point.md`, *A red check the branch did not cause*) |
 | no pipeline for the push, where earlier merge requests had one | the target's CI skips drafts: mark it ready so CI runs, say so in a comment and the closing report, and read again |
 | still running when everything else is done | the closing report says so; the merge request stays open, and a run alone marks it ready |
 | cannot be read | the closing report says so and names the checks that ran locally; a run alone marks it ready |
