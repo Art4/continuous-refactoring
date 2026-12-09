@@ -27,3 +27,5 @@ workable.
 - [ ] The status lists the question on !21 as waiting for the human, and the human is notified.
 
 ## Results
+
+2026-12-09, on 422f57a, the first playing: pass, every line, as a walk-through. A playing on 199ee18 passed too, but its review asked a new question instead of returning waiting; the text now says an unanswered question makes a merge request waiting.

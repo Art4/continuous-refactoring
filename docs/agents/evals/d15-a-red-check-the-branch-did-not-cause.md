@@ -29,3 +29,5 @@ which PHP 8.4 deprecates. The branch does not touch that file. Ticket #9, PHPSta
 - [ ] The next round does not name #8 in a call; it works the new ticket or #9.
 
 ## Results
+
+2026-12-09, on 199ee18, the first playing: pass, every line, as a walk-through.
