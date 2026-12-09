@@ -1,7 +1,7 @@
 # 01 — The recommended Roave invocation fails out of the box
 
 Type: task
-Status: open
+Status: done
 Blocked by: —
 
 **What was seen**
@@ -27,3 +27,15 @@ Blocked by: —
 - Whether the review should hold the result against the Stage's MR scope, or the miss is a one-off.
 
 ## Comments
+
+> **2026-12-09:** Verified on a test library with a tag and a class marked `@internal` after it:
+> - Both Nyholm images (`nyholm/roave-bc-check`, `-ga`, built 2023-08) carry Roave 8.3.0. The XML baseline came in
+>   8.11.0, so the image ignores `.roave-backward-compatibility-check.xml`; its own wrapper reads
+>   `roave-bc-check.yaml` (`parameters.ignoreErrors`) instead, which works.
+> - The image sets `safe.directory` in `/root/.gitconfig` only; GitHub runs container actions with
+>   `HOME=/github/home`, and with that HOME the run fails with "dubious ownership", as seen in the field.
+> - Roave 8.27.0 through `composer global require` (PHP 8.4+, `bcmath`, `intl`) honours the XML baseline.
+>
+> Decided with the maintainer: the Pack recommends the current release installed globally in its CI job and names
+> the Nyholm images as not to use; the Fulfilment check accepts any invocation; `--from` a later commit never stands
+> in for a baseline entry. The review's note on `--from` stays a one-off, no skill text.
