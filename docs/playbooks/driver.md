@@ -15,7 +15,7 @@ It starts without asking, and says back in one sentence what it took. Everything
 | Setting | Default | You can say |
 |---|---|---|
 | Merge | `review only`: it comments, and you merge | `merge` |
-| End | five rounds | a number of rounds, of merged merge requests, a time, "until nothing is workable" |
+| End | five rounds | a number of rounds, of merged merge requests, a time, "until nothing is workable", a goal ("until PHP 7.4 to 8.5 is supported") |
 | Cadence | 30 minutes between rounds | another duration, "no pause" |
 | Call | none: each run makes its own Track choice, Investigation included | a Track ("Guardrails"), a restriction ("only the Rector tools") |
 | Log | none | a file your repository ignores, one line per round. The log is for you; the Driver reads its state from the tracker |
@@ -58,7 +58,7 @@ It tells you about each as it happens, through whatever notification your enviro
 - **Done:** a run finds nothing workable, and nothing waits.
 - **Paused:** a run finds nothing workable but tickets wait, are in review or are blocked; or, with `review only`, more than three merge requests are open. It lists what each needs. Call again once you have dealt with them.
 - **Something broke:** a run failed, the working tree is not clean after a run, a merge did not land, or two runs in a row ended without a merge request and without a new waiting ticket.
-- **Your end:** by default the fifth round.
+- **Your end:** by default the fifth round. A goal ends once nothing toward it is left but merge requests the review finds mergeable; with `review only` you merge them, and the closing message lists them.
 
 ## Who starts it
 

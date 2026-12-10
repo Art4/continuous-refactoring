@@ -19,4 +19,4 @@ consumed library, and pursuing a goal no Stage leads to.
 - (done) `issues/03-red-check-caused-outside-the-mr.md` — the Driver's review has no rule for a red check the merge request
   did not cause, and settled its own open question
 - `issues/04-candidate-mark-on-new-tickets.md` — tickets filed after the Candidate operation appeared lack its mark
-- `issues/05-goal-as-driver-end.md` — a content goal as the Driver's End works but is not in its settings
+- (done) `issues/05-goal-as-driver-end.md` — a content goal as the Driver's End works but is not in its settings

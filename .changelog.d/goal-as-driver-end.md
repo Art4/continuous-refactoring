@@ -1,0 +1,1 @@
+The Driver takes a goal as its End, such as "until the library supports PHP 7.4 through 8.5": every run works toward it, filing the next step as a ticket where no open ticket leads there, and the Driver ends once nothing toward the goal is left but merge requests it found mergeable, listing those for you to merge. A single run takes a goal in its call too.

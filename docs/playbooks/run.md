@@ -29,6 +29,7 @@ Say what you want in your own words after the command. The suite says back in on
 | a Track — "work on Guardrails" | that Track, whatever the suite would have recommended; the run ends when that Track has nothing to work on |
 | a ticket — "ticket 42" | exactly that ticket: the run looks at no other ticket, reconcile included, and ends if it turns out not to need work |
 | a restriction — "only the Rector tools" | scan, filing and selection stay within it |
+| a goal — "until PHP 7.4 to 8.5 is supported" | like a restriction to what leads there; where no open ticket leads further, the run files the next step as a ticket and works it, and once only merge requests in review are left, it ends and says so |
 | "scan again" | the Track is scanned although it was scanned before |
 | a Pack of your own — "a Pack of its own for Deptrac" | no worklist and no Track choice: the suite builds the [Pack](own-tool.md), checks it, and ends with one merge request |
 | a tool on request — "set up Semgrep" | that tool is scanned and proposed, though the suite never offers it unasked; "scan including the tools on request" judges all of them |

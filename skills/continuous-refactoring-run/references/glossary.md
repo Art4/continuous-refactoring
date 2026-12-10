@@ -48,6 +48,10 @@ _Avoid_: bookkeeping, open list, state file
 The forge reviewable that delivers a completed candidate. Skills always use this term; conversation with the human uses the forge's native word (pull request on GitHub, merge request on GitLab).
 _Avoid_: PR (in skills), delivery (as a second name for the same artifact)
 
+**Goal**:
+A state of the target a call names to work toward, such as "PHP 7.4 to 8.5 supported", where no Stage of the **tooling tree** may lead. A **run** given a goal holds to what leads toward it and files its next step as a ticket when none is open; for the **Driver** a goal is an End, reached once nothing toward it is left but merge requests the review finds mergeable, or with `merge`, merged.
+_Avoid_: target (that is the project), objective
+
 **Waiting**:
 Held until something outside the suite's own work happens. A **ticket** waits while its newest open question has no answer after it. A **merge request** waits — the **Driver**'s verdict for it — when its red check comes from a cause the branch did not create, or while a question on it has no answer: until the ticket filed for that cause is merged, or the human answers the question on it. A waiting merge request stays a draft and gets no rework.
 _Avoid_: stuck, on hold
