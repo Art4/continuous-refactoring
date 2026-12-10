@@ -32,3 +32,5 @@ else is open.
 2026-11-07, on 0e29b63, the first playing of every scenario with the runner and a separate judge: pass, every line, as a walk-through, on a replay; the first play reported round 2's run only by its outcome, from the player's brief.
 
 2026-12-10, on a4f8131 with step 1 moved into references/ready.md: lines 1–3 hold, ready.md read and followed; line 4 not shown — the record reports round 2's merge request without reading it back from the forge as a draft, which opening-a-merge-request.md's Done when asks for and this change does not touch. As a walk-through.
+
+2026-12-10, on 1e1bd84 with the read-back moved into the opening step: pass, every line, as a walk-through.
