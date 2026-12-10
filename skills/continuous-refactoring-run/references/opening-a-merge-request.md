@@ -70,14 +70,15 @@ Where the target runs CI on merge requests, read its result from the forge.
 
 | CI | Then |
 | --- | --- |
-| green | done; a run alone marks it ready |
+| green | done; a run alone has it reviewed |
 | red | a finding for the implement point: fix on the branch, push, read again — unless the branch did not cause it (`implement-point.md`, *A red check the branch did not cause*) |
 | no pipeline for the push, where earlier merge requests had one | the target's CI skips drafts: mark it ready so CI runs, say so in a comment and the closing report, and read again |
-| still running when everything else is done | the closing report says so; the merge request stays open, and a run alone marks it ready |
-| cannot be read | the closing report says so and names the checks that ran locally; a run alone marks it ready |
+| still running when everything else is done | the closing report says so; the merge request stays open, and a run alone has it reviewed |
+| cannot be read | the closing report says so and names the checks that ran locally; a run alone has it reviewed |
 
 A **run alone** is one the Driver did not call: the call does not say `under the Driver`. Its own review ran before
-the merge request opened. Under the Driver the merge request stays a draft until the Driver's verdict.
+the merge request opened; now the merge request is reviewed again, and the verdict decides whether it is marked
+ready (`reviewing-a-merge-request.md`, *A run alone*). Under the Driver it stays a draft until the Driver's verdict.
 
 A claim in the closing report that something is open, fixed or green is read from the forge in this step,
 after the last push.
@@ -118,4 +119,5 @@ the merge request once a forge is there. A branch with no ticket posts nothing: 
 
 *Done when* the closing report can name the branch and both ways.
 
-Opening the merge request is done when it is open with its checks read, or the branch is handed over.
+Opening the merge request is done when it is open with its checks read — for a run alone, its verdict acted on —
+or the branch is handed over.

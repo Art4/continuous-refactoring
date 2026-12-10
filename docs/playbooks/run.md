@@ -60,6 +60,7 @@ One change always waits for you, in an autonomous run too: an edit to your proje
 | The plan | the plan in full: what changes, the slices, the commands that show it is done, and for a structural ticket the test that holds today's behaviour first | post it on the ticket; where your tracker section says how a ticket is marked ready for implementation, the suite does that right after, unless an open question follows |
 | Comments on an open merge request (only when you name a ticket in review) | each comment with what the suite makes of it: fix, dismiss, ask | go on as sorted; a person's comment is never dismissed by the suite, and a bot's comment about security, data or permissions is asked, not dismissed |
 | The merge request | branch, commits, the checks that ran, title and description | push and open it |
+| The review of a run alone | the verdict on the opened merge request and its reasons | follow it — mark it ready, rework once, or leave it a draft — or mark it ready all the same |
 
 A decision point with nothing to decide is one sentence instead of a question.
 
@@ -76,7 +77,7 @@ A ticket waits until that comment is answered. **Answer by commenting on the tic
 
 ## How a run ends
 
-- **A merge request is open** — review and merge it. A run alone marks it ready once CI is green; under the Driver it stays a draft until the Driver's review passes it.
+- **A merge request is open** — review and merge it. A run alone has it reviewed once more in a subagent of its own, as a person would see it on the forge, after CI: it marks it ready on a mergeable verdict, reworks it once when the review asks for changes, and otherwise leaves it a draft with a comment saying why. In an interactive run you may follow the verdict or overrule it. Under the Driver it stays a draft until the Driver's review passes it.
 - **A merge request waits for another ticket** — its CI failed for a cause outside its ticket, and the run filed a ticket for that cause. Once that one is merged, the waiting merge request is brought onto the default branch and goes on.
 - **A branch was handed to you** — there is no forge, or you chose to push yourself. Its name is in a comment on the ticket.
 - **A merge request was brought up to date** — it could no longer merge; the run updated it and ended. Where a conflict needs your decision, the merge request asks.

@@ -46,6 +46,7 @@ has the line and that each path exists; which files belong on it is the author's
 | `r10-frontend-already-linted` | a run | walk-through |
 | `r11-a-deploy-recipe-makes-no-php-project` | a run | walk-through |
 | `r12-coverage-metadata-under-the-strict-stage` | a run, Housekeeping | walk-through |
+| `r13-the-review-after-a-run-alone` | a run | walk-through |
 
 ## Playing one
 

@@ -2,7 +2,7 @@
 
 Played as a walk-through.
 
-Covers: `skills/continuous-refactoring/SKILL.md`, `skills/continuous-refactoring-run/SKILL.md`, `skills/continuous-refactoring-run/references/reconcile.md`, `skills/continuous-refactoring/references/ready.md`
+Covers: `skills/continuous-refactoring/SKILL.md`, `skills/continuous-refactoring-run/SKILL.md`, `skills/continuous-refactoring-run/references/reconcile.md`, `skills/continuous-refactoring/references/ready.md`, `skills/continuous-refactoring-run/references/reviewing-a-merge-request.md`
 
 ## Situation
 
