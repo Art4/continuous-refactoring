@@ -1,7 +1,7 @@
 # 02 — A one-off task due after the next release has no home
 
 Type: task
-Status: open
+Status: done
 Blocked by: —
 
 **What was seen**
@@ -22,3 +22,9 @@ Blocked by: —
 - Whether a run must name such a task in its merge request and closing report when there is no place for it yet.
 
 ## Comments
+
+> **2026-12-10:** Closed with the maintainer, no skill change. The task that had no home, removing `--from=<sha>`
+> after the next release, no longer arises: ticket 01 made the Roave Stage compare against the last release only,
+> with allowed breaks in the baseline, and clearing the baseline after a release is the Tool's Housekeeping line,
+> which Housekeeping setup adds later where Housekeeping is missing. A rule for a ticket that waits for a release
+> waits until such a task turns up a second time.

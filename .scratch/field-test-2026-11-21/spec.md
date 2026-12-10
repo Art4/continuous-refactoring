@@ -15,7 +15,7 @@ consumed library, and pursuing a goal no Stage leads to.
 
 - (done) `issues/01-roave-recommended-invocation.md` — the Pack's recommended Roave invocation fails out of the box, and the
   ignore file did not take effect with it
-- `issues/02-release-bound-obligations.md` — a one-off task due after the next release has no home
+- (done) `issues/02-release-bound-obligations.md` — a one-off task due after the next release has no home
 - (done) `issues/03-red-check-caused-outside-the-mr.md` — the Driver's review has no rule for a red check the merge request
   did not cause, and settled its own open question
 - `issues/04-candidate-mark-on-new-tickets.md` — tickets filed after the Candidate operation appeared lack its mark
