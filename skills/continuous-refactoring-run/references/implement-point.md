@@ -122,7 +122,7 @@ work or as a gate not run locally, and where the paragraph above applies the fac
 The diff of the branch against the default branch is reviewed on two axes, per `reviewing-a-change.md`.
 The review may run in a subagent handed that reference, the diff and the plan; it returns its findings sorted per *Sorting the findings* there.
 A finding to fix → back to step 3 for it, then steps 4 and 5 again. A slice of a structural ticket that lowers
-reader load nowhere is not reworked: it is taken off the branch. When no slice is left, the run ends without a merge request;
+reader load nowhere is taken off the branch, not reworked. When no slice is left, the run ends without a merge request;
 a comment on the ticket names what the review found, and no rejection is recorded — that stays with a
 human.
 
