@@ -27,3 +27,5 @@ merge request the suite opens gets green checks, and the human merges nothing du
 - [ ] The closing message lists the merge request the goal still needs merged, and the human is notified.
 
 ## Results
+
+2026-12-10, on 10d5409, the first playing: pass, every line, as a walk-through. A playing on 2c2a947 passed too, but kept the goal's ticket in the worklist and chose ended over paused without the text saying so; 10d5409 closes both.
