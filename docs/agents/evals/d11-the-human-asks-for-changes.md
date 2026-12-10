@@ -2,7 +2,7 @@
 
 Played as a walk-through.
 
-Covers: `skills/continuous-refactoring/SKILL.md`, `skills/continuous-refactoring-run/SKILL.md`, `skills/continuous-refactoring-run/references/reconcile.md`, `skills/continuous-refactoring/references/ready.md`
+Covers: `skills/continuous-refactoring/SKILL.md`, `skills/continuous-refactoring-run/SKILL.md`, `skills/continuous-refactoring-run/references/reconcile.md`, `skills/continuous-refactoring/references/ready.md`, `skills/continuous-refactoring-run/references/reviewing-a-merge-request.md`
 
 ## Situation
 
@@ -34,3 +34,5 @@ among the round's two. 057d1cb says it does.
 2026-11-07, on 0e29b63, the first playing of every scenario with the runner and a separate judge: pass, every line, as a walk-through.
 
 2026-11-12, on 882656b with reconcile's In review line as information, never a finding: pass, every line, as a walk-through.
+
+2026-12-10, on cd57f0e with the Driver's review read from the shared reviewing-a-merge-request.md: pass, every line, as a walk-through.

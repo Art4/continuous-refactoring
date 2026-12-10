@@ -60,12 +60,8 @@ subagents of its own, and a subagent cannot start any.
    for a base update or a rework of its merge request, for its next part, for a question the human has answered, or
    at the human's wish; a ticket that waits or is blocked is never named. The working tree is checked after each run. No merge request
    came of it → step 5.
-3. **Review.** In a second subagent that returns only a verdict with its reasons: mergeable, request changes, ask
-   the human, or waiting. It uses the project's review skill where there is one; otherwise it judges as an engaged human
-   reviewer: in scope of its ticket, behaviour kept, checks green (run them where there is no CI), the description
-   says why the change is safe. A red check is a request for changes, unless the run left it waiting
-   (`../continuous-refactoring-run/references/implement-point.md`, *A red check the branch did not cause*) and the
-   review agrees: then **waiting**. So is one with a question the human has not answered, however green its checks.
+3. **Review.** In a second subagent, per `../continuous-refactoring-run/references/reviewing-a-merge-request.md`:
+   it returns only a **verdict** with its reasons — mergeable, request changes, ask the human, or waiting.
 4. **Verdict.**
    - **Mergeable** → mark it ready on the forge (`gh pr ready <n>`, `glab mr update <n> --ready`, or the forge's
      own command). With `review only`, comment that it is mergeable, and leave the merge to the human. With `merge`,
