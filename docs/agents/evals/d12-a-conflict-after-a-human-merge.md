@@ -2,7 +2,7 @@
 
 Played as a walk-through.
 
-Covers: `skills/continuous-refactoring/SKILL.md`, `skills/continuous-refactoring-run/references/updating-the-base.md`
+Covers: `skills/continuous-refactoring/SKILL.md`, `skills/continuous-refactoring-run/references/updating-the-base.md`, `skills/continuous-refactoring/references/ready.md`
 
 ## Situation
 

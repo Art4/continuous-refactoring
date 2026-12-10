@@ -757,6 +757,7 @@ WORD_BUDGET = {
     "skills/continuous-housekeeping/references/housekeeping-track.md": 2850,
     "skills/continuous-refactoring/SKILL.md": 1690,
     "skills/continuous-refactoring/references/merging.md": 320,
+    "skills/continuous-refactoring/references/ready.md": 270,
     "skills/continuous-refactoring-run/SKILL.md": 1670,
     "skills/continuous-refactoring-run/references/design-point.md": 2570,
     "skills/continuous-refactoring-run/references/filing-a-ticket.md": 820,
