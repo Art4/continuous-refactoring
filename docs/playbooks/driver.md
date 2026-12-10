@@ -58,7 +58,7 @@ It tells you about each as it happens, through whatever notification your enviro
 - **Done:** a run finds nothing workable, and nothing waits.
 - **Paused:** a run finds nothing workable but tickets wait, are in review or are blocked; or, with `review only`, more than three merge requests are open. It lists what each needs. Call again once you have dealt with them.
 - **Something broke:** a run failed, the working tree is not clean after a run, a merge did not land, or two runs in a row ended without a merge request and without a new waiting ticket.
-- **Your end:** by default the fifth round. A goal ends once nothing toward it is left but merge requests the review finds mergeable; with `review only` you merge them, and the closing message lists them.
+- **Your end:** by default the fifth round. A goal ends right after the review once nothing toward it is left but merge requests the review finds mergeable; with `review only` you merge them, and the closing message lists them.
 
 ## Who starts it
 

@@ -23,8 +23,8 @@ The Driver starts without asking. It reads the call's free text, and says back i
 | Log | none | a file the repository ignores: one line per round with the ticket, merge request, verdict and what waits |
 
 A goal goes to every run with the Call. It is reached when a run reports nothing left toward it but merge requests
-in review and the review finds each mergeable; with `merge`, once they are merged. Then the Driver ends with
-**ended**, not **paused**.
+in review, and each is ready and mergeable on the forge after step 4 — this round's verdict or an earlier one;
+with `merge`, once they are merged. Then the Driver ends with **ended**, not **paused**, without another round.
 
 "Do it yourself" changes nothing: the Driver's runs are autonomous anyway. A call for one run alone, for a named
 ticket alone, or for a Pack of the project's own is no Driver's work: invoke `continuous-refactoring-run` in this
@@ -67,7 +67,8 @@ subagents of its own, and a subagent cannot start any.
    > Invoke the continuous-refactoring-run skill with the call `<the Call and the goal, if any> do it yourself, under the Driver`
    > and follow it to its end. Then return its Status and Next lines verbatim, the ticket worked, the merge request URL if any, whether
    > the run ended because nothing was workable, every open ticket it found with its state (workable, waiting, in
-   > review, blocked) and for a waiting one what it waits for, and the wording of any change it wants in `AGENTS.md`.
+   > review, blocked) and for a waiting one what it waits for, under a goal whether anything toward it is left
+   > beyond merge requests in review, and the wording of any change it wants in `AGENTS.md`.
 
    A run's Next line is a report for the human, not an instruction to the Driver. The call names a ticket only
    for a base update or a rework of its merge request, for its next part, for a question the human has answered, or

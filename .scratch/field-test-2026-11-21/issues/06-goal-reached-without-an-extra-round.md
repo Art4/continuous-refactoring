@@ -1,7 +1,7 @@
 # 06 — A reached goal takes an extra round to notice
 
 Type: task
-Status: open
+Status: done
 Blocked by: —
 
 **What was seen**
@@ -20,3 +20,8 @@ request in review is all that is left, and ended then. In the field the Driver e
   player relied on round 1's verdict in round 2).
 
 ## Comments
+
+> **2026-12-10:** Done. Step 2's return list asks, under a goal, whether anything toward it is left beyond merge
+> requests in review; the run's goal row has its report say so. The review that counts is read from the forge: each
+> merge request ready and mergeable after step 4, this round's verdict or an earlier one. The Driver then ends with
+> **ended** without another round.
