@@ -20,5 +20,5 @@ consumed library, and pursuing a goal no Stage leads to.
   did not cause, and settled its own open question
 - `issues/04-candidate-mark-on-new-tickets.md` — tickets filed after the Candidate operation appeared lack its mark
 - (done) `issues/05-goal-as-driver-end.md` — a content goal as the Driver's End works but is not in its settings
-- `issues/06-goal-reached-without-an-extra-round.md` — a reached goal takes an extra round to notice, since the run
+- (done) `issues/06-goal-reached-without-an-extra-round.md` — a reached goal takes an extra round to notice, since the run
   does not report what is left toward it
