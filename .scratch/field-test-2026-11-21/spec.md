@@ -1,6 +1,6 @@
 # field-test-2026-11-21
 
-**Status:** open — five candidates filed on 2026-11-21, to be gone through with the maintainer one by one
+**Status:** open — five candidates filed on 2026-11-21 and gone through with the maintainer; 04 parked, 06 a follow-up of 05
 
 What a watched Driver run on a real target showed on 2026-11-21: a PHP library, consumed by other projects, on GitHub,
 with a BC promise added by the maintainer during the run. The Driver ran with `review only` and a content goal as its
@@ -20,3 +20,5 @@ consumed library, and pursuing a goal no Stage leads to.
   did not cause, and settled its own open question
 - `issues/04-candidate-mark-on-new-tickets.md` — tickets filed after the Candidate operation appeared lack its mark
 - (done) `issues/05-goal-as-driver-end.md` — a content goal as the Driver's End works but is not in its settings
+- `issues/06-goal-reached-without-an-extra-round.md` — a reached goal takes an extra round to notice, since the run
+  does not report what is left toward it
