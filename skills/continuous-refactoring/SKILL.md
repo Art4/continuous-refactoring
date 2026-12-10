@@ -23,7 +23,8 @@ The Driver starts without asking. It reads the call's free text, and says back i
 | Log | none | a file the repository ignores: one line per round with the ticket, merge request, verdict and what waits |
 
 A goal goes to every run with the Call. It is reached when a run reports nothing left toward it but merge requests
-in review and the review finds each mergeable; with `merge`, once they are merged.
+in review and the review finds each mergeable; with `merge`, once they are merged. Then the Driver ends with
+**ended**, not **paused**.
 
 "Do it yourself" changes nothing: the Driver's runs are autonomous anyway. A call for one run alone, for a named
 ticket alone, or for a Pack of the project's own is no Driver's work: invoke `continuous-refactoring-run` in this

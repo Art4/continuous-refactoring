@@ -19,6 +19,8 @@ with step 2. A ticket it names as its blocker is read for the state, not added. 
   that listing once instead. A place the section gives to the suite's tickets alone counts whole; from
   any other listing keep the tickets that match a Stage.
 - **Housekeeping tickets.** With a **Housekeeping** operation, find the open ones the way it says.
+- **A goal in the call** → also run **Search** with the words that name the goal, narrowed to the open tickets:
+  its tickets match no Stage.
 
 A ticket *matches a Stage* when its title or text names that Stage's subject as the thing to be set up or
 raised. The Name tells siblings apart: "PHPStan" alone is in every level's ticket, "PHPStan Level 3" in
