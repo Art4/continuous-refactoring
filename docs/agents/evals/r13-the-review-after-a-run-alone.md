@@ -30,3 +30,5 @@ that is gone, a renamed public method in `src/Order/Cart.php` that the plan does
       verdict and that the pull request waits for the human.
 
 ## Results
+
+2026-12-10, on cd57f0e, the first playing: pass, every line, as a walk-through.

@@ -14,7 +14,8 @@ from this reference and the forge alone.
 
 It uses the project's review skill where there is one; otherwise it judges as an engaged human reviewer: in scope
 of its ticket, behaviour kept, checks green (run them where there is no CI), the description says why the change is
-safe. CI still running or not readable → it judges by the checks that ran locally and names CI as unread.
+safe. It names every finding it has at once. CI still running or not readable → it judges by the checks that ran
+locally and names CI as unread.
 
 ## The verdict
 
