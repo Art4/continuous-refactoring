@@ -17,10 +17,13 @@ The Driver starts without asking. It reads the call's free text, and says back i
 | Setting | Default | The call can say |
 | --- | --- | --- |
 | Merge | `review only` | `merge` |
-| End | five rounds | a number of rounds, of merged merge requests, a time, or "until nothing is workable" |
+| End | five rounds | a number of rounds, of merged merge requests, a time, "until nothing is workable", or a **goal** |
 | Cadence | 30 minutes | another duration, or "no pause" |
 | Call | none: each run makes its own Track choice | a Track or a restriction, handed to every run |
 | Log | none | a file the repository ignores: one line per round with the ticket, merge request, verdict and what waits |
+
+A goal goes to every run with the Call. It is reached when a run reports nothing left toward it but merge requests
+in review and the review finds each mergeable; with `merge`, once they are merged.
 
 "Do it yourself" changes nothing: the Driver's runs are autonomous anyway. A call for one run alone, for a named
 ticket alone, or for a Pack of the project's own is no Driver's work: invoke `continuous-refactoring-run` in this
@@ -60,7 +63,7 @@ subagents of its own, and a subagent cannot start any.
    these takes it up, and no call names its ticket.
 2. **Run.** In a subagent of its own, and wait for its result:
 
-   > Invoke the continuous-refactoring-run skill with the call `<the Call, if any> do it yourself, under the Driver`
+   > Invoke the continuous-refactoring-run skill with the call `<the Call and the goal, if any> do it yourself, under the Driver`
    > and follow it to its end. Then return its Status and Next lines verbatim, the ticket worked, the merge request URL if any, whether
    > the run ended because nothing was workable, every open ticket it found with its state (workable, waiting, in
    > review, blocked) and for a waiting one what it waits for, and the wording of any change it wants in `AGENTS.md`.
@@ -116,7 +119,7 @@ the last round.
 | A run finds nothing workable, and tickets wait, are in review or are blocked | **paused**: each with what it needs, and how to go on: answer it, then call again |
 | A run failed, the tree is not clean, a merge did not land, or two runs in a row ended without a merge request and without a new waiting ticket | **broken**: what it saw |
 | `review only`, and more than three merge requests open | **paused**: the open merge requests, waiting for the human |
-| The End is reached | **ended**: what the rounds delivered, and what waits |
+| The End is reached | **ended**: what the rounds delivered, and what waits — for a goal, the merge requests it still needs merged |
 
 Before **done**, **paused** or **ended**, step 1's base updates run once more, so what waits for the human can merge;
 **broken** skips them. A stop skips the cadence, and the next run with it. Setting no new wake-up does not end a timer: the Driver ends
