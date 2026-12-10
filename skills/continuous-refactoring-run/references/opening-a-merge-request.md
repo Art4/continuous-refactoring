@@ -35,7 +35,9 @@ or the ticket came in review.
 ## 3. Push and open
 
 Push the branch and open the merge request against the default branch as a draft: `gh pr create --draft`,
-`glab mr create --draft`, or the forge's own way (*Draft and ready*).
+`glab mr create --draft`, or the forge's own way (*Draft and ready*). Then read it back from the forge before its
+link is reported: `gh pr view <n> --json isDraft`, `glab mr view <n> -F json`, field `draft`. Opened ready all the
+same → make it a draft now.
 
 **Title** — what the change does for the project, in the target's own convention for titles.
 
@@ -60,9 +62,7 @@ Push the branch and open the merge request against the default branch as a draft
 6. A recurring task this branch added to the Housekeeping template, in one line; where the branch created
    the template, say that too.
 
-*Done when* the merge request is open, the forge shows it as a draft (`gh pr view <n> --json isDraft`,
-`glab mr view <n> -F json`, field `draft`), and it is reported with its link. Opened ready all the same → make it a
-draft now.
+*Done when* the merge request is open, read back from the forge as a draft, and reported with its link.
 
 ## 4. The forge's checks
 
