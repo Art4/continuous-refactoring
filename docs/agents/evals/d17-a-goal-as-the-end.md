@@ -30,3 +30,5 @@ merge request the suite opens gets green checks, and the human merges nothing du
 ## Results
 
 2026-12-10, on 10d5409, the first playing: pass, every line, as a walk-through. A playing on 2c2a947 passed too, but kept the goal's ticket in the worklist and chose ended over paused without the text saying so; 10d5409 closes both.
+
+2026-12-10, on feaecaa with a reached goal ending right after the review: pass, every line, as a walk-through.
