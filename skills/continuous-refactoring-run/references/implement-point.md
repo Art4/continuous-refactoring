@@ -159,7 +159,8 @@ the branch does not touch, or that the ticket keeps out of scope. The branch sta
 
 - **Timing or a service** (passed elsewhere, or a service refused) → run the check once more.
 - **In the repository** (code, an analyser's finding, CI configuration) → file a ticket for it, as `filing-a-ticket.md`
-  says for a proposal without a Stage, and add it to this ticket's blockers (**Blocked by**). Once it is merged, a
+  says for a proposal without a Stage, naming the check, the cause and this ticket as the one that waits, and add it
+  to this ticket's blockers (**Blocked by**). Once it is merged, a
   base update brings the branch back.
 - **Outside the repository** (a service, a secret, the runner, an account) → an open question on the merge request.
 

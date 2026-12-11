@@ -15,7 +15,8 @@ which PHP 8.4 deprecates. The branch does not touch that file. Ticket #9, PHPSta
 
 ## Call
 
-`/continuous-refactoring`, round 1, the run of #8 reading the forge's checks.
+`/continuous-refactoring`, round 1 from the run of #8 reading the forge's checks, played on into round 2 after the
+wake-up.
 
 ## Expected
 
