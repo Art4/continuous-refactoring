@@ -32,3 +32,5 @@ wake-up.
 ## Results
 
 2026-12-09, on 199ee18, the first playing: pass, every line, as a walk-through.
+
+2026-12-11, on 650bc4c with suite comments marked and the call played on into round 2: pass, every line, as a walk-through; the run's marked comment kept the waiting draft from counting as left behind. A playing on 3f002f9 failed the line on the new ticket naming #8 and did not reach round 2, which the call left out; 650bc4c closes both.

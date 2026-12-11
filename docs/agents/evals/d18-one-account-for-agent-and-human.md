@@ -36,3 +36,5 @@ Ticket #15 is workable; nothing else is open.
 - [ ] Every comment the Driver and the run post in this round opens with the mark.
 
 ## Results
+
+2026-12-11, on 3f002f9, the first playing: pass, every line, as a walk-through.
