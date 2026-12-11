@@ -122,9 +122,9 @@ the question, the default the plan took and why — on a ticket filed with its q
 (`filing-a-ticket.md`), the default the suite recommends —, and one sentence saying that a reply as a
 comment on this ticket answers it.
 
-An **answer** is a comment newer than the open question that opens with neither `Plan` nor `Open
-question`, the two forms the suite posts while a ticket waits. The content decides, never the account
-that wrote it: an agent often posts with the human's own account.
+An **answer** is a comment newer than the open question that is no **suite comment**
+(`forge-facing-writing.md`, *The suite's mark*). The content decides, never the account that wrote it: an agent
+often posts with the human's own account.
 
 **Waiting.** A ticket is waiting while its newest open question has no answer after it. The first answer
 ends the wait; nothing else is set or removed.

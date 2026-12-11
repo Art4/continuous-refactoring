@@ -170,7 +170,9 @@ question it waits for.
 
 A ticket that comes with its merge request brings the comments on it. They are not all findings. Read them
 with the tool the target's **Merge requests** operation names; where it cannot read them, the closing
-report says so and the run goes on with what it can see. The author type on the forge tells a bot from a
+report says so and the run goes on with what it can see. A **suite comment** (`forge-facing-writing.md`, *The
+suite's mark*) is the suite's own earlier note, such as a verdict: weighed like a finding of its own review, and
+dismissed with its reason where it no longer holds. Of the others, the author type on the forge tells a bot from a
 person; when unsure, a comment counts as a person's.
 
 - **A person's comment** is fixed or answered in its thread, and asked about when it is unclear. The suite

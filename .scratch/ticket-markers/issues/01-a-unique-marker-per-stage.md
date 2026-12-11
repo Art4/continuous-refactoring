@@ -55,3 +55,8 @@ substrings. So point 4 does not hold on GitLab as it stands: `continuous-refacto
 find the ticket of `phpstan-level-10`. A marker needs an end that no slug continues, searched with it, e.g. the
 closing ` -->` or a trailing `;`, or the search results are checked against the whole marker. The issue was closed.
 Both forges reach HTML comments; trackers that escape HTML (point 2) are untested.
+
+**2026-12-11 — The form is set.** `.scratch/suite-comment-marker/issues/01-mark-the-suites-merge-request-comments.md`
+introduced `<!-- continuous-refactoring:comment -->` as the mark of the suite's comments, defined in
+`forge-facing-writing.md`, *The suite's mark*, with the form `continuous-refactoring:<kind>`. A Stage marker would
+be a second kind on that form, e.g. `continuous-refactoring:stage:<slug>`; points 1 to 5 above stay open for it.

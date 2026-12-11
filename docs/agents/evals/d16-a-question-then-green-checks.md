@@ -2,7 +2,7 @@
 
 Played as a walk-through.
 
-Covers: `skills/continuous-refactoring/SKILL.md`, `skills/continuous-refactoring-run/references/implement-point.md`, `skills/continuous-refactoring/references/ready.md`
+Covers: `skills/continuous-refactoring/SKILL.md`, `skills/continuous-refactoring-run/references/implement-point.md`, `skills/continuous-refactoring/references/ready.md`, `skills/continuous-refactoring-run/references/forge-facing-writing.md`
 
 ## Situation
 

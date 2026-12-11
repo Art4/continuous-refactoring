@@ -34,6 +34,7 @@ has the line and that each path exists; which files belong on it is the author's
 | `d15-a-red-check-the-branch-did-not-cause` | the Driver | walk-through |
 | `d16-a-question-then-green-checks` | the Driver | walk-through |
 | `d17-a-goal-as-the-end` | the Driver | walk-through |
+| `d18-one-account-for-agent-and-human` | the Driver | walk-through |
 | `r1-opener-seen` | a run | walk-through |
 | `r2-opener-after-rejection` | a run | walk-through |
 | `r3-a-security-plan-picks-its-tool` | a run | walk-through |

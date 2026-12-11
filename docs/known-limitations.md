@@ -135,14 +135,17 @@ markup of ticket texts are your project's conventions. The suite follows what yo
 your contribution guide say and asks for little of it during onboarding. A convention those files don't state is
 one a run won't follow.
 
-## An agent's comment on a waiting ticket counts as your answer
+## Another agent's comment counts as yours
 
-A ticket with an open question waits until a comment follows that is neither the suite's plan nor
-another of its questions. Who wrote it does not count, because agents often post with your own
-account: the suite cannot tell your reply from an agent's comment, and reads either as the answer.
+The suite marks every comment it posts with a hidden first line, `<!-- continuous-refactoring:comment -->`, and
+treats every comment without it as yours, whoever's account wrote it — agents often post with your own. A comment
+from an agent outside the suite carries no mark: on a ticket with an open question it ends the wait as your answer,
+and on a merge request it counts as a person's comment the suite never dismisses. Comments the suite posted before
+it marked them count as yours too. On a tracker that shows HTML as text, such as Redmine or Jira, the mark is
+visible.
 
-**What to do:** an agent that drives runs for you ([Driver](playbooks/driver.md)) — or reviews them — leaves waiting tickets alone and
-asks you somewhere else.
+**What to do:** an agent that works beside the suite leaves waiting tickets and the suite's merge requests alone,
+and asks you somewhere else.
 
 ## A run inside a subagent does every step in its own context
 

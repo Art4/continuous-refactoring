@@ -100,7 +100,7 @@ does. A forge without drafts, or **Merge requests** `none`, skips all of this.
 changes, the question, the work that is going on. A base update leaves draft or ready as it found it.
 
 **Whose draft.** A draft is the suite's when it opened the merge request as a draft and it was never ready since, or
-when the newest change to draft came with a comment of the suite saying why. Any other draft is the human's
+when the newest change to draft came with a suite comment saying why. Any other draft is the human's
 **hold**: the suite leaves that merge request alone — no review, no rework, no base update — until the human marks
 it ready or comments on it. The forge's timeline shows the changes (GitHub
 `gh api repos/{owner}/{repo}/issues/<n>/timeline`, entries `convert_to_draft` and `ready_for_review`; GitLab the

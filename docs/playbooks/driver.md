@@ -51,7 +51,7 @@ The Driver never answers an open question itself, and it goes on with the next t
 | A mergeable merge request, with `review only` | a comment on the merge request | merge it, or ask for changes there: the next round reworks it |
 | A change a run wants in your `AGENTS.md` | the Driver's message, with the wording | make it yourself, or not |
 
-It tells you about each as it happens, through whatever notification your environment has, and writes one status line after every round. It leaves comments on waiting tickets alone: any comment there would count as your answer.
+It tells you about each as it happens, through whatever notification your environment has, and writes one status line after every round. It posts nothing on a waiting ticket: the answer is yours. Every comment it posts carries a hidden mark, so a comment without one is read as yours, even under your own account ([known limitations](../known-limitations.md)).
 
 ## How it ends
 

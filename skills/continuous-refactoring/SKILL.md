@@ -84,7 +84,7 @@ subagents of its own, and a subagent cannot start any.
    *Stops*: they hold before the cadence, not after it.
 
 Forge text follows `../continuous-refactoring-run/references/forge-facing-writing.md`. An open question stays the
-human's, and a waiting ticket gets no comment: any comment there would count as the human's answer.
+human's: the Driver never answers it, and posts nothing on a waiting ticket.
 
 ## Between rounds
 
