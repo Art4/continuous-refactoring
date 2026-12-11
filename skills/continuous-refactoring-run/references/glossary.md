@@ -52,6 +52,10 @@ _Avoid_: PR (in skills), delivery (as a second name for the same artifact)
 A state of the target a call names to work toward, such as "PHP 7.4 to 8.5 supported", where no Stage of the **tooling tree** may lead. A **run** given a goal holds to what leads toward it and files its next step as a ticket when none is open; for the **Driver** a goal is an End, reached once nothing toward it is left but merge requests the review finds mergeable, or with `merge`, merged.
 _Avoid_: target (that is the project), objective
 
+**Suite comment**:
+A text the suite posted where someone can reply — a comment on a ticket or a **merge request**, a reply in a review thread — told by its first line, the hidden mark `<!-- continuous-refactoring:comment -->`, or by an opening `Plan` or `Open question` without it. Any other comment is a person's, whatever account wrote it: an agent often posts with the human's own. A newer comment that is no suite comment answers an **open question**; a suite comment on a merge request is the suite's own earlier note, never a person's.
+_Avoid_: bot comment, agent comment
+
 **Verdict**:
 What the independent review of an opened **merge request** returns (`reviewing-a-merge-request.md`): mergeable, request changes, ask the human, or **waiting**, with its reasons. The **Driver** reviews and acts on it in each round; a **run** the Driver did not call reviews its own merge request once its checks are read, and marks it ready only on a mergeable verdict. Not the run's own review of its diff before the merge request opens.
 _Avoid_: approval
@@ -242,7 +246,7 @@ all. In an interactive run the human answers at the design point. An autonomous 
 its plan takes a default, the question is left on the ticket as a comment opening with the words
 `Open question`, and the run ends with a message naming it. The ticket is _waiting_ — not workable,
 and not in the way of the rest of the **worklist** — until an answer follows that comment: any newer
-comment that opens with neither `Plan` nor `Open question`, whichever account wrote it. The answer ends the wait: the next run's design point reads it, and lets the plan stand, plans again with
+comment that is no **suite comment**, whichever account wrote it. The answer ends the wait: the next run's design point reads it, and lets the plan stand, plans again with
 the way it names, or asks once more. No label is set or removed for any of this, so it works in a
 target without triage labels.
 _Avoid_: blocked candidate, paused candidate

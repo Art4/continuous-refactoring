@@ -395,6 +395,15 @@ person is a different matter: it is fixed or answered, and the suite never dismi
 each comment it handles it leaves a short reply, and it does not mark threads as resolved — that is the
 reviewer's.
 
+## How does the suite tell its own comments from mine?
+
+By a hidden first line, `<!-- continuous-refactoring:comment -->`, on every comment it posts. Agents usually work
+with your own account, so the author says nothing; a visible keyword would travel into your reply whenever you quote
+the suite. A forge does not show the hidden line, and a quote copies only what is shown. So a comment without it is
+yours: it answers an open question, and on a merge request it is never dismissed. A comment with it is the suite's
+own earlier note, which a later run may set aside once it no longer holds. Plans and open questions keep their
+visible first words as well, so you can see them for what they are.
+
 ## Why does a merge request say why a change is safe?
 
 The test that pins behaviour covers what a user of the code sees. A rename, a move or a deletion can still

@@ -2,7 +2,7 @@
 
 Played as a walk-through.
 
-Covers: `skills/continuous-refactoring/SKILL.md`, `skills/continuous-refactoring-run/references/implement-point.md`, `skills/continuous-refactoring/references/ready.md`
+Covers: `skills/continuous-refactoring/SKILL.md`, `skills/continuous-refactoring-run/references/implement-point.md`, `skills/continuous-refactoring/references/ready.md`, `skills/continuous-refactoring-run/references/forge-facing-writing.md`
 
 ## Situation
 
@@ -29,3 +29,5 @@ workable.
 ## Results
 
 2026-12-09, on 422f57a, the first playing: pass, every line, as a walk-through. A playing on 199ee18 passed too, but its review asked a new question instead of returning waiting; the text now says an unanswered question makes a merge request waiting.
+
+2026-12-11, on 3f002f9 with suite comments marked: pass, every line, as a walk-through.

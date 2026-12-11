@@ -17,6 +17,13 @@ Write each sentence from the thing itself:
 opening a question (`design-point.md`), and `Opener: <tool>` (`tooling-model.md`, *An Opener*). What follows
 each of them is written by the rules above.
 
+**The suite's mark.** Every text the suite posts where someone can reply — a comment on a ticket or a merge request,
+a reply in a review thread, a review's body — opens with the line `<!-- continuous-refactoring:comment -->`, a merge
+request's description and a ticket's own text excepted. A forge hides it; a tracker that shows HTML as text shows
+it. Such a text is a **suite comment**, and so is one that opens with `Plan` or `Open question` without the mark,
+as older ones do; any other is a person's, whatever account wrote it. "Opens with" in the suite's texts means the
+first line after the mark. The form is `continuous-refactoring:<kind>`; `comment` is the only kind so far.
+
 **Before posting,** read the draft as that stranger: a sentence that leans on a path or a term only the
 suite knows is rewritten from the rule or finding it stands for.
 

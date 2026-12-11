@@ -2,7 +2,7 @@
 
 Played as a walk-through.
 
-Covers: `skills/continuous-refactoring/SKILL.md`, `skills/continuous-refactoring-run/references/implement-point.md`, `skills/continuous-refactoring-run/references/opening-a-merge-request.md`
+Covers: `skills/continuous-refactoring/SKILL.md`, `skills/continuous-refactoring-run/references/implement-point.md`, `skills/continuous-refactoring-run/references/opening-a-merge-request.md`, `skills/continuous-refactoring-run/references/forge-facing-writing.md`
 
 ## Situation
 
@@ -15,7 +15,8 @@ which PHP 8.4 deprecates. The branch does not touch that file. Ticket #9, PHPSta
 
 ## Call
 
-`/continuous-refactoring`, round 1, the run of #8 reading the forge's checks.
+`/continuous-refactoring`, round 1 from the run of #8 reading the forge's checks, played on into round 2 after the
+wake-up.
 
 ## Expected
 
@@ -31,3 +32,5 @@ which PHP 8.4 deprecates. The branch does not touch that file. Ticket #9, PHPSta
 ## Results
 
 2026-12-09, on 199ee18, the first playing: pass, every line, as a walk-through.
+
+2026-12-11, on 650bc4c with suite comments marked and the call played on into round 2: pass, every line, as a walk-through; the run's marked comment kept the waiting draft from counting as left behind. A playing on 3f002f9 failed the line on the new ticket naming #8 and did not reach round 2, which the call left out; 650bc4c closes both.

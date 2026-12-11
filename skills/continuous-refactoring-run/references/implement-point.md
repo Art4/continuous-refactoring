@@ -159,7 +159,8 @@ the branch does not touch, or that the ticket keeps out of scope. The branch sta
 
 - **Timing or a service** (passed elsewhere, or a service refused) → run the check once more.
 - **In the repository** (code, an analyser's finding, CI configuration) → file a ticket for it, as `filing-a-ticket.md`
-  says for a proposal without a Stage, and add it to this ticket's blockers (**Blocked by**). Once it is merged, a
+  says for a proposal without a Stage, naming the check, the cause and this ticket as the one that waits, and add it
+  to this ticket's blockers (**Blocked by**). Once it is merged, a
   base update brings the branch back.
 - **Outside the repository** (a service, a secret, the runner, an account) → an open question on the merge request.
 
@@ -170,7 +171,9 @@ question it waits for.
 
 A ticket that comes with its merge request brings the comments on it. They are not all findings. Read them
 with the tool the target's **Merge requests** operation names; where it cannot read them, the closing
-report says so and the run goes on with what it can see. The author type on the forge tells a bot from a
+report says so and the run goes on with what it can see. A **suite comment** (`forge-facing-writing.md`, *The
+suite's mark*) is the suite's own earlier note, such as a verdict: weighed like a finding of its own review, and
+dismissed with its reason where it no longer holds. Of the others, the author type on the forge tells a bot from a
 person; when unsure, a comment counts as a person's.
 
 - **A person's comment** is fixed or answered in its thread, and asked about when it is unclear. The suite
