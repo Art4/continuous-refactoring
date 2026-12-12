@@ -378,3 +378,6 @@ ticket whose subject is making code testable; "decisions" without a plan; a merg
 In review line; the pick-up check counting blocked classes. From the field test, left here: the scan judged about
 40 Stages though the trace knew the one missing; the merge request set ready without its decision point, and the
 review without a subagent (the run's misses); no changelog entry, which the target's conventions would decide.
+
+**Clean-up, first two places** (2026-12-12): the tie-break in the order of signal and where the dependency-breaking
+catalogue ends, each named three times, are settled in `signals.md` and `coverage-floor.md`.

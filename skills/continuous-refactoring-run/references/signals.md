@@ -61,7 +61,8 @@ Used for the open Investigation tickets and for an exploration's proposals alike
 
 Within either group the target's two project lines (`structural-candidate-search.md`, step 1) move an
 item up: one inside a **focus area** stands before one outside, and of two that are otherwise level the
-one that brings the code closer to the **refactoring goal** stands first.
+one that brings the code closer to the **refactoring goal** stands first. Two items still level: the one whose
+files the last 300 commits changed more often stands first; still level, the one that touches fewer files.
 
 Give each item its place together with the reason in a few words ("security: token in the docroot",
 "hot spot, called from 14 files").
