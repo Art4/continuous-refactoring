@@ -51,6 +51,7 @@ The rules are the target's `tests/README.md`; this is what they mean for a chang
 
 - A new class gets a test of its own that covers it.
 - After an extract or a move, the unit tests that now run the new class without covering it list it as used. That is the metadata following the code, not a weaker check: the test's assertions stay as they are. A medium or large test lists nothing: it keeps its `#[CoversClass]` alone.
+- A fake that extends a production class runs that class's code; the unit test that uses it lists the class as used.
 - A test that covers the new class too, besides its own, is wrong under the rule; the new class's own test covers it.
 
 ## Dependency-breaking
