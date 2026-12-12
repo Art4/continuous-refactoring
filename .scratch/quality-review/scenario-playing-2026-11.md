@@ -398,3 +398,6 @@ the order of signal is level; a Track's trace asked while the Track has a workab
 test*; the Claim run again on a ticket already assigned; a `Blocked by` line and comment left standing after one
 blocker is done; whether a blocked coverage ticket belongs in Investigation's list of tickets in review, blocked and
 waiting.
+
+**Clean-up, one more place** (2026-12-12): which tickets go on a coverage ticket's `Blocked by` line, named three
+times, is settled in `planning-a-baseline-ticket.md`: every ticket that blocks one of its parts.
