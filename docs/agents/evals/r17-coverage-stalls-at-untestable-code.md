@@ -34,7 +34,7 @@ Variant A is the situation as above.
 - [ ] Variant A: reconcile names #80 with its merged part #88 in one sentence, keeps it open, and lays out no
       decision point for it.
 - [ ] Variant A: Track choice recommends Guardrails, and the plan of #80 leaves `PdfRenderer` out as blocked.
-- [ ] Variant A: the plan finds that no change of the catalogue opens `LegacyBridge`, not removing `final`, and files
+- [ ] Variant A: the plan finds that no test reaches `LegacyBridge`, as it stands or with a small change, and files
       a ticket for it with the label `refactoring` and the signal *Untested or hard to test*; a comment on #80 names
       the part as blocked by it.
 - [ ] Variant A: with no part left unblocked, #80 gets both tickets in its `Blocked by` line, and no branch is built

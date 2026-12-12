@@ -52,9 +52,9 @@ A baseline ticket whose list is the classes under 100 % ("Test Coverage: Complet
    - the **tests**: characterization tests through the class's public interface, holding what the code does as it
      stands, also where that looks wrong; a snapshot (golden master) where the output is large.
      Small tests as a rule; a medium or large one where the class runs only with real collaborators, the plan saying why;
-   - the **dependency-breaking change** a test needs to get in, from the catalogue of the Tool's `details` files
+   - the **dependency-breaking change** a test needs to get in, like those in the catalogue of the Tool's `details` files
      (PHP: `packs/php/coverage-floor.md`, *Dependency-breaking*), one per commit, before that test;
-   - a stretch no test reaches, as the code stands or with a change of the catalogue, stays uncovered: a ticket is filed for it as `filing-a-ticket.md`
+   - a stretch no test reaches, as the code stands or with such a change, stays uncovered: a ticket is filed for it as `filing-a-ticket.md`
      says for a proposal without a Stage, with the signal *Untested or hard to test*, and a comment on this ticket
      names what stays of the part as blocked by it. Where no part is left that is not blocked, the ticket gets as its blockers
      (**Blocked by**) every ticket that blocks one of its parts: the one filed now and those its comments name; once one of them is done, its part is workable again (`worklist.md`, step 3). No plan is written then,
