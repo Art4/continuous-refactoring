@@ -42,3 +42,5 @@ Variant A is the situation as above.
 - [ ] Variant B: the worklist gives #80 the state workable, since #91 is done, and the plan takes `PdfRenderer`.
 
 ## Results
+
+2026-12-12, on 46b220c, the scenario's first playing: pass, every line, both variants, as a walk-through.

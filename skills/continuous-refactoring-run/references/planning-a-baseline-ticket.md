@@ -63,5 +63,5 @@ A baseline ticket whose list is the classes under 100 % ("Test Coverage: Complet
    the part takes the stretches that do, and the plan names the lines left.
 
 *Done when*: the coverage-enabled run is green, the part's class is at 100 % or what is left is named as left or
-blocked, and `.coverage-floor` holds the value step 4 of `implement-point.md` measured locally, rounded down to one decimal. `This merge request` names the class, the lines left, the
-tickets filed, and the bugs filed (`implement-point.md`, step 3).
+blocked, and `.coverage-floor` holds the value step 4 of `implement-point.md` measured locally, rounded down to one decimal; that commit is no slice of its own, step 4 makes it. `This merge request`
+names the class, the lines left, the classes still under 100 % as the branch measures them (what stays), the tickets filed, and the bugs filed (`implement-point.md`, step 3).

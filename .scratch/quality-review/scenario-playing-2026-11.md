@@ -335,3 +335,23 @@ to mark before step 5 searched for them; the search now runs in step 3, and step
 kept here until named a second time (the maintainer's call, 2026-12-12): whether a hit on a Dropped Stage's Name is
 marked at the migration; the Candidate bullet's commands checked nowhere in step 3, and no rule for a mark write that
 fails; the run's closing report (`SKILL.md`, step 1) naming files only, not the label created and the tickets marked.
+
+**From the play for GitHub issue #299, the Stage coverage-complete** (r15, r16, r17 and r12 on 46b220c; r15 and r16
+again on 1524bc6 and 75c4215: players 104k–132k, judges 52k–60k; all pass but r16's first playing, a scenario gap,
+and r15's last, a plan that made the floor's commit a slice). Fixed before merge, from places named twice: the title
+carries the Stage's Name; a part's branch is named after its class; a part's blocker frees its part whatever the
+tracker file says; the floor is the local run's value rounded down; a collaborator a dependency-breaking change hands
+in is no internal one; the floor's commit is asked for by `Done when` and is no slice; a bug filed on the way is not
+counted in the Status; the coverage ticket's text gives the coverage, its merge request the classes left; a fake that
+extends a class lists it as used. Tickets: the Claim and the other writes before the first decision point (named four
+times); a merged part as a finding of Reconcile (three times). Named twice, from before this change, left here: a
+hand-written fake as a "new type" needing its own test; `tests/Fakes/` and its `autoload-dev` entry; which Roles the
+due scan's report names; the two findings for a plan that stands; whether a run plans a second part while the first
+part's merge request is open. Named once: where the catalogue ends; a `final` collaborator a fake must extend; a
+blocker named only in a comment; the text form of a ticket for an untestable stretch; a tie in the order of signal; a
+Claim left on a ticket that turns out blocked; an extracted interface's test of its own; what "a few hundred entries"
+of `git log` counts; `100` against `100.0`; the overall coverage against the floor in the ticket's text; one coverage
+run or two; a bug found after a standing plan in `This merge request`; where a part's safety sentence goes; the
+target's title convention; "run on the code as it stands" after a dependency-breaking commit; whose review skill
+counts as the project's; a BC promise `none` against absent; the metadata rules reaching a structural ticket; a
+standing plan not weighed again; how long a tests-only part may run; a rule in `Done when` where a command is asked.
