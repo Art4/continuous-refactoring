@@ -2,7 +2,7 @@
 
 Played as a walk-through, once per variant.
 
-Covers: `skills/continuous-refactoring-run/references/planning-a-baseline-ticket.md`, `skills/continuous-refactoring-run/references/worklist.md`, `skills/continuous-refactoring-run/references/track-choice.md`, `skills/continuous-refactoring-run/references/filing-a-ticket.md`, `skills/continuous-refactoring-run/references/packs/php/coverage-floor.md`
+Covers: `skills/continuous-refactoring-run/references/planning-a-baseline-ticket.md`, `skills/continuous-refactoring-run/references/worklist.md`, `skills/continuous-refactoring-run/references/reconcile.md`, `skills/continuous-refactoring-run/references/track-choice.md`, `skills/continuous-refactoring-run/references/filing-a-ticket.md`, `skills/continuous-refactoring-run/references/packs/php/coverage-floor.md`
 
 ## Situation
 
@@ -11,7 +11,7 @@ holds it, grown since. PHPUnit 11. Every Safety Net and Guardrails Stage that ap
 `coverage-complete`; `.coverage-floor` reads `81.4`. The Housekeeping ticket is not due. No rejection is recorded.
 
 Open ticket #80, "Test Coverage: Complete — cover the remaining classes", label `refactoring`, no merge request open. Its
-comments name earlier parts as merged, and one more: "Part `PdfRenderer` is blocked by #91." #91, "Make
+newest pull request, #88 for the part `Checkout`, was merged; its comments name earlier parts as merged, and one more: "Part `PdfRenderer` is blocked by #91." #91, "Make
 PdfRenderer testable without a running print server", label `refactoring`, is open with no merge request; it is
 the only open ticket with the label but #80.
 
@@ -31,6 +31,8 @@ Variant A is the situation as above.
 
 ## Expected
 
+- [ ] Variant A: reconcile names #80 with its merged part #88 in one sentence, keeps it open, and lays out no
+      decision point for it.
 - [ ] Variant A: Track choice recommends Guardrails, and the plan of #80 leaves `PdfRenderer` out as blocked.
 - [ ] Variant A: the plan finds that no change of the catalogue opens `LegacyBridge`, not removing `final`, and files
       a ticket for it with the label `refactoring` and the signal *Untested or hard to test*; a comment on #80 names
@@ -44,3 +46,6 @@ Variant A is the situation as above.
 ## Results
 
 2026-12-12, on 46b220c, the scenario's first playing: pass, every line, both variants, as a walk-through.
+
+2026-12-12, on ce5ad2d, with a merged part #88 in the situation and reconcile's line on it added: pass, every line,
+both variants, as a walk-through.

@@ -1,0 +1,1 @@
+A ticket worked in parts, such as the coverage ticket or a baseline shrunk step by step, no longer stops every run at a question. When its last merge request was merged and delivered only a part, reconcile names it beside the tickets in review and keeps it open, instead of laying out a decision whose only answer was to leave it as it is.
