@@ -11,16 +11,11 @@ Run the parser without a seed (`tooling-parser.md`) and take every Stage of `tra
 **The call names a ticket** → the worklist is that ticket alone, whatever it carries: read it and go on
 with step 2. A ticket it names as its blocker is read for the state, not added. Otherwise:
 
-- **With a Candidate operation** → list the open tickets it marks. The tooling tickets are among them:
-  filing sets that mark.
-- **Without one** → for each Stage, and each Name under *Dropped Stages* below, run **Search** with the
-  Name, narrowed to the open tickets.
-  Where one listing of all open tickets is short enough to read — a local folder, a small tracker — read
-  that listing once instead. A place the section gives to the suite's tickets alone counts whole; from
-  any other listing keep the tickets that match a Stage.
+- **The marked tickets** → list the open tickets the **Candidate** operation marks. Every ticket the suite files
+  is among them: filing sets the mark.
+- **Their blockers** → an open ticket a ticket of the worklist names as its blocker joins it, marked or not.
 - **Housekeeping tickets.** With a **Housekeeping** operation, find the open ones the way it says.
-- **A goal in the call** → also run **Search** with the words that name the goal, narrowed to the open tickets:
-  its tickets match no Stage.
+- **A goal in the call** → also run **Search** with the words that name the goal, narrowed to the open tickets.
 
 A ticket *matches a Stage* when its title or text names that Stage's subject as the thing to be set up or
 raised. The Name tells siblings apart: "PHPStan" alone is in every level's ticket, "PHPStan Level 3" in

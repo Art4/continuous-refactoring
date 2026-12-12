@@ -32,7 +32,7 @@ Read `../continuous-refactoring-run/references/reporting-progress.md` before the
 
 1. **Ready.** Carry out step 1 of *The run* in `../continuous-refactoring-run/SKILL.md`; its `references/`
    folder is the one beside that file.
-   *Done when* the target's `## Refactoring operations` section carries the three required operations,
+   *Done when* the target's `## Refactoring operations` section carries the four required operations,
    or the run has ended.
 
 2. **Housekeeping.** Follow `references/housekeeping-track.md`.

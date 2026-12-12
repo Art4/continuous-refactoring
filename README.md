@@ -131,7 +131,7 @@ Everything is in your project, your tracker and your forge — nothing in the co
 - **Work in review:** open merge requests on your forge, found from their tickets
 - **Declined work:** a closed ticket or a file with the reason, in the place your tracker section names under **Rejected**
 - **Recurring maintenance:** the Housekeeping template, a file in your repository, and the one open Housekeeping ticket made from it
-- **How the tracker is reached:** the `## Refactoring operations` section of your tracker file, including the optional bullets — a **Candidate** mark, **Ready after plan**, **Rejected**
+- **How the tracker is reached:** the `## Refactoring operations` section of your tracker file, with the **Candidate** mark every ticket of the suite carries, and the optional bullets — **Ready after plan**, **Rejected**
 - **Tools of your own:** a Pack in your repository, named under **Tooling Pack** in that section
 - **Focus areas and refactoring goal:** two lines you add to `AGENTS.md` (or `CLAUDE.md`), any time
 - **Domain language and decisions:** your own glossary and ADR directory, where your project keeps them

@@ -49,7 +49,7 @@ The Driver never answers an open question itself, and it goes on with the next t
 | A merge request you want left alone | make it a draft yourself | mark it ready, or comment, when the suite may go on: until then the Driver reviews, reworks and updates nothing on it, and lists it as waiting for you |
 | A conflict that needs a decision | a comment on the merge request, naming the files and what each side changes | say what to keep, or resolve it yourself |
 | A mergeable merge request, with `review only` | a comment on the merge request | merge it, or ask for changes there: the next round reworks it |
-| A change a run wants in your `AGENTS.md` | the Driver's message, with the wording | make it yourself, or not |
+| A change a run wants in your `AGENTS.md`, or a ticket the Driver would file | the Driver's message, with the wording | make it yourself, or not: the Driver files no ticket and changes none of your files |
 
 It tells you about each as it happens, through whatever notification your environment has, and writes one status line after every round. It posts nothing on a waiting ticket: the answer is yours. Every comment it posts carries a hidden mark, so a comment without one is read as yours, even under your own account ([known limitations](../known-limitations.md)).
 

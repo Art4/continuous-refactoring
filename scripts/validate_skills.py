@@ -811,7 +811,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring-run/references/tooling-parser.md": 1400,
     "skills/continuous-refactoring-run/references/track-choice.md": 660,
     "skills/continuous-refactoring-run/references/track-scan.md": 1810,
-    "skills/continuous-refactoring-run/references/tracker-file-templates.md": 840,
+    "skills/continuous-refactoring-run/references/tracker-file-templates.md": 880,
     "skills/continuous-refactoring-run/references/updating-the-base.md": 1300,
     "skills/continuous-refactoring-run/references/worklist.md": 1260,
 }

@@ -46,16 +46,18 @@ ticket by hand, merge something yourself or set a tool up on your own, the next 
 There is nothing to synchronise, nothing to carry to another machine, and two people can use the
 suite on one project without sharing a file.
 
-## Why are tickets found by their subject and not by a label?
+## Why does every ticket of the suite carry a mark?
 
-A marker the suite requires is a marker you forget on the ticket you wrote yourself. So a ticket the
-suite files names its subject in plain words — "Introduce PHPStan Level 0" — and is found again by
-searching for it. Before filing, the suite searches for an existing ticket on the subject, open or
-closed, and continues on yours instead of creating a duplicate.
+Searching by subject found a tool's ticket — "Introduce PHPStan Level 0" names its tool — but not every
+ticket has such a subject. A ticket the suite files for a check that fails outside its change, or as the
+next step towards a goal, names no tool, and on a tracker full of other work no later run found it again.
+So your tracker section says how the suite's tickets are marked — on GitHub and GitLab the label
+`refactoring`, on local files the folder they live in — and every run lists the open tickets by that
+mark. What a ticket is about is still read from its title and text.
 
-A label still helps: if your tracker section says how refactoring tickets are marked, the suite uses
-that as a hint to narrow its search, and it is how a freely written ticket of yours is picked up on a
-tracker full of other work.
+The mark is also how a ticket you wrote yourself is picked up: set it, or name the ticket in the call.
+Before filing, the suite still searches for an existing ticket on the subject, open or closed, and
+continues on yours instead of creating a duplicate; an open one without the mark gets it then.
 
 ## Why only three skills?
 

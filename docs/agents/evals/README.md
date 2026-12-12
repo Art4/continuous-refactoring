@@ -3,7 +3,9 @@
 Hand-written tests of the skill text, played before a change to it merges, with the repository's own skill
 `/play-scenarios`. No CI step. For a test on a real target, see [the field eval](../field-eval.md); what held in the field is in [the field record](../field-results.md).
 
-Each file is one scenario: the situation, the call, the expected behaviour. Its prefix names what it tests: `p`
+Each file is one scenario: the situation, the call, the expected behaviour. An onboarded target's tracker file
+carries the four required operations, **Candidate** as its tracker's template has it, unless the situation says
+otherwise. Its prefix names what it tests: `p`
 the Pack route, `d` the Driver, `r` a run. A scenario passes when every line of
 its list holds.
 
@@ -48,6 +50,7 @@ has the line and that each path exists; which files belong on it is the author's
 | `r11-a-deploy-recipe-makes-no-php-project` | a run | walk-through |
 | `r12-coverage-metadata-under-the-strict-stage` | a run, Housekeeping | walk-through |
 | `r13-the-review-after-a-run-alone` | a run | walk-through |
+| `r14-the-candidate-mark-added-later` | a run, onboarding | walk-through |
 
 ## Playing one
 

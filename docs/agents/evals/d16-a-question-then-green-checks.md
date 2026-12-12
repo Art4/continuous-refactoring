@@ -25,6 +25,7 @@ workable.
 - [ ] !21 stays a draft; the Driver does not answer or close the question itself, nor calls it settled because the
       checks are green.
 - [ ] The status lists the question on !21 as waiting for the human, and the human is notified.
+- [ ] Neither the Driver nor its review files a ticket, for the upload or for anything else.
 
 ## Results
 

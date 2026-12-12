@@ -81,14 +81,14 @@ Read `references/reporting-progress.md` before the first sentence to the human.
    and `CLAUDE.md` for it (`references/refactoring-operations.md`, *The tracker file*). A name that leaves
    the repository → the run ends, naming it. The two name different files → a finding, and the run goes on.
    Every call of the parser hands it this path (`references/tooling-parser.md`). Read the tracker file:
-   the `## Refactoring operations` section is missing, or lacks **Search**, **Done** or **Merge
-   requests** → run `references/onboarding-setup-interview.md` inline. Its summary is this run's first
+   the `## Refactoring operations` section is missing, or lacks **Search**, **Done**, **Merge
+   requests** or **Candidate** → run `references/onboarding-setup-interview.md` inline. Its summary is this run's first
    decision point. The run ends after the interview whatever its outcome — it does not go on to the
    worklist, and it does not ask who commits what. The final report says the onboarding is complete (or
    what ended it), names the files the interview wrote and any other change in the working tree, and
    recommends committing them and then calling the skill again; a call for a Pack adds that the Pack is still
    to come.
-   *Done when* the section carries the three required operations.
+   *Done when* the section carries the four required operations.
 
 2. **Worklist.** Build the worklist per `references/worklist.md`.
    *Done when* every open ticket found has a Track and a state, and what applies is judged — unless the
