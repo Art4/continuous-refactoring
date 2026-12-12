@@ -355,3 +355,26 @@ run or two; a bug found after a standing plan in `This merge request`; where a p
 target's title convention; "run on the code as it stands" after a dependency-breaking commit; whose review skill
 counts as the project's; a BC promise `none` against absent; the metadata rules reaching a structural ticket; a
 standing plan not weighed again; how long a tests-only part may run; a rule in `Done when` where a command is asked.
+
+**From the plays for GitHub PRs #300 to #302 and the first field test of `coverage-complete`** (r17 on ce5ad2d;
+r15, r16 and r17 on 8a865dc: players 115k–129k, judges 58k–61k, all pass). Done since: the writes before a run's
+first decision point (#300), a merged part as information in reconcile (#301), and from the field test the class
+order by commits times uncovered lines, the floor's own decimals, one green coverage run with its own report, what
+stays as a count; from r17 a comment-named blocker blocking only its part, and Where/Problem/Signal for a ticket
+without a Stage (#302).
+
+From here on, the maintainer's call of 2026-12-12: before a merge only what made a line fail or forced a wrong
+decision is fixed; unclear places gather here, however often named, until a clean-up pull request takes them up
+together. Named three times: no tie-break in the order of signal; where the dependency-breaking catalogue ends; the
+ticket for an untestable stretch filed, with its comment and `Blocked by` edit, without a decision point of its own;
+the two findings for a plan that stands. Named twice: where a part's merge request names its dependency-breaking
+change and why it is safe; where the bugs filed are named when the plan stood; a `final` collaborator a fake must
+extend; a mock of a concrete collaborator under strict metadata; one coverage run or two (pick-up check and plan).
+Named once: which Clover report the Fulfilment check reads; the bc-promise Opener against Preserve Signatures; where
+characterization tests go; the floor check's command; the coverage run before the clean-tree check; when Lean on the
+Compiler runs; the merge-request review in a subagent from a subagent; labels on a bug; an order number in a
+characterization test; which tickets go on the `Blocked by` line; the form of the blocking comment; a pin for a
+ticket whose subject is making code testable; "decisions" without a plan; a merged part from an earlier run in the
+In review line; the pick-up check counting blocked classes. From the field test, left here: the scan judged about
+40 Stages though the trace knew the one missing; the merge request set ready without its decision point, and the
+review without a subagent (the run's misses); no changelog entry, which the target's conventions would decide.
