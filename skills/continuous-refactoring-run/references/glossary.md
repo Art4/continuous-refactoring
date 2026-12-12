@@ -135,7 +135,7 @@ The **baseline ticket** of the Stage that raises test coverage to 100 % (PHP: `c
 _Avoid_: test ticket, coverage task
 
 **Dependency-breaking change**:
-A small change that keeps behaviour and gives a test a way into code that offers none, after Feathers: a constructor parameter with the old default, an interface extracted, a call moved into a method a test can override. Made only by a **coverage ticket**, each one commit before the test that needs it, from the catalogue of the Tool's `details` file (PHP: `packs/php/coverage-floor.md`, *Dependency-breaking*). One that no test of the branch needs is taken off.
+A small change that keeps behaviour and gives a test a way into code that offers none, after Feathers: a constructor parameter with the old default, an interface extracted, a call moved into a method a test can override. Made only by a **coverage ticket**, each one commit before the test that needs it, like those in the catalogue of the Tool's `details` file (PHP: `packs/php/coverage-floor.md`, *Dependency-breaking*). One that no test of the branch needs is taken off.
 _Avoid_: seam change, test hook
 
 **Horizon**:

@@ -49,7 +49,7 @@ merge request is its own matter. Then go to step 4.
   Where the tool rewrites code (Rector, a code-style fixer), the tool's own run is one commit and holds
   no code typed by hand: only the tool's changes and the configuration line that switches them on. No test is written.
 - **A coverage ticket** → stretch by stretch of the plan: its dependency-breaking change first, one commit, kept to
-  the rules of the catalogue it comes from (PHP: `packs/php/coverage-floor.md`, *Dependency-breaking*); then its characterization
+  the rules of its catalogue (PHP: `packs/php/coverage-floor.md`, *Dependency-breaking*); then its characterization
   tests, run on the code as it stands and seen to pass, and committed. A test is never bent to what the code should
   do: where the code looks wrong, the test holds what it does, and the bug is filed for the human
   (`filing-a-ticket.md`, *A bug found on the way*). No pin and no one fact: the tests are the work.

@@ -408,3 +408,23 @@ rule of the order of signal is level (twice). Named once: the filing's "from a c
 stall writes no plan; what becomes of the coverage ticket when the filing files none of the blockers; whether a
 blocked, claimed coverage ticket counts in Status; whether a comment naming one part's blocker counts as the ticket
 naming it in `worklist.md`, step 1.
+
+**From the second and third field-test runs of `coverage-complete`** (2026-12-12): every pull request would merge,
+the floor rose each time, and an untestable stretch's ticket went the whole way to its merge and freed its class.
+Settled by principle, not by rule: a coverage ticket brings code under test and does not reshape it; how a test gets
+in is the plan's choice, production code changes only by small steps like the catalogue's, kept by its rules, which now gives examples, not
+a closed list; anything larger waits for a ticket of its own, and `final` has no rule of its own.
+The count of classes and lines left is no longer asked of a part's merge request; it was never missed. Left here,
+named once: unreachable code, which has neither ticket nor exception. Not the suite's: the measure that changed
+between two runs on the same code, and the project's own coverage command.
+Played with r17, Variant A, and r16 on 013a044 (players 105k and 102k, judges about 50k each, pass). Named again,
+counts raised: no last tie-break in the order of signal (three times); a pin that costs too much with no plan, its
+`Decisions` and "the default the plan took" (three); a `final` collaborator a fake must extend (three); what "file
+none" leads to after a coverage stall (twice). Named once: whether removing `final` is one of the small steps now that
+no rule names it; a framework's request that a test can build after all; which of two reasons puts a class beyond
+such changes; a structural ticket for an untestable stretch ending as an open question in an autonomous run, so its
+coverage ticket may stall for good; "whose blockers block it only together" read the wrong way; the one-sentence
+Track statement for a named ticket; the Claim's lack of a decision point read only across two files; `fulfilled` in
+the pick-up check for a named ticket; the `Done when` of a standing coverage plan; the bug text naming a test that
+lives only on the branch; the order of stretches without a dependency-breaking change; what the mergeable verdict's
+comment restates.
