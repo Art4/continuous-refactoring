@@ -288,8 +288,8 @@ without a test. It is the one time the floor goes down, because what is measured
 
 Untested code is legacy code: nobody can change it and know that nothing broke. A coverage floor only stops the
 numbers from falling, so once the floor and the metadata steps are in place, the suite proposes one more step:
-every class under test. Its ticket stays open for many merge requests, one class at a time, starting with the
-files that change most often.
+every class under test. Its ticket stays open for many merge requests, one class at a time, starting where code
+changes often and much of it is untested.
 
 The tests it writes are characterization tests. They record what the code does today, even where that looks
 wrong. A suspected bug is not fixed: the suite opens a ticket for you, leaves it unmarked so that no run picks it

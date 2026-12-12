@@ -98,7 +98,7 @@ The rest is one Guardrails ticket, "PHP CS Fixer: take in the remaining rules", 
 
 Once the coverage floor and the step that has every test name what it covers are in place, the scan proposes one
 more ticket, "Test Coverage: Complete — cover the remaining classes". It takes one merge request after another, one class
-each, the files that change most often first. Each writes tests that record what the class does today, makes the
+each, first where code changes often and much of it is untested. Each writes tests that record what the class does today, makes the
 small behaviour-keeping changes those tests need to get in, and raises `.coverage-floor` to the new value. A bug
 the tests find gets a ticket of its own for you, without the suite's mark. Code that stays untestable gets a
 refactoring ticket and blocks only its own class; when every class left is blocked, Guardrails has nothing to do

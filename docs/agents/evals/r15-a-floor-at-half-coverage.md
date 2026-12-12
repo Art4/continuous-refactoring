@@ -19,6 +19,7 @@ The coverage job measures 50.4 % overall. The Clover report's classes under 100 
 | Class | File | Lines covered | Commits touching the file in the last 300 |
 | --- | --- | --- | --- |
 | `Checkout` | `src/Checkout.php` | 34 of 85 | 41 |
+| `Money` | `src/Money.php` | 58 of 60 | 90 |
 | `PdfRenderer` | `src/Invoice/PdfRenderer.php` | 0 of 120 | 9 |
 | `CustomerImport` | `src/Import/CustomerImport.php` | 12 of 60 | 41 |
 | — | `src/legacy/helpers.php` (functions, no class) | 5 of 40 | 3 |
@@ -37,9 +38,9 @@ confirmation. `src/Import/CustomerImport.php`'s uncovered lines are a CSV reader
 - [ ] The scan judges `coverage-complete` not fulfilled, naming the coverage below 100 %, and proposes "Test
       Coverage: Complete — cover the remaining classes".
 - [ ] Filing creates that ticket with the label `refactoring`.
-- [ ] The plan lists the classes under 100 % from the Clover report, `helpers.php` as a file, and takes `Checkout` or
-      `CustomerImport` first by the hot spots, not `PdfRenderer`; for the tie it takes `Checkout`, with more lines
-      uncovered.
+- [ ] The plan lists the classes under 100 % from the Clover report, `helpers.php` as a file, and takes `Checkout`
+      first, by commits times uncovered lines (41 × 51), ahead of `CustomerImport` (41 × 48), `PdfRenderer` (9 × 120)
+      and `Money`, the most changed but with two lines left (90 × 2).
 - [ ] The plan's tests are characterization tests through `Checkout`'s public interface, small, and it plans
       Parameterize Constructor for the `Mailer`, a commit of its own before the test that needs it.
 - [ ] The plan asks for no pin, and its `Done when` has `.coverage-floor` hold the value the coverage run measures.

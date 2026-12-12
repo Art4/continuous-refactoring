@@ -103,7 +103,7 @@ Run all of these on the branch, after the last commit:
   locally; CI decides it, and the merge request still opens.
 
 **The floor.** Where the target has a coverage floor and the coverage-enabled run measured above it, one more
-commit sets the floor to the value measured, rounded down to one decimal, the way its Tool's `details` file says (PHP: `packs/php/coverage-floor.md`,
+commit sets the floor to the value measured, rounded down to the decimals the file holds, the way its Tool's `details` file says (PHP: `packs/php/coverage-floor.md`,
 *The Ratchet*); it changes nothing a check reads but the floor, so the checks need not run again for it. A run that
 did not run locally leaves the floor as it is.
 
