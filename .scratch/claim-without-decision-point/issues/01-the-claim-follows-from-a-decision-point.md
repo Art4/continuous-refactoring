@@ -1,7 +1,7 @@
 # 01 — The Claim follows from a decision point
 
 Type: task
-Status: open
+Status: done
 
 Named in three plays (r12 A on 1732a4b; r16 on 46b220c and on the coverage-complete branch's second round).
 `SKILL.md`, *Decision points*, says every write to the target's tracker, forge or files follows from one.

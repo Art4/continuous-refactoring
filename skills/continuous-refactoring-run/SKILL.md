@@ -31,7 +31,8 @@ Nothing stated → the run is **interactive** and unrestricted.
 
 A decision point lays out three things, in this order: the **findings**, the **options**, and **one
 recommendation** with its reason in a few words. Every write to the target's tracker, forge or files
-follows from one; everything before the run's first decision point is read-only.
+follows from one, from the call, or from a plan that stands; anything else before the run's first decision point
+only reads. A bug found on the way is filed without one (`references/filing-a-ticket.md`).
 
 - **Interactive** → first post the findings as a message in this conversation: a question dialog shows
   the human only its own fields, so what is not in a message was not shown. Then ask and wait — the
@@ -52,8 +53,9 @@ follows from one; everything before the run's first decision point is read-only.
 - **A change to the target's `AGENTS.md`** is asked of a human in an autonomous run too; unanswered, it
   stays undone and the report says so.
 
-What the call already states is the human's answer to the choice it addresses. A write that choice did
-not cover — closing a named ticket found fulfilled — is still laid out.
+What the call already states is the human's answer to the choice it addresses: a ticket it names is chosen, and
+its Claim follows from that. A plan that stands is the answer to the design point that posted it, so its build follows
+from it. A write neither covers — closing a named ticket found fulfilled — is still laid out.
 
 Decision points happen in this conversation. A step that only reads and judges may run in a subagent,
 handed its reference and returning its result; the subagent asks nothing and writes nothing.
