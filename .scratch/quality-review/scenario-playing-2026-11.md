@@ -381,3 +381,8 @@ review without a subagent (the run's misses); no changelog entry, which the targ
 
 **Clean-up, first two places** (2026-12-12): the tie-break in the order of signal and where the dependency-breaking
 catalogue ends, each named three times, are settled in `signals.md` and `coverage-floor.md`.
+Played with r17 on f389817 (player 132k, judge 63k, pass): the catalogue's line no longer named as unclear. Named
+again, counts raised: the ticket for an untestable stretch, its comment and the `Blocked by` edit without a decision
+point of their own (four times); the Claim left on a ticket that ends up blocked (three); "tried" leaving out the
+coverage stall (three). Named twice now: the title and text of a ticket without a Stage, the Stage's Name being
+absent; which tickets go on the `Blocked by` line; "decisions" without a plan when a pin costs too much.
