@@ -390,3 +390,11 @@ absent; which tickets go on the `Blocked by` line; "decisions" without a plan wh
 **Clean-up, next four places** (2026-12-12): the ticket for an untestable stretch, its comment and `Blocked by` line
 in the filing's one decision point; the two findings not checked again for a plan that stands; the Claim staying on a
 coverage ticket left blocked; "tried" naming the coverage stall.
+Played with r17 on 75640e1 (player 122k, judge 54k, pass): the ticket, comment and `Blocked by` line were laid out
+in the filing's one decision point, and none of the four places was named again as before. Named again, counts
+raised: which tickets go on the `Blocked by` line (three times). Named once: no last tie-break when every rule of
+the order of signal is level; a Track's trace asked while the Track has a workable ticket; the `final` sentence in
+`coverage-floor.md` sending to a structural ticket against *Not in the catalogue* sending to *Untested or hard to
+test*; the Claim run again on a ticket already assigned; a `Blocked by` line and comment left standing after one
+blocker is done; whether a blocked coverage ticket belongs in Investigation's list of tickets in review, blocked and
+waiting.
