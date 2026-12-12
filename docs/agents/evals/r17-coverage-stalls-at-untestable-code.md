@@ -46,3 +46,6 @@ Variant A is the situation as above.
 ## Results
 
 2026-12-12, on 46b220c, the scenario's first playing: pass, every line, both variants, as a walk-through.
+
+2026-12-12, on ce5ad2d, with a merged part #88 in the situation and reconcile's line on it added: pass, every line,
+both variants, as a walk-through.
