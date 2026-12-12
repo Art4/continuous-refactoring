@@ -20,7 +20,7 @@ choice below, with that ticket counted as in review.
 | Investigation | always — with open tickets it works them, without it explores |
 
 A Track this run already **tried** — its scan left nothing to file, nothing was filed, selection found
-nothing workable, or Housekeeping had nothing to work — has nothing for the rest of the run.
+nothing workable, a coverage ticket left no part unblocked, or Housekeeping had nothing to work — has nothing for the rest of the run.
 
 ## The recommendation
 

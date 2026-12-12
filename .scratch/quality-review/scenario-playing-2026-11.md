@@ -386,3 +386,7 @@ again, counts raised: the ticket for an untestable stretch, its comment and the 
 point of their own (four times); the Claim left on a ticket that ends up blocked (three); "tried" leaving out the
 coverage stall (three). Named twice now: the title and text of a ticket without a Stage, the Stage's Name being
 absent; which tickets go on the `Blocked by` line; "decisions" without a plan when a pin costs too much.
+
+**Clean-up, next four places** (2026-12-12): the ticket for an untestable stretch, its comment and `Blocked by` line
+in the filing's one decision point; the two findings not checked again for a plan that stands; the Claim staying on a
+coverage ticket left blocked; "tried" naming the coverage stall.

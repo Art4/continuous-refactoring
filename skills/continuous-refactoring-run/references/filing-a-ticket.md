@@ -26,7 +26,8 @@ proposal without a Stage, with the words that name its subject. Keep every hit t
 - **Findings:** the proposals in the order they were handed in, each with its Name, its Purpose in one
   line, what blocks it, and its hits from step 1. Then what the scan laid out for this step: Stages below
   the runtime floor, with the rejection proposed for each; open tickets whose Stage is already fulfilled, to
-  be closed with a note; the question on a Stage whose judgement stayed open.
+  be closed with a note; the question on a Stage whose judgement stayed open. From a coverage ticket's plan, the
+  comment that names a part as blocked and the **Blocked by** line its tickets would join, written with them.
 - **Options:** **as recommended**, **file some** — the human names which —, **file none**. Per proposal
   the human may instead **decline the Stage**, which records a rejection (`rejection.md`), or on request
   **decline its Tool** or **its Role**, which closes the other Stages of the Tool or of every Tool of the Role
