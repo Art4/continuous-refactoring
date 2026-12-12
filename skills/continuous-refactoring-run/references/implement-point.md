@@ -23,7 +23,7 @@ Check the working tree first (`../SKILL.md`, *A clean working tree*). Then the f
 | --- | --- |
 | the ticket came with its merge request | that merge request's branch, checked out and up to date; the review's comments are triaged (*The review's comments*, below), and what is to be fixed becomes findings for step 3 |
 | a branch for this ticket — named in one of its comments, or carrying its reference — holds commits the default branch lacks, and no merge request ever came from it | that branch; read its commits before adding to them |
-| neither | a new one from the default branch's current tip, named by the target's convention, else `refactor/<ticket reference>-<subject in two or three words>`; for a baseline ticket, or a plan cut into parts, the subject is the part's name |
+| neither | a new one from the default branch's current tip, named by the target's convention, else `refactor/<ticket reference>-<subject in two or three words>`; for a baseline ticket, or a plan cut into parts, the subject is the part's name, for a coverage ticket its class's (`refactor/80-checkout`) |
 
 A branch from the first two rows that is blocked (`updating-the-base.md`, *A blocked merge request*) is first
 brought onto the default branch per that reference, steps 2 to 5.
@@ -103,7 +103,7 @@ Run all of these on the branch, after the last commit:
   locally; CI decides it, and the merge request still opens.
 
 **The floor.** Where the target has a coverage floor and the coverage-enabled run measured above it, one more
-commit sets the floor to the value measured, the way its Tool's `details` file says (PHP: `packs/php/coverage-floor.md`,
+commit sets the floor to the value measured, rounded down to one decimal, the way its Tool's `details` file says (PHP: `packs/php/coverage-floor.md`,
 *The Ratchet*); it changes nothing a check reads but the floor, so the checks need not run again for it. A run that
 did not run locally leaves the floor as it is.
 

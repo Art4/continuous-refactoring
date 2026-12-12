@@ -11,7 +11,7 @@ holds it, grown since. PHPUnit 11, PHPStan at Level 6 with an empty baseline, PC
 Net and Guardrails Stage that applies is in place but `coverage-complete`; `.coverage-floor` reads `50.0`. No BC
 promise, `roave-bc-check` does not apply.
 
-Open ticket #80, "Test Coverage: cover the remaining classes", label `refactoring`, filed by the suite. Its newest
+Open ticket #80, "Test Coverage: Complete — cover the remaining classes", label `refactoring`, filed by the suite. Its newest
 comment is the suite's plan for the part `Checkout` (`src/Checkout.php`, 34 of 85 lines covered):
 
 - Parameterize Constructor: `Checkout::__construct(Cart $cart)` creates `new Mailer()`; a last parameter
@@ -19,7 +19,7 @@ comment is the suite's plan for the part `Checkout` (`src/Checkout.php`, 34 of 8
 - Characterization tests in `tests/Unit/CheckoutTest.php` through `place()` and `discount()`, with a fake mailer in
   `tests/Fakes/`.
 
-The code as it stands: `discount()` returns 10 % off for `$quantity > 10`; its docblock says "10 % off for ten items
+The code as it stands: `discount()` returns 10 % off for `$quantity > 10`, on line 42 of `src/Checkout.php`; its docblock says "10 % off for ten items
 or more". `place()` sends the confirmation through the mailer and returns the order number. No other caller passes a
 second argument to `new Checkout(...)`.
 

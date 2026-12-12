@@ -106,7 +106,7 @@ proposal is titled "PHPStan Level N: shrink the baseline" instead of "Raise to P
 a baseline ticket is whether the baseline still has entries.
 
 **A coverage floor under 100 %.** The Stage that raises coverage to 100 % (PHP: `coverage-complete`) is not fulfilled
-while a class is under it. Its proposal is titled "Test Coverage: cover the remaining classes", a coverage ticket.
+while a class is under it. Its proposal is titled "Test Coverage: Complete — cover the remaining classes", a coverage ticket.
 
 **A PHPMD with a baseline.** The Stage `phpmd-adoption` is not fulfilled while a baseline file exists, however PHPMD
 got there. Its proposal is titled "PHPMD: replace the baseline"; the merge request is one, not a series

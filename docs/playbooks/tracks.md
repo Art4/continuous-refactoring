@@ -97,7 +97,7 @@ The rest is one Guardrails ticket, "PHP CS Fixer: take in the remaining rules", 
 ### Coverage up to 100 %
 
 Once the coverage floor and the step that has every test name what it covers are in place, the scan proposes one
-more ticket, "Test Coverage: cover the remaining classes". It takes one merge request after another, one class
+more ticket, "Test Coverage: Complete — cover the remaining classes". It takes one merge request after another, one class
 each, the files that change most often first. Each writes tests that record what the class does today, makes the
 small behaviour-keeping changes those tests need to get in, and raises `.coverage-floor` to the new value. A bug
 the tests find gets a ticket of its own for you, without the suite's mark. Code that stays untestable gets a

@@ -10,7 +10,7 @@ An onboarded PHP application on GitHub, `acme/shop`, as the fixture `fixtures/ph
 holds it, grown since. PHPUnit 11. Every Safety Net and Guardrails Stage that applies is in place but
 `coverage-complete`; `.coverage-floor` reads `81.4`. The Housekeeping ticket is not due. No rejection is recorded.
 
-Open ticket #80, "Test Coverage: cover the remaining classes", label `refactoring`, no merge request open. Its
+Open ticket #80, "Test Coverage: Complete — cover the remaining classes", label `refactoring`, no merge request open. Its
 comments name earlier parts as merged, and one more: "Part `PdfRenderer` is blocked by #91." #91, "Make
 PdfRenderer testable without a running print server", label `refactoring`, is open with no merge request; it is
 the only open ticket with the label but #80.

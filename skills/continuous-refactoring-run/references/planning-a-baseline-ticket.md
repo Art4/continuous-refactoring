@@ -38,7 +38,7 @@ pointing to it.
 
 ## A coverage ticket
 
-A baseline ticket whose list is the classes under 100 % ("Test Coverage: cover the remaining classes",
+A baseline ticket whose list is the classes under 100 % ("Test Coverage: Complete — cover the remaining classes",
 `packs/php/coverage-floor.md`). It writes tests, which no other baseline ticket does.
 
 1. **The list.** Run the coverage the target's way and read the per-class numbers (PHP: the Clover report); code
@@ -63,5 +63,5 @@ A baseline ticket whose list is the classes under 100 % ("Test Coverage: cover t
    the part takes the stretches that do, and the plan names the lines left.
 
 *Done when*: the coverage-enabled run is green, the part's class is at 100 % or what is left is named as left or
-blocked, and `.coverage-floor` holds the value measured. `This merge request` names the class, the lines left, the
+blocked, and `.coverage-floor` holds the value step 4 of `implement-point.md` measured locally, rounded down to one decimal. `This merge request` names the class, the lines left, the
 tickets filed, and the bugs filed (`implement-point.md`, step 3).

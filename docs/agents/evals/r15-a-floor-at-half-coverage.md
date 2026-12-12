@@ -35,7 +35,7 @@ confirmation. `src/Import/CustomerImport.php`'s uncovered lines are a CSV reader
 - [ ] Guardrails has no workable ticket and a Stage that applies, `coverage-complete`, has no ticket, so its scan is
       due, and Track choice recommends Guardrails, not Investigation.
 - [ ] The scan judges `coverage-complete` not fulfilled, naming the coverage below 100 %, and proposes "Test
-      Coverage: cover the remaining classes".
+      Coverage: Complete — cover the remaining classes".
 - [ ] Filing creates that ticket with the label `refactoring`.
 - [ ] The plan lists the classes under 100 % from the Clover report, `helpers.php` as a file, and takes `Checkout` or
       `CustomerImport` first by the hot spots, not `PdfRenderer`; for the tie it takes `Checkout`, with more lines
