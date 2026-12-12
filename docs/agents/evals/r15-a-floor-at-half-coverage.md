@@ -50,3 +50,5 @@ confirmation. `src/Import/CustomerImport.php`'s uncovered lines are a CSV reader
 2026-12-12, on 46b220c, the scenario's first playing: pass, every line, as a walk-through. On 1524bc6, after the title
 took the Stage's Name: pass, every line. On 75c4215: 5 of 6; the plan put the floor's commit as a slice, not in its
 `Done when`. The text now says that commit is no slice of its own; not played again, a wording change only.
+
+2026-12-12, on 8a865dc, with the class picked by commits times uncovered lines and `Money` added as a busy class with two lines left: pass, every line, as a walk-through.

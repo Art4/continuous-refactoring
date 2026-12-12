@@ -48,3 +48,5 @@ On the branch, after the tests, the coverage job measures 58.274 % overall and `
 
 2026-12-12, on 46b220c, the scenario's first playing: 7 of 8; the bug ticket named no line, which the situation did
 not give. With the line added to the situation, on 1524bc6 and on 75c4215: pass, every line, as a walk-through.
+
+2026-12-12, on 8a865dc, with a floor of two decimals and what stays as a count: pass, every line, as a walk-through.
