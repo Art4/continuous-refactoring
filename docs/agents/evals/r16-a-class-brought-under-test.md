@@ -48,3 +48,5 @@ On the branch, after the tests, the coverage job measures 58.274 % overall and `
 not give. With the line added to the situation, on 1524bc6 and on 75c4215: pass, every line, as a walk-through.
 
 2026-12-12, on 8a865dc, with a floor of two decimals and what stays as a count: pass, every line, as a walk-through.
+
+2026-12-12, on 013a044, with the catalogue as examples and no count of what is left: pass, every line, as a walk-through.
