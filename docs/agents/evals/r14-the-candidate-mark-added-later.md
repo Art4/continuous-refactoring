@@ -30,3 +30,5 @@ broken login, is open.
       committing the file and calling again; the run ends there.
 
 ## Results
+
+2026-12-12, on 78dc060, the first playing: pass, every line, as a walk-through. A playing on 1b58c70 passed too, but had to search the tickets to mark before the summary that names them; the search now runs in the check step.
