@@ -328,3 +328,10 @@ before the first decision point (Claim, branch) against "everything before it is
 the fixture's CI without a coverage job; which Housekeeping lines count as new; whether Housekeeping removes the
 lists itself rather than filing a ticket; `phpunit.md`'s layout naming integration tests by folder; *Judging a Stage*
 with evidence partly gone; the "Search words:" line against the rule on forge-facing text.
+
+**From the play for field-test ticket 04, the Candidate mark required** (r14 on 1b58c70 and 78dc060, d15 and d16 on
+1b58c70: players 71k–108k, judges about 47k, all pass). Fixed before merge: the onboarding's summary named the tickets
+to mark before step 5 searched for them; the search now runs in step 3, and step 5 names its two writes. Named once,
+kept here until named a second time (the maintainer's call, 2026-12-12): whether a hit on a Dropped Stage's Name is
+marked at the migration; the Candidate bullet's commands checked nowhere in step 3, and no rule for a mark write that
+fails; the run's closing report (`SKILL.md`, step 1) naming files only, not the label created and the tickets marked.
