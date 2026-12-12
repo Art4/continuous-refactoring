@@ -45,8 +45,9 @@ A baseline ticket whose list is the classes under 100 % ("Test Coverage: Complet
    outside a class counts per file. A part a comment on the ticket names as blocked, by a ticket not yet done, is
    left out.
 2. **The newest plan** stands while its class is still under 100 % and not blocked.
-3. **The part.** The hot spots first: the classes whose files come up most in the last few hundred entries of
-   `git log --oneline --name-only`; a tie, the most lines uncovered. Read the class and its callers.
+3. **The part.** The most to gain where code changes: per class, how often its file comes up in the last 300
+   commits of `git log --name-only`, times its uncovered lines; the highest first, so a class with a few lines left
+   does not crowd out one with many. Read the class and its callers.
 4. **The plan**, per uncovered stretch of the class:
    - the **tests**: characterization tests through the class's public interface, holding what the code does as it
      stands, also where that looks wrong; a snapshot (golden master) where the output is large.
@@ -63,5 +64,5 @@ A baseline ticket whose list is the classes under 100 % ("Test Coverage: Complet
    the part takes the stretches that do, and the plan names the lines left.
 
 *Done when*: the coverage-enabled run is green, the part's class is at 100 % or what is left is named as left or
-blocked, and `.coverage-floor` holds the value step 4 of `implement-point.md` measured locally, rounded down to one decimal; that commit is no slice of its own, step 4 makes it. `This merge request`
-names the class, the lines left, the classes still under 100 % as the branch measures them (what stays), the tickets filed, and the bugs filed (`implement-point.md`, step 3).
+blocked, and `.coverage-floor` holds the value step 4 of `implement-point.md` measured locally, rounded down to the decimals the file holds; that commit is no slice of its own, step 4 makes it. `This merge request`
+names the class, the lines left, how many classes and lines stay under 100 % as the branch measures them, the tickets filed, and the bugs filed (`implement-point.md`, step 3).

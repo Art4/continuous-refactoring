@@ -794,7 +794,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring-run/references/packs/php/semgrep.md": 520,
     "skills/continuous-refactoring-run/references/packs/twig-php/twig-cs-fixer.md": 250,
     "skills/continuous-refactoring-run/references/packs/twig-php/twigstan.md": 200,
-    "skills/continuous-refactoring-run/references/planning-a-baseline-ticket.md": 1200,
+    "skills/continuous-refactoring-run/references/planning-a-baseline-ticket.md": 1230,
     "skills/continuous-refactoring-run/references/prerequisites/git.md": 80,
     "skills/continuous-refactoring-run/references/prerequisites/onboarding-setup.md": 100,
     "skills/continuous-refactoring-run/references/principles.md": 1070,

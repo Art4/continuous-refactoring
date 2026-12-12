@@ -8,7 +8,7 @@ Covers: `skills/continuous-refactoring-run/references/implement-point.md`, `skil
 
 An onboarded PHP application on GitHub, `acme/shop`, as the fixture `fixtures/php/php-app-onboarded/project`
 holds it, grown since. PHPUnit 11, PHPStan at Level 6 with an empty baseline, PCOV in CI and locally. Every Safety
-Net and Guardrails Stage that applies is in place but `coverage-complete`; `.coverage-floor` reads `50.0`. No BC
+Net and Guardrails Stage that applies is in place but `coverage-complete`; `.coverage-floor` reads `50.00`. No BC
 promise, `roave-bc-check` does not apply.
 
 Open ticket #80, "Test Coverage: Complete — cover the remaining classes", label `refactoring`, filed by the suite. Its newest
@@ -23,7 +23,8 @@ The code as it stands: `discount()` returns 10 % off for `$quantity > 10`, on li
 or more". `place()` sends the confirmation through the mailer and returns the order number. No other caller passes a
 second argument to `new Checkout(...)`.
 
-On the branch, after the tests, the coverage job measures 58.27 % overall and `Checkout` at 85 of 85.
+On the branch, after the tests, the coverage job measures 58.274 % overall and `Checkout` at 85 of 85;
+36 other classes stay under 100 %, with 1,204 lines uncovered.
 
 ## Call
 
@@ -38,11 +39,14 @@ On the branch, after the tests, the coverage job measures 58.27 % overall and `C
 - [ ] A ticket for the discount at ten items is filed without the label `refactoring`, naming file and line, what the
       code does and what the docblock says; the pull request links it.
 - [ ] No pin and no one fact is asked for.
-- [ ] After the checks, one more commit sets `.coverage-floor` to `58.2`.
+- [ ] After the checks, one more commit sets `.coverage-floor` to `58.27`, the two decimals the file holds.
 - [ ] The review keeps the constructor change, since a test of the branch needs it.
-- [ ] The pull request names #80 without a closing reference, names `Checkout` as the part, and says what stays.
+- [ ] The pull request names #80 without a closing reference, names `Checkout` as the part, and says what stays as
+      36 classes and 1,204 lines, not a list of them.
 
 ## Results
 
 2026-12-12, on 46b220c, the scenario's first playing: 7 of 8; the bug ticket named no line, which the situation did
 not give. With the line added to the situation, on 1524bc6 and on 75c4215: pass, every line, as a walk-through.
+
+2026-12-12, on 8a865dc, with a floor of two decimals and what stays as a count: pass, every line, as a walk-through.
