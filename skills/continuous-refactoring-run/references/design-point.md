@@ -60,7 +60,8 @@ The answer holds for this ticket in this run and is written nowhere: the next ru
 
 ## 4. Two findings that change the ending
 
-Check both as soon as planning is over, whoever planned.
+Check both as soon as planning is over, whoever planned. A plan that stands was checked when it was written and
+is not checked again; what the build meets is the implement point's.
 
 **The work cannot be done without changing behaviour.** A refactoring keeps what the target observably
 does; this ticket would change it. Lay it out as a decision point — findings: what would change for whom,
