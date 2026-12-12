@@ -16,10 +16,13 @@ Decision points here are laid out as `../SKILL.md`, *Decision points*, says.
 | The merge request | What follows | Recommendation |
 | --- | --- | --- |
 | merged, and it delivered the ticket's subject | close the ticket per **Done** | close it |
-| merged, and it delivered a part — it says so, or a baseline ticket's list still has entries | the ticket stays open and is workable again | keep it open |
 | closed, and its comments say the change is not wanted | record a rejection (`rejection.md`) | record it, with those comments as the reason |
 | closed, and its comments name a defect of the attempt | the ticket stays open and is workable again | keep it open |
 | closed, with no reason given | ask the human which of the two it is | ask; in an autonomous run the ticket is left as it is, its state becomes waiting, and the closing report carries the question |
+
+**A merged part.** A ticket whose merge request is merged and delivered a part — it says so, or a baseline
+ticket's list still has entries — stays open and is workable again. Nothing is written for it, so it is no finding:
+it is named in the *In review* line, below, as a part merged.
 
 **Rejections whose blocker is met.** Read the recorded rejections (`rejection.md`, *Finding rejections*),
 hand them to the parser as `rejected` with their blockers (`tooling-parser.md`), and take each entry
@@ -34,7 +37,8 @@ aggregation steps) needs nothing.
 
 **In review.** The tickets whose merge request is still open are named in one line, with their merge
 requests; nothing follows for them. One whose review asks for changes is named as such; it is worked when the call names
-it. One that needs a base update is named as such; Track choice takes it first. The line is information, never a
+it. One that needs a base update is named as such; Track choice takes it first. A merged part is named with its merge
+request. The line is information, never a
 finding: it goes into step 2's sentence, or beside its decision point.
 
 ## 2. Lay them out

@@ -1,7 +1,7 @@
 # 01 — A merged part is no finding
 
 Type: task
-Status: open
+Status: done
 
 Named in three plays (r16 and r17 on 46b220c, r16 on 75c4215). `reconcile.md`, step 1, lists "merged, and it
 delivered a part … keep it open" among the findings, and step 2 lays out one decision point for the findings. A
