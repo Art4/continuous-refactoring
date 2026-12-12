@@ -1,8 +1,8 @@
 # Test Coverage Floor
 
-The Tool for the Role Test Coverage in the PHP Pack; measured with PHPUnit's own coverage report, PCOV or Xdebug as the driver. The concrete driver is chosen at adoption time and not pinned here. Its Stages are `coverage-floor`, then `coverage-metadata-required` and `coverage-metadata-strict`, which make the coverage count only what a test means to test.
+The Tool for the Role Test Coverage in the PHP Pack; measured with PHPUnit's own coverage report, PCOV or Xdebug as the driver. The concrete driver is chosen at adoption time and not pinned here. Its Stages are `coverage-floor`, then `coverage-metadata-required` and `coverage-metadata-strict`, which make the coverage count only what a test means to test, and `coverage-complete`, which raises it to 100 %: untested code is legacy code.
 
-**Why this order.** It needs `phpunit`: coverage is a report over an existing test suite, and there is nothing to measure before a runner exists. A Guardrails Stage: workable only once the Safety Net is fulfilled. Adopting it never holds structural work up. The two metadata Stages come after the floor because they change what it measures, and one after the other because PHPUnit has neither a baseline for risky tests nor a switch per test directory: each switch holds for the whole suite at once, so two smaller merge requests are the only way to stage the work.
+**Why this order.** It needs `phpunit`: coverage is a report over an existing test suite, and there is nothing to measure before a runner exists. A Guardrails Stage: workable only once the Safety Net is fulfilled. Adopting it never holds structural work up. The two metadata Stages come after the floor because they change what it measures, and one after the other because PHPUnit has neither a baseline for risky tests nor a switch per test directory: each switch holds for the whole suite at once, so two smaller merge requests are the only way to stage the work. `coverage-complete` needs the first metadata Stage alone: 100 % then means every class has a test of its own, and it does not wait for the strict Stage, which not every target can take.
 
 ### `coverage-floor`
 
@@ -29,9 +29,19 @@ Applies only on PHPUnit 10 or newer, and not on Pest: Pest has no counterpart to
 - **Fulfilment check:** the config of `coverage-metadata-required` and `beStrictAboutCoverageMetadata="true"`; every integration and functional test carries its size and no `#[UsesClass]` or `#[UsesMethod]`; the coverage-enabled run is green. PHPUnit applies this check only in a run that collects coverage, so the coverage floor's CI job is the gate, not the plain test job.
 - **MR scope:** the setting; `#[UsesClass]` (or `#[UsesMethod]`) on every unit test for the code it runs but does not cover; `#[Medium]` on every integration test, a test class that runs real collaborators on purpose, and `#[Large]` on every functional test, one that runs the application through its entry point, wherever they live (`tests/Integration/` and `tests/Functional/` as a rule). PHPUnit skips this check for medium and large tests, so tests that run real collaborators keep their `#[CoversClass]` and need no list of everything behind it. `tests/README.md` gains the rule "a unit test lists what it uses; an integration test is `#[Medium]`, a functional test `#[Large]`, and neither lists what it uses", added to the target's file as it stands. Infection as for `coverage-metadata-required`.
 
+### `coverage-complete`
+
+- **Purpose:** bring every class under test, so that no code is changed without a test that notices. The floor stops coverage from falling; this Stage makes it rise.
+- **Fulfilment check:** `coverage-metadata-required` is fulfilled, the Clover report of the coverage-enabled run shows 100 % line coverage over what the configuration measures, and `.coverage-floor` reads `100`. What is not to be measured, generated code say, stands in the config's `<exclude>`, which a human reviews; the suite never sets `@codeCoverageIgnore` or its kin, and names those it finds in the merge request.
+- **Its ticket** is "Test Coverage: cover the remaining classes", a **coverage ticket**: a baseline ticket whose list is the classes under 100 % (`../../planning-a-baseline-ticket.md`, *A coverage ticket*). It stays open across many merge requests, each a part, with no closing reference.
+- **A part** is one class, read from the Clover report's per-class numbers; code outside a class, one file. A merge request may raise a class only partly, where all of it would not be reviewable at once.
+- **MR scope** of a part: the dependency-breaking changes its tests need, each a commit of its own (*Dependency-breaking*, below); the characterization tests; `.coverage-floor` raised (*The Ratchet*, below).
+
 ## The Ratchet: a floor that only climbs
 
 A fixed percentage picked once (70%, 80%, …) would be unreachable on day one for plenty of legacy targets and would block the Stage for good instead of building gradual pressure. `.coverage-floor` instead starts at whatever the target's first real coverage run measures and only ever rises from there, through an ordinary human-reviewed commit, never a value the CI writes back by itself even when a run exceeds it. Coverage rising is what happens when someone adds or strengthens a test; that should not force a merge request of its own, but it should not happen silently outside version control either. A normal commit bumping `.coverage-floor` is the right amount of ceremony, as `phpstan-baseline.neon` only ever shrinks through a real, committed code change.
+
+**Every merge request raises it.** Where the coverage-enabled run on the branch's last commit measures more than `.coverage-floor`, the branch gets one more commit that sets the file to the value measured, rounded down to one decimal: whatever the ticket's kind, a structural one too (`../../implement-point.md`, step 4). Where that run did not run locally, the floor stays and the merge request says so. Infection's minimums are not raised this way; they keep their own Ratchet (`infection.md`).
 
 **The one exception.** A metadata Stage changes what is measured: coverage a class got only from the test of another class is no longer counted. Its merge request writes the missing tests so the floor holds. Where they do not fit into one reviewable merge request, the floor is measured again with the Stage's settings and set to that value, once. That is a decision of the plan (`../../design-point.md`), asked where the run asks; the merge request names the old and the new value and the classes left without a test of their own. They need no ticket: the per-file numbers show them to the search for structural candidates. Infection's `minMsi` and `minCoveredMsi` follow the same rule in the same merge request.
 
@@ -42,3 +52,45 @@ The rules are the target's `tests/README.md`; this is what they mean for a chang
 - A new class gets a test of its own that covers it.
 - After an extract or a move, the unit tests that now run the new class without covering it list it as used. That is the metadata following the code, not a weaker check: the test's assertions stay as they are. A medium or large test lists nothing: it keeps its `#[CoversClass]` alone.
 - A test that covers the new class too, besides its own, is wrong under the rule; the new class's own test covers it.
+
+## Dependency-breaking
+
+The catalogue a coverage ticket draws on (`coverage-complete`, above), after Michael Feathers' *Working
+Effectively with Legacy Code*: small changes that keep behaviour and give a test a way in where the code offers none.
+Each is one commit, made before the test that needs it, and named in the merge request with that test.
+
+### The catalogue
+
+| Change | Where it helps | In PHP |
+| --- | --- | --- |
+| **Parameterize Constructor** | the class creates a collaborator with `new` | a new last parameter, nullable, defaulting to what the code created before: `?Mailer $mailer = null`, then `$this->mailer = $mailer ?? new Mailer()` |
+| **Parameterize Method** | one method creates or fetches what it works on | as above, on the method |
+| **Extract Interface** | a test needs a fake of a class it cannot build | an interface with the methods the callers use; the class implements it; a parameter's type moves to it only where every caller already passes the class |
+| **Extract and Override Call** | one call reaches out: the clock, the network, a static | the call moves into a `protected` method of its own; the test overrides it in a subclass |
+| **Subclass and Override Method** | a method does too much for the test to set up | the test subclass overrides it; a `private` method it needs becomes `protected` |
+| **Encapsulate Global References** | the code reads `global`, `$GLOBALS` or a superglobal | the reads move into one `protected` method that returns the value |
+| **Replace Global Reference with Getter** | as above, read in many places of one class | each read calls that getter |
+| **Introduce Static Setter** | a singleton the test cannot replace | a static setter marked for tests alone, beside `getInstance()`; for singletons only |
+
+A class marked `final` that a test must subclass is not in the catalogue: removing `final` widens what code outside
+may do. The class gets a structural ticket instead (below).
+
+### What keeps them safe
+
+There is no test yet to notice a mistake, so the change is kept small enough to see it is safe:
+
+- **Preserve Signatures.** Every public signature stays callable as before: a new parameter is the last and has a
+  default, no parameter is removed or reordered, no return type changes. Where the code does change visibility,
+  only `private` to `protected`.
+- **One mechanical step.** Copy, paste, rename by tool where one does it (Rector, an IDE refactoring); no logic is
+  typed anew and none is tidied on the way.
+- **Lean on the Compiler.** PHPStan at the level in force stays green over the changed files, and `php -l` on the
+  PHP floor passes.
+- **The existing tests** stay green, and the Roave BC check where it is adopted (`roave-bc-check.md`).
+
+### Not in the catalogue
+
+A class that stays untestable with these changes — it needs a container, a framework's lifecycle, a split, more than
+one step of the catalogue in one place — is not reshaped by the coverage ticket. Its lines stay uncovered, and a
+structural ticket for it is filed with the signal **Untested or hard to test** (`../../signals.md`) and named as the
+part's blocker (`../../planning-a-baseline-ticket.md`, *A coverage ticket*).

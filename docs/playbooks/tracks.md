@@ -9,7 +9,7 @@ A **Track** is one of four kinds of work a run can spend itself on. Each run wor
 | Track | Purpose | Its tickets |
 |---|---|---|
 | **Safety Net** | Set up the deterministic tooling (test runner, coding standards, static analysis, CI, a backward-compatibility check under a SemVer promise; the BC promise itself on request) that catches a regression *before* structural work starts | one per tool still to set up |
-| **Guardrails** | Set up further quality and security tooling once the Safety Net is in place (coverage floor, mess detection, stricter static analysis, …) | one per tool still to set up |
+| **Guardrails** | Set up further quality and security tooling once the Safety Net is in place (coverage floor and tests up to full coverage, mess detection, stricter static analysis, …) | one per tool still to set up |
 | **Housekeeping** | Recurring maintenance, and the small refactoring ideas noted along the way ([playbook](housekeeping.md)) | one standing ticket per template |
 | **Investigation** | Structural refactoring — a hot spot, a module worth deepening | the tickets the suite filed after exploring, and tickets you wrote |
 
@@ -93,6 +93,16 @@ A rule that would report too much to be taken in at once is not given up. The fi
 PHP CS Fixer comes in two steps. The first merge request adds the tool with a pinned PER Coding Style version, a short list of extra rules you may decline, and as many rules as one reviewable merge request can carry, fewest files first. Every other rule is switched off in the config with a comment saying it is not taken in yet and how many files it touches. The config already reads as the end state; the list of switched-off rules only shrinks. This first merge request is enough for Rector to start.
 
 The rest is one Guardrails ticket, "PHP CS Fixer: take in the remaining rules", worked one rule at a time. A second config file next to the main one holds only the rule in progress and the paths already done, and CI checks both. Each merge request widens it by a few directories, the ones changed least recently first, with the fixer's own output as the change. The last one for a rule deletes the second file and switches the rule on in the main config. The suite reads your PHP version first, so the style never adds syntax your oldest supported PHP cannot parse. The Housekeeping ticket looks for a newer PER Coding Style version, because a pinned one never moves by itself.
+
+### Coverage up to 100 %
+
+Once the coverage floor and the step that has every test name what it covers are in place, the scan proposes one
+more ticket, "Test Coverage: cover the remaining classes". It takes one merge request after another, one class
+each, the files that change most often first. Each writes tests that record what the class does today, makes the
+small behaviour-keeping changes those tests need to get in, and raises `.coverage-floor` to the new value. A bug
+the tests find gets a ticket of its own for you, without the suite's mark. Code that stays untestable gets a
+refactoring ticket and blocks only its own class; when every class left is blocked, Guardrails has nothing to do
+and Investigation works those tickets. A merged one frees its class again.
 
 ## Investigation without tickets
 

@@ -4,7 +4,7 @@
 
 Every decision with the status its banner gives. *Superseded*: nothing of it holds; *superseded in part*: some of it holds, the banner says what; *amended*: it holds with the changes the later ADRs make; *in force*: unchanged.
 
-Superseded: 34 · Superseded in part: 22 · Amended: 19 · In force: 24
+Superseded: 34 · Superseded in part: 22 · Amended: 20 · In force: 24
 
 | ADR | Decision | Status | Changed by | Changes |
 | --- | --- | --- | --- | --- |
@@ -106,4 +106,5 @@ Superseded: 34 · Superseded in part: 22 · Amended: 19 · In force: 24
 | [0096](0096-the-safety-net-gate-answers-only-from-a-judged-state.md) | The Safety Net gate answers only from a judged state | in force |  | [0079](0079-tooling-model-roles-tools-stages-in-packs.md) |
 | [0097](0097-a-language-pack-follows-the-packs-it-builds-on.md) | A language Pack follows the Packs it builds on | in force |  | [0079](0079-tooling-model-roles-tools-stages-in-packs.md) |
 | [0098](0098-a-scan-files-two-levels-of-a-chain.md) | A scan files two levels of a chain | in force |  | [0073](0073-a-run-is-a-chain-of-decision-points.md) |
-| [0099](0099-every-ticket-of-the-suite-carries-the-candidate-mark.md) | Every ticket of the suite carries the Candidate mark | in force |  | [0074](0074-state-lives-in-the-tracker-found-by-search.md) |
+| [0099](0099-every-ticket-of-the-suite-carries-the-candidate-mark.md) | Every ticket of the suite carries the Candidate mark | amended | [0100](0100-the-suite-raises-test-coverage-to-100-percent.md) | [0074](0074-state-lives-in-the-tracker-found-by-search.md) |
+| [0100](0100-the-suite-raises-test-coverage-to-100-percent.md) | The suite raises test coverage to 100 % | in force |  | [0099](0099-every-ticket-of-the-suite-carries-the-candidate-mark.md) |

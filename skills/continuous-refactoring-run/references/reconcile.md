@@ -16,7 +16,7 @@ Decision points here are laid out as `../SKILL.md`, *Decision points*, says.
 | The merge request | What follows | Recommendation |
 | --- | --- | --- |
 | merged, and it delivered the ticket's subject | close the ticket per **Done** | close it |
-| merged, and it delivered a part — it says so, or a baseline ticket's baseline still has entries | the ticket stays open and is workable again | keep it open |
+| merged, and it delivered a part — it says so, or a baseline ticket's list still has entries | the ticket stays open and is workable again | keep it open |
 | closed, and its comments say the change is not wanted | record a rejection (`rejection.md`) | record it, with those comments as the reason |
 | closed, and its comments name a defect of the attempt | the ticket stays open and is workable again | keep it open |
 | closed, with no reason given | ask the human which of the two it is | ask; in an autonomous run the ticket is left as it is, its state becomes waiting, and the closing report carries the question |

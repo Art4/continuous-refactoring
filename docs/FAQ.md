@@ -244,7 +244,8 @@ A refactoring promises that behaviour does not change, and that can only be chec
 written down beforehand. So the first commit of a structural ticket is a test that holds what the code
 does today and passes before anything moves; written afterwards it would describe the new code and prove
 nothing. A type check or a linter is no substitute. A tooling or baseline ticket lets a tool change the
-code, and your existing test suite is what notices a difference, so it adds none. Where a test cannot be
+code, and your existing test suite is what notices a difference, so it adds none. The ticket that raises
+coverage is the exception: its tests are its work. Where a test cannot be
 written at a reasonable cost, the suite asks you instead of restructuring unchecked.
 
 That first test only covers the old whole, so it stays green when code moves into a new class without
@@ -282,6 +283,26 @@ Counting only what a test means to test can lower the measured coverage. The mer
 missing tests so the floor holds. Where that is more than one reviewable merge request, it measures the
 floor again and sets it to the new value, once, and says so: the old and the new value and the classes left
 without a test. It is the one time the floor goes down, because what is measured changed, not the tests.
+
+## Why does the suite push test coverage to 100 %, and will it change my code to do it?
+
+Untested code is legacy code: nobody can change it and know that nothing broke. A coverage floor only stops the
+numbers from falling, so once the floor and the metadata steps are in place, the suite proposes one more step:
+every class under test. Its ticket stays open for many merge requests, one class at a time, starting with the
+files that change most often.
+
+The tests it writes are characterization tests. They record what the code does today, even where that looks
+wrong. A suspected bug is not fixed: the suite opens a ticket for you, leaves it unmarked so that no run picks it
+up, and links it in the merge request. Where code offers a test no way in, the suite makes a small change that
+keeps behaviour, such as a constructor parameter whose default does what the code did before, or a call moved
+into a method a test can override. Each change is one commit, and the test that needs it is in the same merge
+request, so you see what it buys. Production code changes stay small; a merge request that only adds tests may
+be larger. Code that stays untestable gets a refactoring ticket of its own, and the coverage work goes on with
+the other classes. Every merge request that raises coverage also raises the floor to the new value.
+
+Coverage counts lines, over what the PHPUnit configuration measures. Code you do not want measured, generated
+code say, belongs in the configuration's exclude list, where you review it; the suite never adds ignore
+annotations.
 
 ## Why do PHPStan Levels 4 and 5 wait for Rector?
 

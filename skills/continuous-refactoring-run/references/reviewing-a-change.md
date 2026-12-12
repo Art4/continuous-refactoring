@@ -14,6 +14,11 @@ is missing or whose commit comes after the first commit that moves structure (re
 a new type reachable from outside its file with no test of its own. A change in what the target observably
 does is always a finding, whatever the plan says.
 
+For a coverage ticket, a dependency-breaking change stands because a test of the same branch needs it, not by
+reader load: one that no test of the branch needs, or one outside its catalogue, is a finding, and the way out is to
+take it off. So is a test that asserts what the code should do where it does otherwise: it holds what the code does,
+and the bug is filed.
+
 ## Standards
 
 Does the diff follow what the target documents — its `AGENTS.md`, `CONTRIBUTING.md`, coding standards,

@@ -55,7 +55,7 @@ and lay out nothing.
 
 ## Coming back here
 
-Steps 5 and 7, the Investigation Track and the Housekeeping Track return here when the chosen Track
+Steps 5 and 7, a coverage ticket with no part left unblocked (`planning-a-baseline-ticket.md`), the Investigation Track and the Housekeeping Track return here when the chosen Track
 turned out to have nothing workable. Mark it as tried.
 
 - **The call named the Track or the ticket** → the run ends: nothing is workable in what was asked for.

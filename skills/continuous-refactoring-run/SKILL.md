@@ -122,7 +122,7 @@ Read `references/reporting-progress.md` before the first sentence to the human.
 
 8. **Design.** Hand the selected ticket to `references/design-point.md`.
    *Done when* the ticket carries an implementable plan, or the run has ended with the open question or
-   the finding named.
+   the finding named, or a coverage ticket left no part unblocked and the run is back at step 4.
 
 9. **Implement.** Hand the planned ticket to `references/implement-point.md`.
    *Done when* a branch holds the change and its checks are green.

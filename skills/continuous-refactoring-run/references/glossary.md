@@ -5,7 +5,7 @@ skill or reference is defined here; where a reference defines a term in place wi
 model's term table), that definition holds.
 
 **Candidate**:
-A **ticket** the suite works as refactoring: the adoption of a **tooling tree** Stage, a structural deepening, or a ticket a human wrote. Found by the target's **Candidate** mark, which the suite sets on every ticket it files; what it is about — its Stage, its module — is read from its subject, named in plain words in title and text. A ticket a human wrote is picked up when it carries the mark, or when the call names it.
+A **ticket** the suite works as refactoring: the adoption of a **tooling tree** Stage, a structural deepening, or a ticket a human wrote. Found by the target's **Candidate** mark, which the suite sets on every ticket it files but a bug it found, which is the human's; what it is about — its Stage, its module — is read from its subject, named in plain words in title and text. A ticket a human wrote is picked up when it carries the mark, or when the call names it.
 _Avoid_: todo
 
 **Backlog**:
@@ -79,7 +79,7 @@ _Avoid_: tracker (for where merge requests live)
 The named operations the suite needs from an **issue tracker**, one bullet each in that file's `## Refactoring operations` section. Required: **Search** (how tickets are searched, open and closed), **Done**, **Merge requests**, **Candidate** (how the suite's tickets are marked and the open ones listed). Optional: **Priority** (a hint for the order), **Linked merge request**, **Claim**, **Ready after plan** (how a ticket is marked ready for implementation after the suite posts its plan), **Rejected** (how a rejection is recorded and found again — a closed ticket or a file, and where), **Blocked by** (how a ticket states what blocks it), **Housekeeping** (where the **Housekeeping template** lives and how the next **Housekeeping ticket** is made from it), **BC promise** (where the project's **BC promise** is written down, or `none`). A missing optional operation means the capability is absent and the suite takes its fallback — except **BC promise**, whose absence means the question is not settled yet: without **Blocked by** the dependency is a sentence in the ticket, without **Rejected** the suite proposes a place when the first rejection is recorded (`refactoring-operations.md`).
 
 **Ticket**:
-An issue on the project's tracker — the word the suite uses, in its own texts and towards the human, because it is the wording of the engineering skills the suite builds on. Not a synonym for **Candidate**: a candidate is a ticket the suite works as refactoring, not every ticket is one. A ticket the suite files carries the **Candidate** mark and names its subject in plain words in title and text (the tool's name), so a later search tells it apart; before filing, the suite searches for an existing ticket on the subject, open or closed.
+An issue on the project's tracker — the word the suite uses, in its own texts and towards the human, because it is the wording of the engineering skills the suite builds on. Not a synonym for **Candidate**: a candidate is a ticket the suite works as refactoring, not every ticket is one. A ticket the suite files carries the **Candidate** mark (a bug it found does not) and names its subject in plain words in title and text (the tool's name), so a later search tells it apart; before filing, the suite searches for an existing ticket on the subject, open or closed.
 _Avoid_: todo
 
 **Tooling tree**:
@@ -127,15 +127,23 @@ The recurring task a **tooling tree** Tool contributes to the **Housekeeping tem
 _Avoid_: checklist line
 
 **Baseline ticket**:
-A tooling **ticket** whose remaining work is a recorded list that shrinks with every merge request: a PHPStan level's baseline, ESLint's suppressions file, the rules a config marks `Not yet:` (PHPMD, PHP CS Fixer, ESLint). It stays open across many merge requests, each a **part**, and is fulfilled when the list is empty. Planned as `planning-a-baseline-ticket.md` says; a part has no pin and no Housekeeping slice.
+A tooling **ticket** whose remaining work is a recorded list that shrinks with every merge request: a PHPStan level's baseline, ESLint's suppressions file, the rules a config marks `Not yet:` (PHPMD, PHP CS Fixer, ESLint), the classes under 100 % of a **coverage ticket**. It stays open across many merge requests, each a **part**, and is fulfilled when the list is empty. Planned as `planning-a-baseline-ticket.md` says; a part has no pin and no Housekeeping slice.
 _Avoid_: rollout ticket, long-running ticket
+
+**Coverage ticket**:
+The **baseline ticket** of the Stage that raises test coverage to 100 % (PHP: `coverage-complete`): its list is the classes under 100 %, a **part** is one class, hot spots first. Unlike any other baseline ticket it writes tests — characterization tests that hold what the code does as it stands, a snapshot (golden master) where the output is large — and makes the **dependency-breaking changes** they need. A part is done when its class is measured at 100 %, or what is left is blocked by a ticket for code that stays hard to test. A bug a test finds is filed for the human, not fixed.
+_Avoid_: test ticket, coverage task
+
+**Dependency-breaking change**:
+A small change that keeps behaviour and gives a test a way into code that offers none, after Feathers: a constructor parameter with the old default, an interface extracted, a call moved into a method a test can override. Made only by a **coverage ticket**, each one commit before the test that needs it, from the catalogue of the Tool's `details` file (PHP: `packs/php/coverage-floor.md`, *Dependency-breaking*). One that no test of the branch needs is taken off.
+_Avoid_: seam change, test hook
 
 **Horizon**:
 How deep a scan files: two levels of unfulfilled blockers. A Stage with none is on level 1, every other one deeper than its deepest blocker; a Stage deeper than two is **beyond the horizon**, gets no ticket yet, and is named in the scan report's *Later* line. The parser returns it as `beyond_horizon`; the trace counts such a Stage as accounted for.
 _Avoid_: cap, lookahead
 
 **Part**:
-What one merge request delivers of a **ticket** that takes several: one group of a **baseline ticket**'s list, or a Housekeeping setup without its first cycle. Its merge request names the ticket without a closing reference and says what stays; the ticket stays open and is worked again.
+What one merge request delivers of a **ticket** that takes several: one group of a **baseline ticket**'s list (for a **coverage ticket**, one class), or a Housekeeping setup without its first cycle. Its merge request names the ticket without a closing reference and says what stays; the ticket stays open and is worked again.
 _Avoid_: partial fix, chunk
 
 **Housekeeping** (recurring maintenance):

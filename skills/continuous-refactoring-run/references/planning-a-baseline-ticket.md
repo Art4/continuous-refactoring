@@ -35,3 +35,33 @@ empty, so the level above cannot be raised. The open question names what follows
 human then chooses the rejection, it is that of the next level's Stage, with this as its reason
 (`rejection.md` then deals with the levels above it), and the baseline ticket is closed with a note
 pointing to it.
+
+## A coverage ticket
+
+A baseline ticket whose list is the classes under 100 % ("Test Coverage: cover the remaining classes",
+`packs/php/coverage-floor.md`). It writes tests, which no other baseline ticket does.
+
+1. **The list.** Run the coverage the target's way and read the per-class numbers (PHP: the Clover report); code
+   outside a class counts per file. A part a comment on the ticket names as blocked, by a ticket not yet done, is
+   left out.
+2. **The newest plan** stands while its class is still under 100 % and not blocked.
+3. **The part.** The hot spots first: the classes whose files come up most in the last few hundred entries of
+   `git log --oneline --name-only`; a tie, the most lines uncovered. Read the class and its callers.
+4. **The plan**, per uncovered stretch of the class:
+   - the **tests**: characterization tests through the class's public interface, holding what the code does as it
+     stands, also where that looks wrong; a snapshot (golden master) where the output is large.
+     Small tests as a rule; a medium or large one where the class runs only with real collaborators, the plan saying why;
+   - the **dependency-breaking change** a test needs to get in, from the catalogue of the Tool's `details` files
+     (PHP: `packs/php/coverage-floor.md`, *Dependency-breaking*), one per commit, before that test;
+   - a stretch no change of the catalogue opens stays uncovered: a ticket is filed for it as `filing-a-ticket.md`
+     says for a proposal without a Stage, with the signal *Untested or hard to test*, and a comment on this ticket
+     names what stays of the part as blocked by it. Where no part is left that is not blocked, the ticket gets those tickets as
+     its blockers (**Blocked by**); once one of them is done, its part is workable again (`worklist.md`, step 3). No plan is written then:
+     the run goes back to the Track choice (`track-choice.md`, *Coming back here*).
+5. **The cut.** A reviewer reads the merge request in one sitting. Changes to production code stay few and small;
+   tests alone may run longer, since they show that production code does not change. Where the class does not fit,
+   the part takes the stretches that do, and the plan names the lines left.
+
+*Done when*: the coverage-enabled run is green, the part's class is at 100 % or what is left is named as left or
+blocked, and `.coverage-floor` holds the value measured. `This merge request` names the class, the lines left, the
+tickets filed, and the bugs filed (`implement-point.md`, step 3).

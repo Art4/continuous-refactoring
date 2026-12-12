@@ -25,7 +25,7 @@ review's comments.
 Starting with the first ticket, judge its Stage's Fulfilment check again (`track-scan.md`, *Judging a
 Stage*), together with its Pack's and its own *Applies when* — as the worklist judged them this run
 (`worklist.md`, *5. Judge what applies*), judged here where it did not — and which Tool fills the Role of its Tool. For
-a baseline ticket the check is the baseline: with no entries left the ticket is fulfilled, otherwise it is
+a baseline ticket the check is its list — the baseline; for a coverage ticket, the classes under 100 %: with no entries left the ticket is fulfilled, otherwise it is
 the one to work.
 
 | The check finds | The ticket |

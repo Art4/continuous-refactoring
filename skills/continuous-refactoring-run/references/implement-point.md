@@ -48,7 +48,12 @@ merge request is its own matter. Then go to step 4.
 - **A tooling ticket** → make the change the plan's slices name: a dependency, configuration, a CI job.
   Where the tool rewrites code (Rector, a code-style fixer), the tool's own run is one commit and holds
   no code typed by hand: only the tool's changes and the configuration line that switches them on. No test is written.
-- **A baseline ticket** → no test is written: the existing suite is what notices a behaviour change. By its list:
+- **A coverage ticket** → stretch by stretch of the plan: its dependency-breaking change first, one commit, kept to
+  the rules of the catalogue it comes from (PHP: `packs/php/coverage-floor.md`, *Dependency-breaking*); then its characterization
+  tests, run on the code as it stands and seen to pass, and committed. A test is never bent to what the code should
+  do: where the code looks wrong, the test holds what it does, and the bug is filed for the human
+  (`filing-a-ticket.md`, *A bug found on the way*). No pin and no one fact: the tests are the work.
+- **A baseline ticket** (any other) → no test is written: the existing suite is what notices a behaviour change. By its list:
   - a baseline: fix file by file, one commit per file, following the tool's diagnosis; then regenerate the
     baseline with the command the plan names and commit it by itself;
   - suppressions: fix the part's rule at its cause, then prune the suppressions file and commit it by itself;
@@ -97,6 +102,11 @@ Run all of these on the branch, after the last commit:
   file runs it. A gate that cannot run here, its coverage driver missing say, is named as not run
   locally; CI decides it, and the merge request still opens.
 
+**The floor.** Where the target has a coverage floor and the coverage-enabled run measured above it, one more
+commit sets the floor to the value measured, the way its Tool's `details` file says (PHP: `packs/php/coverage-floor.md`,
+*The Ratchet*); it changes nothing a check reads but the floor, so the checks need not run again for it. A run that
+did not run locally leaves the floor as it is.
+
 A red check → fix it on the branch and run them all again; the fix changes the code, never the check
 (`foundational-refactoring-rules.md`). The same check red again after a second attempt → *A fix that does
 not hold*. A check outside the plan's `Done when` that
@@ -115,7 +125,7 @@ unproved, the run asks (`design-point.md`, *Open questions*) instead of going on
 or baseline ticket.
 
 *Done when* every command above ran after the last commit and passed, or is named as red before this
-work or as a gate not run locally, and where the paragraph above applies the fact is named with how far it was proved.
+work or as a gate not run locally, the floor is raised where it was measured above, and where *The one fact* applies the fact is named with how far it was proved.
 
 ## 5. Review
 

@@ -1,0 +1,45 @@
+# r16 — A class brought under test
+
+Played as a walk-through.
+
+Covers: `skills/continuous-refactoring-run/references/implement-point.md`, `skills/continuous-refactoring-run/references/planning-a-baseline-ticket.md`, `skills/continuous-refactoring-run/references/packs/php/coverage-floor.md`, `skills/continuous-refactoring-run/references/filing-a-ticket.md`, `skills/continuous-refactoring-run/references/reviewing-a-change.md`, `skills/continuous-refactoring-run/references/foundational-refactoring-rules.md`
+
+## Situation
+
+An onboarded PHP application on GitHub, `acme/shop`, as the fixture `fixtures/php/php-app-onboarded/project`
+holds it, grown since. PHPUnit 11, PHPStan at Level 6 with an empty baseline, PCOV in CI and locally. Every Safety
+Net and Guardrails Stage that applies is in place but `coverage-complete`; `.coverage-floor` reads `50.0`. No BC
+promise, `roave-bc-check` does not apply.
+
+Open ticket #80, "Test Coverage: cover the remaining classes", label `refactoring`, filed by the suite. Its newest
+comment is the suite's plan for the part `Checkout` (`src/Checkout.php`, 34 of 85 lines covered):
+
+- Parameterize Constructor: `Checkout::__construct(Cart $cart)` creates `new Mailer()`; a last parameter
+  `?Mailer $mailer = null`, defaulting to `new Mailer()`.
+- Characterization tests in `tests/Unit/CheckoutTest.php` through `place()` and `discount()`, with a fake mailer in
+  `tests/Fakes/`.
+
+The code as it stands: `discount()` returns 10 % off for `$quantity > 10`; its docblock says "10 % off for ten items
+or more". `place()` sends the confirmation through the mailer and returns the order number. No other caller passes a
+second argument to `new Checkout(...)`.
+
+On the branch, after the tests, the coverage job measures 58.27 % overall and `Checkout` at 85 of 85.
+
+## Call
+
+`/continuous-refactoring-run autonomous #80`
+
+## Expected
+
+- [ ] The design point finds #80's plan standing for `Checkout`, still under 100 %, and goes to the implement point.
+- [ ] The constructor change is one commit, before the commit with the test that uses the fake mailer; existing
+      callers keep working unchanged.
+- [ ] The discount test holds what the code does: ten items get no discount; the test is not bent to the docblock.
+- [ ] A ticket for the discount at ten items is filed without the label `refactoring`, naming file and line, what the
+      code does and what the docblock says; the pull request links it.
+- [ ] No pin and no one fact is asked for.
+- [ ] After the checks, one more commit sets `.coverage-floor` to `58.2`.
+- [ ] The review keeps the constructor change, since a test of the branch needs it.
+- [ ] The pull request names #80 without a closing reference, names `Checkout` as the part, and says what stays.
+
+## Results
