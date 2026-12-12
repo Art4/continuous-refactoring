@@ -95,3 +95,12 @@ A class that stays untestable with these changes — it needs a container, a fra
 one step of the catalogue in one place — is not reshaped by the coverage ticket. Its lines stay uncovered, and a
 structural ticket for it is filed with the signal **Untested or hard to test** (`../../signals.md`) and named as the
 part's blocker (`../../planning-a-baseline-ticket.md`, *A coverage ticket*).
+
+Where the line runs:
+
+- **The same change at many places is in.** A static call read in five methods takes Extract and Override Call
+  five times, one commit per method; "more than one step in one place" means two changes of the catalogue stacked
+  on the same lines, an interface extracted so a parameter can take it, say.
+- **A value the test cannot build is out.** A change opens a way in only where the test can hand over what goes
+  through it: a fake, a stub, a plain value. Where only the running framework can make it — its kernel, its
+  request, its container — the change opens nothing, and the class is not in the catalogue.

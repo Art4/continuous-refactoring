@@ -51,3 +51,5 @@ Variant A is the situation as above.
 both variants, as a walk-through.
 
 2026-12-12, on 8a865dc, with a comment-named blocker blocking only its part and the Where/Problem/Signal text: pass, every line, both variants, as a walk-through.
+
+2026-12-12, on f389817, with the line of the catalogue drawn: pass, every line, both variants, as a walk-through; the player put `LegacyBridge` out of the catalogue by the text, not by a guess.
