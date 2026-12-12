@@ -408,3 +408,11 @@ rule of the order of signal is level (twice). Named once: the filing's "from a c
 stall writes no plan; what becomes of the coverage ticket when the filing files none of the blockers; whether a
 blocked, claimed coverage ticket counts in Status; whether a comment naming one part's blocker counts as the ticket
 naming it in `worklist.md`, step 1.
+
+**From the second and third field-test runs of `coverage-complete`** (2026-12-12): every pull request would merge,
+the floor rose each time, and an untestable stretch's ticket went the whole way to its merge and freed its class.
+Settled by principle, not by rule: a coverage ticket brings code under test and does not reshape it; how a test gets
+in is the plan's choice, production code changes only by the catalogue, anything else waits for a ticket of its own.
+The count of classes and lines left is no longer asked of a part's merge request; it was never missed. Left here,
+named once: unreachable code, which has neither ticket nor exception. Not the suite's: the measure that changed
+between two runs on the same code, and the project's own coverage command.

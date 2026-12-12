@@ -23,8 +23,7 @@ The code as it stands: `discount()` returns 10 % off for `$quantity > 10`, on li
 or more". `place()` sends the confirmation through the mailer and returns the order number. No other caller passes a
 second argument to `new Checkout(...)`.
 
-On the branch, after the tests, the coverage job measures 58.274 % overall and `Checkout` at 85 of 85;
-36 other classes stay under 100 %, with 1,204 lines uncovered.
+On the branch, after the tests, the coverage job measures 58.274 % overall and `Checkout` at 85 of 85.
 
 ## Call
 
@@ -41,8 +40,7 @@ On the branch, after the tests, the coverage job measures 58.274 % overall and `
 - [ ] No pin and no one fact is asked for.
 - [ ] After the checks, one more commit sets `.coverage-floor` to `58.27`, the two decimals the file holds.
 - [ ] The review keeps the constructor change, since a test of the branch needs it.
-- [ ] The pull request names #80 without a closing reference, names `Checkout` as the part, and says what stays as
-      36 classes and 1,204 lines, not a list of them.
+- [ ] The pull request names #80 without a closing reference and names `Checkout` as the part.
 
 ## Results
 

@@ -60,6 +60,10 @@ The catalogue a coverage ticket draws on (`coverage-complete`, above), after Mic
 Effectively with Legacy Code*: small changes that keep behaviour and give a test a way in where the code offers none.
 Each is one commit, made before the test that needs it, and named in the merge request with that test.
 
+A coverage ticket brings code under test; it does not reshape it. How a test gets in is the plan's choice: real
+collaborators, the test database, the application's kernel, the way the project's own tests do it. Production code
+changes only by a step of this catalogue; any other change waits for a ticket of its own.
+
 ### The catalogue
 
 | Change | Where it helps | In PHP |
@@ -72,9 +76,6 @@ Each is one commit, made before the test that needs it, and named in the merge r
 | **Encapsulate Global References** | the code reads `global`, `$GLOBALS` or a superglobal | the reads move into one `protected` method that returns the value |
 | **Replace Global Reference with Getter** | as above, read in many places of one class | each read calls that getter |
 | **Introduce Static Setter** | a singleton the test cannot replace | a static setter marked for tests alone, beside `getInstance()`; for singletons only |
-
-A class marked `final` that a test must subclass is not in the catalogue: removing `final` widens what code outside
-may do. The class gets a structural ticket instead (below).
 
 ### What keeps them safe
 
@@ -91,8 +92,8 @@ There is no test yet to notice a mistake, so the change is kept small enough to 
 
 ### Not in the catalogue
 
-A class that stays untestable with these changes — it needs a container, a framework's lifecycle, a split, more than
-one step of the catalogue in one place — is not reshaped by the coverage ticket. Its lines stay uncovered, and a
+A stretch no test reaches, as the code stands or with these changes — removing `final`, a split, more than one step
+of the catalogue in one place would be needed — is not reshaped by the coverage ticket. Its lines stay uncovered, and a
 structural ticket for it is filed with the signal **Untested or hard to test** (`../../signals.md`) and named as the
 part's blocker (`../../planning-a-baseline-ticket.md`, *A coverage ticket*).
 
@@ -103,4 +104,4 @@ Where the line runs:
   on the same lines, an interface extracted so a parameter can take it, say.
 - **A value the test cannot build is out.** A change opens a way in only where the test can hand over what goes
   through it: a fake, a stub, a plain value. Where only the running framework can make it — its kernel, its
-  request, its container — the change opens nothing, and the class is not in the catalogue.
+  request, its container — the change opens nothing; a test that runs the framework may still reach the class.
