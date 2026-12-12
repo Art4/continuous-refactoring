@@ -56,8 +56,8 @@ A baseline ticket whose list is the classes under 100 % ("Test Coverage: Complet
      (PHP: `packs/php/coverage-floor.md`, *Dependency-breaking*), one per commit, before that test;
    - a stretch no change of the catalogue opens stays uncovered: a ticket is filed for it as `filing-a-ticket.md`
      says for a proposal without a Stage, with the signal *Untested or hard to test*, and a comment on this ticket
-     names what stays of the part as blocked by it. Where no part is left that is not blocked, the ticket gets those tickets as
-     its blockers (**Blocked by**); once one of them is done, its part is workable again (`worklist.md`, step 3). No plan is written then,
+     names what stays of the part as blocked by it. Where no part is left that is not blocked, the ticket gets as its blockers
+     (**Blocked by**) every ticket that blocks one of its parts: the one filed now and those its comments name; once one of them is done, its part is workable again (`worklist.md`, step 3). No plan is written then,
      the Claim stays, and the run goes back to the Track choice (`track-choice.md`, *Coming back here*).
      The ticket, the comment and the **Blocked by** line are laid out in the filing's one decision point.
 5. **The cut.** A reviewer reads the merge request in one sitting. Changes to production code stay few and small;

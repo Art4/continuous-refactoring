@@ -398,3 +398,13 @@ the order of signal is level; a Track's trace asked while the Track has a workab
 test*; the Claim run again on a ticket already assigned; a `Blocked by` line and comment left standing after one
 blocker is done; whether a blocked coverage ticket belongs in Investigation's list of tickets in review, blocked and
 waiting.
+
+**Clean-up, one more place** (2026-12-12): which tickets go on a coverage ticket's `Blocked by` line, named three
+times, is settled in `planning-a-baseline-ticket.md`: every ticket that blocks one of its parts.
+Played with r17, Variant A, on f99453e (player 113k, judge 54k, pass): the `Blocked by` line no longer named as
+unclear. Named again, counts raised: the title of a ticket without a Stage, the Stage's Name being absent (three
+times); a Track's trace against the scan when the Track has a workable ticket (twice); no last tie-break when every
+rule of the order of signal is level (twice). Named once: the filing's "from a coverage ticket's plan" where the
+stall writes no plan; what becomes of the coverage ticket when the filing files none of the blockers; whether a
+blocked, claimed coverage ticket counts in Status; whether a comment naming one part's blocker counts as the ticket
+naming it in `worklist.md`, step 1.

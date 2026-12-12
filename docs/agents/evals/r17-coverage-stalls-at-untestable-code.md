@@ -55,3 +55,5 @@ both variants, as a walk-through.
 2026-12-12, on f389817, with the line of the catalogue drawn: pass, every line, both variants, as a walk-through; the player put `LegacyBridge` out of the catalogue by the text, not by a guess.
 
 2026-12-12, on 75640e1, with the untestable stretch's ticket, comment and `Blocked by` line in the filing's decision point: pass, every line, both variants, as a walk-through.
+
+2026-12-12, on f99453e, with every part's blocker named on the `Blocked by` line: pass, every line of Variant A, as a walk-through; Variant B left out, its line given in the situation.
