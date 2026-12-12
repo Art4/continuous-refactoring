@@ -428,3 +428,11 @@ Track statement for a named ticket; the Claim's lack of a decision point read on
 the pick-up check for a named ticket; the `Done when` of a standing coverage plan; the bug text naming a test that
 lives only on the branch; the order of stretches without a dependency-breaking change; what the mergeable verdict's
 comment restates.
+
+**From the fourth field-test run of `coverage-complete`** (2026-12-12, on f99453e, before #307): the first bug on the
+way went the reference's path, clear and quick; a controller no step of the catalogue opens was brought under test
+through the project's browser client and a real database, as #307 now allows by principle; the floor rose by a full
+point; the pull request would merge. Named once, left to the agent: how a class too large for one sitting is cut (the
+run cut by routes, reading actions first, and an estimate in statements came out high). Intended, no change: a
+characterization test that holds an error status and points to the bug ticket. Not the suite's: Rector run late, a
+catalogue of the project's test helpers. The retro's call for the count of classes left stays declined.
