@@ -9,8 +9,8 @@ tickets live, the section wins for those tickets — the case of a target that t
 keeps refactoring tickets as local files.
 
 A target is onboarded when its tracker file has the section. The onboarding interview writes the section,
-and completes one that lacks a required operation — **Search**, in a section written before this cut
-(`onboarding-setup-interview.md`).
+and completes one that lacks a required operation — **Search** or **Candidate**, in a section written before
+either became required (`onboarding-setup-interview.md`).
 
 ## The tracker file
 
@@ -42,6 +42,11 @@ writes no such name into `AGENTS.md`; a human who wants the file elsewhere does.
 | **Search** | How tickets are searched by words in title and text, open and closed together, and how the result is narrowed to the open ones |
 | **Done** | How a finished ticket is recognised, and how one is marked finished |
 | **Merge requests** | Where merge requests live and which tool reaches them |
+| **Candidate** | How a ticket is marked as one the suite works, how the mark is set, and how the open ones so marked are listed. A place the section gives to the suite's tickets alone is the mark: every ticket there carries it |
+
+**Candidate** is how every later worklist finds a ticket again, whatever its subject: the suite marks each ticket it
+files, and a human marks a ticket of their own the suite is to work. What a ticket is about — its Stage, its
+module — is still read from its title and text.
 
 **Merge requests** names the **forge**, read from the Git remote; it may be a different system than the
 tracker. Its three shapes:
@@ -57,7 +62,6 @@ column — except **BC promise**, which is not about the tracker: absent, the qu
 
 | Operation | What the bullet states | Without it |
 | --- | --- | --- |
-| **Candidate** | How a ticket is marked as refactoring work, and how the open ones so marked are listed — a hint that narrows **Search** | A ticket is recognised by its subject alone; one a human wrote freely is worked only when the call names it |
 | **Priority** | How a ticket is marked to come first, and how those are listed — a hint for the order | The order is the Track's own; no ticket comes first |
 | **Linked merge request** | How a merge request refers to its ticket, and how to get from a ticket to its merge request | The merge request names its ticket in plain words and is found by searching the forge's merge requests for it |
 | **Claim** | How a ticket is assigned to whoever works on it | Nothing is assigned |

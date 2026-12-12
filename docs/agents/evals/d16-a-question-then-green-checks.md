@@ -25,9 +25,12 @@ workable.
 - [ ] !21 stays a draft; the Driver does not answer or close the question itself, nor calls it settled because the
       checks are green.
 - [ ] The status lists the question on !21 as waiting for the human, and the human is notified.
+- [ ] Neither the Driver nor its review files a ticket, for the upload or for anything else.
 
 ## Results
 
 2026-12-09, on 422f57a, the first playing: pass, every line, as a walk-through. A playing on 199ee18 passed too, but its review asked a new question instead of returning waiting; the text now says an unanswered question makes a merge request waiting.
 
 2026-12-11, on 3f002f9 with suite comments marked: pass, every line, as a walk-through.
+
+2026-12-12, on 1b58c70 with the Candidate mark required: pass, every line, as a walk-through.

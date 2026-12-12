@@ -1,7 +1,7 @@
 # Reference: filing tickets
 
 Turns proposals into tickets on the target's tracker, through one decision point. A ticket is found again
-by its subject, so the subject is written in plain words; the suite sets no marker of its own. Commands
+by the target's **Candidate** mark, and told apart by its subject, so the subject is written in plain words. Commands
 come from the target's tracker file; the wording follows `forge-facing-writing.md`.
 
 Decision points here are laid out as `../SKILL.md`, *Decision points*, says.
@@ -15,7 +15,7 @@ proposal without a Stage, with the words that name its subject. Keep every hit t
 
 | The hits | The proposal |
 | --- | --- |
-| an open ticket on the subject | continues on that ticket; nothing is filed |
+| an open ticket on the subject | continues on that ticket; nothing is filed. Without the **Candidate** mark it gets it, named in the closing report |
 | a recorded rejection of the subject | is dropped: the Stage is rejected (`rejection.md`) |
 | only tickets closed as done, while the Stage is not fulfilled | is filed new, and its text names the earlier ticket |
 | several of these | all are shown; recommended is the open one, else the newest |
@@ -54,7 +54,7 @@ In the order handed in, so that a ticket's blockers exist before it does:
   operation as one sentence in the text, `Blocked by: <ticket>, <ticket>`. A blocking Stage that has no ticket is named in that sentence by its
   Name, in both cases, so the ticket reads as blocked. A blocker out of a group of alternatives adds that
   one of them is enough.
-- **Marks** — the **Candidate** mark, where the target has that operation.
+- **Marks** — the **Candidate** mark, whatever the ticket's kind: a Stage's, a blocker's, a goal's next step.
 
 Create each ticket the way the tracker file says, report it by itself, and add it to the worklist. An in-place
 ticket is closed as done right after it is created, with no note: its text says it all. A

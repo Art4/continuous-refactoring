@@ -2,7 +2,8 @@
 
 Asks where a target's tickets live and how the **Refactoring operations** work there, and writes the answer
 as the `## Refactoring operations` section of the target's tracker file (`refactoring-operations.md`, *The
-tracker file*). That file is the interview's only write. `refactoring-operations.md` names the operations and their fallbacks,
+tracker file*). That file is the interview's only write, besides creating and setting the **Candidate** mark
+(step 5). `refactoring-operations.md` names the operations and their fallbacks,
 `tracker-file-templates.md` the templates; read both before step 1.
 
 Run the interview inline, where the human can answer. Six steps, in order: Explore, Ask, Check, Summarize,
@@ -36,7 +37,7 @@ Then name the case the rest of the interview follows:
 
 | The tracker file | Case |
 | --- | --- |
-| has the section with **Search**, **Done** and **Merge requests** | **Complete** — tell the human the target is onboarded and end the interview here |
+| has the section with **Search**, **Done**, **Merge requests** and **Candidate** | **Complete** — tell the human the target is onboarded and end the interview here |
 | has the section, a required operation is missing | **Incomplete** — the tracker and every bullet present are on record |
 | has no section, or does not exist | **New** |
 
@@ -46,7 +47,8 @@ Step 1 is done when each of the four is noted and the case is named.
 
 Open with one sentence saying what happens, for example "This repository is not set up for the skill suite
 yet. I have a few questions about where your tickets live, then I write one file." — or, for
-**Incomplete**, "The skill suite's section in your tracker file lacks **Search**. I'll add it."
+**Incomplete**, "The skill suite's section in your tracker file lacks **Candidate**, how its tickets are marked.
+I'll add it."
 
 Then say in plain prose what Explore found and which questions remain — both sentences are messages in
 the conversation, posted before the first question. Ask the questions one at a time: a title,
@@ -75,15 +77,17 @@ signs of one; the matched forge, worded with the reachability finding; Local Mar
 "none — the prepared branch is handed to me".
 
 **How do the operations work there?** GitHub, GitLab and Local Markdown take their template, and this
-question is answered. For any other tracker, go through **Search**, **Done**, **Linked merge request**,
+question is answered. For any other tracker, go through **Search**, **Done**, **Candidate**, **Linked merge request**,
 **Claim** and **Blocked by**, in that order. An operation the tracker file or
 the repository's own docs already answer is on record. Each remaining one is one question, its
 recommendation drawn from what those files say about the tracker; for an optional operation "not
-available" is an answer, and its bullet is left out.
+available" is an answer, and its bullet is left out. In the **Incomplete** case a missing **Candidate** is taken
+from the tracker's template where there is one, and asked otherwise.
 
 **Which marks does the target already use?** Asked only when Explore found one, and only about those:
 
-- a mark for refactoring work → proposed as **Candidate**; one for priority → as **Priority**;
+- a mark for refactoring work → proposed as **Candidate**, in place of the template's label; one for priority → as
+  **Priority**;
 - an `.out-of-scope/` folder → proposed as **Rejected**, in place of the template's bullet.
 
 Recommendation: take what is in use. A mark Explore did not find is left out without a question, and so is
@@ -107,7 +111,14 @@ as written** (it goes into the summary and the report as "not verified").
 - Autonomous run → a variant that answered is taken. Without one, the operation counts as unanswered,
   which step 4 handles.
 
-Step 3 is done when each command answered, or each failure has one of the three answers or none.
+**The tickets to mark.** Where **Candidate** is new to a section that had none, find the open tickets the worklist
+found by their subject before the mark was required: run the parser without a seed (`tooling-parser.md`), run
+**Search** with each Stage's Name and each Name of `worklist.md`, *Dropped Stages*, narrowed to the open tickets,
+and keep each hit that matches a Stage as `worklist.md`, step 1, says — whoever wrote it — and each open ticket
+such a hit names as its blocker. Closed tickets are not looked for.
+
+Step 3 is done when each command answered, or each failure has one of the three answers or none, and the tickets
+to mark are found where the paragraph above asks for them.
 
 ## 4. Summarize
 
@@ -123,6 +134,7 @@ below it, before the question is asked:
 > Left out: <each absent optional operation and what the skill suite does without it>.
 > Removed: <**Bookkeeping**, **Filed date**, **Comment author and time** — only where an existing section carries them>.
 > File: `<the tracker file>`, <created | section appended | section completed>.
+> Mark: <the mark to create, if any; where **Candidate** is new to the section, the open tickets to be marked, found in step 3>.
 
 Options: **write it** (recommended), **change an answer** (back to that question, through step 3 again
 when it touches **Search** or **Merge requests**, then this summary again), **stop** (nothing is written).
@@ -147,16 +159,20 @@ One file, the tracker file; say one status line when it is written. In every cas
 | File without the section | The section, appended; the rest of the file stays as it is |
 | **Incomplete** | The missing required bullets, placed in the reference's order; the **Bookkeeping**, **Filed date** and **Comment author and time** bullets removed; every other bullet left as written |
 
-Read the file back. Step 5 is done when the section carries **Search**, **Done** and **Merge requests**
-exactly as the summary showed them, and none of **Bookkeeping**, **Filed date** and **Comment author and
-time**.
+**The mark.** Two writes beside the file, both in an autonomous run as well: where the **Candidate** bullet says to
+create its mark once, create it; then set it on each ticket step 3 found to mark. The report names the mark created
+and every ticket marked.
+
+Read the file back. Step 5 is done when the section carries **Search**, **Done**, **Merge requests** and
+**Candidate** exactly as the summary showed them, and none of **Bookkeeping**, **Filed date** and **Comment author
+and time**, and the mark is set where this paragraph asks for it.
 
 ## 6. Report
 
 Tell the human, in plain prose:
 
 - **What was written** — the file, and whether it was created, extended or completed; what was already
-  there and left alone.
+  there and left alone; the mark created and the tickets marked.
 - **Commit it.** The tracker file is shared like code. It is left uncommitted in the working tree for the
   human to commit.
 - **What the skill suite does without** each operation that was left out, one line each.

@@ -10,9 +10,8 @@ Decision points here are laid out as `../SKILL.md`, *Decision points*, says.
 ## 1. The tickets
 
 Take the worklist's Investigation tickets — every open ticket found that matches no tooling-tree Stage and
-is no Housekeeping ticket — within the call's restriction. On a tracker that also holds other work, a
-ticket a human wrote is among them only through the target's **Candidate** mark or by being named in the
-call.
+is no Housekeeping ticket — within the call's restriction. A ticket a human wrote is among them through the
+target's **Candidate** mark or by being named in the call.
 
 The first row that applies:
 
@@ -37,7 +36,7 @@ files:
 
 | The hits | The proposal |
 | --- | --- |
-| an open ticket on the subject | is dropped; that ticket joins the worklist with Track and state, unless it is there already |
+| an open ticket on the subject | is dropped; that ticket joins the worklist with Track and state, unless it is there already, and gets the **Candidate** mark where it lacks it |
 | a recorded rejection of the subject (`rejection.md`, *Finding rejections*) | is dropped |
 | only tickets closed as done | stays, and its text will name the earlier ticket |
 | none | stays |
@@ -58,11 +57,6 @@ One decision point:
   them), **file others** — the human names which, as many as they want —, **file none**.
 - Say before the answer is taken: a proposal that is not filed is stored nowhere. A later exploration may
   come upon it again.
-- **The tracker also holds other work and the target has no Candidate operation** → the same decision
-  point asks how these tickets are marked. Options: a label, named by the human or proposed here (the
-  recommendation); no mark. Write the answer as the **Candidate** bullet into the target's
-  `## Refactoring operations` section, in the shape `tracker-file-templates.md` gives under *Bullets the
-  target chooses*. With no mark, say that a later run works these tickets when the call names them.
 
 Write each ticket chosen, strongest first, following `forge-facing-writing.md`:
 

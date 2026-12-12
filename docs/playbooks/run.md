@@ -14,7 +14,7 @@ A run ends when the merge request is open. More work is another call, not a long
 
 The suite keeps nothing between runs. Each one searches your tracker and your forge afresh: what is open, what is in review, what was merged, what you declined. If you closed a ticket by hand, merged something outside the suite or set a tool up yourself, the next run simply finds it that way.
 
-On a project the suite has not seen, the run begins with a short **onboarding**: where your tickets live and how a few operations work there. The answer is written as one section into your tracker file, `docs/agents/issue-tracker.md` unless your `AGENTS.md` or `CLAUDE.md` names another; commit that file. The run ends there: it reports the onboarding as complete, points out the changes in your working tree and recommends committing them and calling the skill again.
+On a project the suite has not seen, the run begins with a short **onboarding**: where your tickets live and how a few operations work there. The answer is written as one section into your tracker file, `docs/agents/issue-tracker.md` unless your `AGENTS.md` or `CLAUDE.md` names another; commit that file. The run ends there: it reports the onboarding as complete, points out the changes in your working tree and recommends committing them and calling the skill again. One of the operations is the mark the suite's tickets carry — on GitHub and GitLab the label `refactoring`, unless you use a label of your own. A project onboarded before the mark was required is asked for it once: the run adds it, marks the open tickets the suite worked so far, and ends the same way.
 
 The onboarding also asks whether your project promises stability to code outside it — your package's users, your application's addons — and where that promise is written. A project onboarded before this question existed is asked once at the start of its next run, and the run goes on. The answer decides whether the suite may delete an old API it replaced, or must keep it and mark it deprecated the way your promise says.
 
@@ -97,7 +97,7 @@ Nothing limits how many merge requests a run leaves open. Called repeatedly, Saf
 ## Steering what gets worked on
 
 - **A priority mark.** Where your tracker section says how a ticket is marked as priority, a ticket so marked comes first within its Track.
-- **Your own tickets.** A ticket you wrote is worked when your tracker section says how refactoring tickets are marked and it carries that mark, or when you name it in the call.
+- **Your own tickets.** A ticket you wrote is worked when it carries the mark your tracker section names for the suite's tickets, or when you name it in the call.
 - **Focus areas and refactoring goal.** Two lines in your `AGENTS.md` — `Focus areas: order intake, billing` and `Refactoring goal: convert legacy procedural code to OOP` — say where an exploration looks first and which shape the code should move towards.
 - **Declining.** Decline a tool at filing or selection and it is recorded with your reason, in the place your project names, and not proposed again. The tickets that depended on it are a decision point of their own.
 

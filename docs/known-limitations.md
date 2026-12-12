@@ -1,15 +1,13 @@
 # Known limitations
 
-## A ticket you wrote freely is only found when it is marked or named
+## A ticket you wrote is only found when it is marked or named
 
-The suite finds tickets by searching. Its own tickets name a tool or a module in plain words, so a
-search for that subject finds them. A ticket you wrote in your own words has no such handle. On a
-large tracker that also holds other work it is picked up in two cases only: your tracker section
-says how refactoring tickets are marked (the **Candidate** operation) and the ticket carries that
-mark, or you name the ticket in the call.
+The suite lists the open tickets by the mark your tracker section names for its tickets (the
+**Candidate** operation), and sets it on every ticket it files. A ticket you wrote is picked up in two
+cases only: it carries that mark, or you name it in the call. A ticket that waits for another one brings
+that blocker along, marked or not.
 
-**What to do:** set a mark for refactoring tickets — the suite proposes one the first time it files a
-structural ticket on such a tracker — or name the ticket: `/continuous-refactoring-run ticket 42`.
+**What to do:** set the mark on your ticket, or name it: `/continuous-refactoring-run ticket 42`.
 
 ## The suite cannot run a skill that only you can call
 
@@ -229,7 +227,7 @@ The closing report's **Status** line always says why. The usual reasons:
 | Status says | Cause | What to do |
 |---|---|---|
 | No Git repository | The suite's only hard requirement is missing | `git init` in the target, call again |
-| The onboarding ran and ended | The tracker file had no section for the suite, or lacked a required operation; you stopped the interview, or a required answer was missing — in a run on its own also a **Search** or merge-request command that failed with no working variant found | Call again and answer; commit your tracker file once it is written, then call again to start a run |
+| The onboarding ran and ended | The tracker file had no section for the suite, or lacked a required operation — once for a project onboarded before its tickets' mark was required; you stopped the interview, or a required answer was missing — in a run on its own also a **Search** or merge-request command that failed with no working variant found | Call again and answer; commit your tracker file once it is written, then call again to start a run |
 | A run ends because of the tracker file | Your `AGENTS.md` or `CLAUDE.md` names a tracker file outside the repository, a URL or a path; the report names it | Name a file inside the repository, or remove the line to use the default path |
 | A decision point is laid out and nothing was written | The run was interactive and nobody answered | Call again and answer, or say "do it yourself" in the call |
 | Safety Net is unfinished | An autonomous run found nothing workable in Safety Net while it is unfinished; the report lists the Safety Net's tickets that hold it up | Merge, unblock or answer what the report lists, or name another Track |

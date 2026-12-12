@@ -37,7 +37,7 @@ subagents of its own, and a subagent cannot start any.
 
 1. `../continuous-refactoring-run/SKILL.md` is missing → stop, and say the skill needs its symlink beside this one.
 2. Find the tracker file (`../continuous-refactoring-run/references/refactoring-operations.md`, *The tracker file*).
-   No `## Refactoring operations` section, or one lacking **Search**, **Done** or **Merge requests** → the onboarding
+   No `## Refactoring operations` section, or one lacking **Search**, **Done**, **Merge requests** or **Candidate** → the onboarding
    asks a human, and a subagent can ask nobody: invoke `continuous-refactoring-run` here, in this session. The Driver
    stops when that run ends, and the human commits and calls again.
 3. Read `AGENTS.md`. Its rules win over the environment's defaults, and every subagent's prompt carries them.
@@ -84,7 +84,9 @@ subagents of its own, and a subagent cannot start any.
    *Stops*: they hold before the cadence, not after it.
 
 Forge text follows `../continuous-refactoring-run/references/forge-facing-writing.md`. An open question stays the
-human's: the Driver never answers it, and posts nothing on a waiting ticket.
+human's: the Driver never answers it, and posts nothing on a waiting ticket. The Driver and its review file no
+ticket and change no file of the target: a ticket they would file goes into the status, worded for the human, and a
+run files what it finds itself.
 
 ## Between rounds
 
