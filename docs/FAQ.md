@@ -32,7 +32,8 @@ says it. For a scheduled job that is one more phrase in the command.
 
 Without the autonomous hint, the run ends at its first decision point. What you find afterwards is
 that decision point as a report — what it found, the options, what it recommends — and nothing was
-written. That is deliberate: a call nobody attends should not surprise you.
+written, unless you named a ticket whose plan already stands: the run builds that plan on a branch and stops before
+the merge request. That is deliberate: a call nobody attends should not surprise you.
 
 ## Why doesn't the suite keep any state of its own?
 

@@ -1,0 +1,1 @@
+A run now says which writes may come before its first decision point. A ticket you name in the call counts as chosen, so the run assigns it to itself without asking. A plan already on the ticket that still stands is built without asking again. A bug found on the way is filed without asking. Everything else before the first decision point only reads.

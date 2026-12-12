@@ -49,7 +49,7 @@ Housekeeping and Investigation replace steps 5 to 7 with their own way to a tick
 
 ### Decision points and the two modes
 
-Every write to your tracker, your forge or your files follows from a **decision point**: findings, options, one recommendation. Everything before the first one is read-only.
+Every write to your tracker, your forge or your files follows from a **decision point**: findings, options, one recommendation. Your call counts as one for what it states: a ticket you name is chosen, and the suite assigns it to itself. So does a plan already on the ticket that still stands: the suite builds it. Everything else before the first decision point only reads; a bug found on the way is filed without one.
 
 - **Interactive**, the default: the suite asks and waits.
 - **Autonomous**, said in the call or mid-run: the suite takes its recommendation and says so in a sentence.
