@@ -207,6 +207,13 @@
           "requires": ["coverage-metadata-required"],
           "waits_for": [],
           "applies_when": "The project runs its tests with PHPUnit 10 or newer, not with Pest."
+        },
+        {
+          "slug": "coverage-complete",
+          "name": "Test Coverage: Complete",
+          "track": "Guardrails",
+          "requires": ["coverage-metadata-required"],
+          "waits_for": []
         }
       ]
     },

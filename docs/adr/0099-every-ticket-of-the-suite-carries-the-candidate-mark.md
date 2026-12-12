@@ -2,6 +2,8 @@
 
 > Amends [ADR-0074](0074-state-lives-in-the-tracker-found-by-search.md): **Candidate** is required again, and the
 > worklist lists the open tickets by it instead of searching each Stage's Name.
+> Amended by [ADR-0100](0100-the-suite-raises-test-coverage-to-100-percent.md): a bug the suite finds is filed
+> without the mark.
 
 ADR-0074 made **Candidate** an optional hint: a marker the suite requires is a ticket a human forgot to mark, and a
 ticket that names its subject is found by searching for it. That held for a Stage's ticket, whose title names its

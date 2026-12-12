@@ -38,7 +38,7 @@ The first row that applies:
 | --- | --- |
 | **needs base update** | has an open merge request (below) that is blocked (`updating-the-base.md`, *A blocked merge request*) |
 | **in review** | has an open merge request |
-| **blocked** | names a blocker that is not done, or one that has no ticket yet: per **Blocked by**, or, without that operation, in the sentence `Blocked by: …` in its text |
+| **blocked** | names a blocker that is not done, or one that has no ticket yet: per **Blocked by**, or, without that operation, in the sentence `Blocked by: …` in its text. A coverage ticket's blockers that its comments name as blocking a part block it only together: one of them done frees its part, whatever the tracker file says of when a ticket is unblocked, and the ticket's `Blocked by` line stays as it is |
 | **waiting** | its newest open question has no answer after it (`design-point.md`, *Open questions*); or, for this run, reconcile's question about its closed merge request went unanswered |
 | **workable** | none of the above |
 

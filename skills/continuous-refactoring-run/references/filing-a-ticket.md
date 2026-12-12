@@ -49,17 +49,27 @@ In the order handed in, so that a ticket's blockers exist before it does:
   Level 3", "PHPStan Level 2: shrink the baseline", "PHP CS Fixer: take in the remaining rules".
 - **Text** — for a reader who does not know the skill suite: what the tool is and what the project gains
   (the Role's Purpose), what the merge request will contain (its MR scope), and its `search` words
-  written out. A proposal through an Opener adds the Opener's line and the link to the comment that wrote it.
+  written out. A coverage ticket's text gives the coverage measured, not the classes under 100 %, which each run
+  reads afresh. A proposal through an Opener adds the Opener's line and the link to the comment that wrote it.
 - **Blockers** — the tickets of the Stages that block it, the way **Blocked by** says; without that
   operation as one sentence in the text, `Blocked by: <ticket>, <ticket>`. A blocking Stage that has no ticket is named in that sentence by its
   Name, in both cases, so the ticket reads as blocked. A blocker out of a group of alternatives adds that
   one of them is enough.
-- **Marks** — the **Candidate** mark, whatever the ticket's kind: a Stage's, a blocker's, a goal's next step.
+- **Marks** — the **Candidate** mark, whatever the ticket's kind: a Stage's, a blocker's, a goal's next step. A bug
+  alone goes without it (below).
 
 Create each ticket the way the tracker file says, report it by itself, and add it to the worklist. An in-place
 ticket is closed as done right after it is created, with no note: its text says it all. A
 ticket filed with a question still open gets it as its first comment, an open question
 (`design-point.md`, *Open questions*); the ticket is waiting until someone answers.
+
+## A bug found on the way
+
+A test that holds what the code does, where that looks wrong (`implement-point.md`, step 3), finds a bug. A bug is
+the human's: fixing it changes behaviour. Search first as in step 1, by the words that name it; with no open hit, file
+it with no decision point, in an autonomous run too: a title that names the behaviour, a text with what the code does,
+what it seems meant to do, where (file and line) and the test that holds it. No **Candidate** mark, so that no run
+picks it up. The merge request and the closing report link it.
 
 Filing is done when every proposal has a ticket, continues on an existing one, or was declined or left
 unfiled by decision.

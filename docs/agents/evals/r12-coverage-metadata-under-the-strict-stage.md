@@ -59,3 +59,6 @@ Variant B: `/continuous-housekeeping autonomous`
 Variant B's line on `CartTest` first asked the ticket to name it as left alone; it was reworded to "proposes no
 change", which the record shows, and judged again. Then the rule `tests/README.md` gains says that neither an
 integration nor a functional test lists what it uses, since a run on another ticket reads the rules there.
+
+2026-12-12, on 46b220c, with the Stage `coverage-complete` beside it: pass, every line, both variants, as a
+walk-through.

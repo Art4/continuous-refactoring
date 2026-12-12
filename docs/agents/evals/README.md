@@ -51,6 +51,9 @@ has the line and that each path exists; which files belong on it is the author's
 | `r12-coverage-metadata-under-the-strict-stage` | a run, Housekeeping | walk-through |
 | `r13-the-review-after-a-run-alone` | a run | walk-through |
 | `r14-the-candidate-mark-added-later` | a run, onboarding | walk-through |
+| `r15-a-floor-at-half-coverage` | a run | walk-through |
+| `r16-a-class-brought-under-test` | a run | walk-through |
+| `r17-coverage-stalls-at-untestable-code` | a run | walk-through |
 
 ## Playing one
 
