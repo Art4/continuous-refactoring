@@ -767,7 +767,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring-run/references/implement-point.md": 2630,
     "skills/continuous-refactoring-run/references/investigation-track.md": 1190,
     "skills/continuous-refactoring-run/references/local-issue-tracker-template.md": 120,
-    "skills/continuous-refactoring-run/references/onboarding-setup-interview.md": 2000,
+    "skills/continuous-refactoring-run/references/onboarding-setup-interview.md": 2100,
     "skills/continuous-refactoring-run/references/opening-a-merge-request.md": 1490,
     "skills/continuous-refactoring-run/references/own-pack.md": 750,
     "skills/continuous-refactoring-run/references/packs/generic/bc-promise.md": 1370,

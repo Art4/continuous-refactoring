@@ -2,7 +2,8 @@
 
 Asks where a target's tickets live and how the **Refactoring operations** work there, and writes the answer
 as the `## Refactoring operations` section of the target's tracker file (`refactoring-operations.md`, *The
-tracker file*). That file is the interview's only write, besides setting the **Candidate** mark (step 5). `refactoring-operations.md` names the operations and their fallbacks,
+tracker file*). That file is the interview's only write, besides creating and setting the **Candidate** mark
+(step 5). `refactoring-operations.md` names the operations and their fallbacks,
 `tracker-file-templates.md` the templates; read both before step 1.
 
 Run the interview inline, where the human can answer. Six steps, in order: Explore, Ask, Check, Summarize,
@@ -110,7 +111,14 @@ as written** (it goes into the summary and the report as "not verified").
 - Autonomous run → a variant that answered is taken. Without one, the operation counts as unanswered,
   which step 4 handles.
 
-Step 3 is done when each command answered, or each failure has one of the three answers or none.
+**The tickets to mark.** Where **Candidate** is new to a section that had none, find the open tickets the worklist
+found by their subject before the mark was required: run the parser without a seed (`tooling-parser.md`), run
+**Search** with each Stage's Name and each Name of `worklist.md`, *Dropped Stages*, narrowed to the open tickets,
+and keep each hit that matches a Stage as `worklist.md`, step 1, says — whoever wrote it — and each open ticket
+such a hit names as its blocker. Closed tickets are not looked for.
+
+Step 3 is done when each command answered, or each failure has one of the three answers or none, and the tickets
+to mark are found where the paragraph above asks for them.
 
 ## 4. Summarize
 
@@ -126,7 +134,7 @@ below it, before the question is asked:
 > Left out: <each absent optional operation and what the skill suite does without it>.
 > Removed: <**Bookkeeping**, **Filed date**, **Comment author and time** — only where an existing section carries them>.
 > File: `<the tracker file>`, <created | section appended | section completed>.
-> Mark: <the mark to create, if any; where **Candidate** is new to the section, the open tickets to be marked, found as step 5, *The mark*, says>.
+> Mark: <the mark to create, if any; where **Candidate** is new to the section, the open tickets to be marked, found in step 3>.
 
 Options: **write it** (recommended), **change an answer** (back to that question, through step 3 again
 when it touches **Search** or **Merge requests**, then this summary again), **stop** (nothing is written).
@@ -151,12 +159,9 @@ One file, the tracker file; say one status line when it is written. In every cas
 | File without the section | The section, appended; the rest of the file stays as it is |
 | **Incomplete** | The missing required bullets, placed in the reference's order; the **Bookkeeping**, **Filed date** and **Comment author and time** bullets removed; every other bullet left as written |
 
-**The mark.** Where the **Candidate** bullet says to create its mark once, create it. Where this write adds
-**Candidate** to a section that had none, mark the open tickets the suite worked without it: run the parser without
-a seed (`tooling-parser.md`), run **Search** with each Stage's Name and each Name of `worklist.md`, *Dropped Stages*,
-narrowed to the open tickets, and mark each hit that matches a Stage as `worklist.md`, step 1, says, and each open
-ticket such a hit names as its blocker. Closed tickets stay unmarked. In an autonomous run as well; the report names
-every ticket marked.
+**The mark.** Two writes beside the file, both in an autonomous run as well: where the **Candidate** bullet says to
+create its mark once, create it; then set it on each ticket step 3 found to mark. The report names the mark created
+and every ticket marked.
 
 Read the file back. Step 5 is done when the section carries **Search**, **Done**, **Merge requests** and
 **Candidate** exactly as the summary showed them, and none of **Bookkeeping**, **Filed date** and **Comment author
