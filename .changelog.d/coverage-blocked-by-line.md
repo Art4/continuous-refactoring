@@ -1,1 +1,0 @@
-When no part of a coverage ticket is left unblocked, its `Blocked by` line now names every ticket that blocks one of its parts — the one filed in this run and those named in earlier comments — not only the new one.
