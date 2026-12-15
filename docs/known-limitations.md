@@ -181,6 +181,15 @@ the last word on it.
 
 **What to do:** look at that gate's result in CI before you merge, or install what it needs locally.
 
+## Coverage can drop when the PHP version or the coverage driver changes
+
+Coverage drivers count lines differently, and which line PHP gives an instruction to can change from one PHP
+version to the next. A merge request that upgrades PHP or switches the driver can therefore measure less with no
+test lost. The suite then sets the coverage floor to the new value, lower too, and names the old and the new value
+in the merge request.
+
+**What to do:** check the two values in that merge request; a large drop is worth a look at the coverage report.
+
 ## Without a recorded BC promise, old APIs stay beside new ones
 
 Whether your project promises stability to code outside it — your package's users, your application's
