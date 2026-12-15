@@ -3,6 +3,8 @@
 > Amended by [ADR-0089](0089-secret-detection-on-request.md): Secret Detection is on request too.
 > Amended by [ADR-0093](0093-the-bc-promise-is-a-tool-on-request-with-an-opener.md): a Tool on request may be
 > proposed, as a question, once an Opener was seen.
+> Amended by [ADR-0101](0101-infection-helps-reach-full-coverage.md): Infection is recommended; its minimum score is
+> on request.
 
 > Amends [ADR-0079](0079-tooling-model-roles-tools-stages-in-packs.md): a Tool has a third status, and `after` is
 > renamed `waits_for`. Amends [ADR-0082](0082-psalm-taint-analysis-is-a-guardrails-stage.md): Semgrep no longer
@@ -11,8 +13,6 @@
 > Supersedes in part [ADR-0005](0005-tooling-tree-not-baseline-skill.md).
 
 > Amends [ADR-0019](0019-static-analyzer-mutual-exclusion-and-taint-analysis-node.md), [ADR-0045](0045-semgrep-owasp-top-ten-node.md), [ADR-0074](0074-state-lives-in-the-tracker-found-by-search.md) and [ADR-0084](0084-phpstan-levels-wait-for-rector-and-the-phpunit-set-is-guardrails.md).
-> Amended by [ADR-0101](0101-infection-helps-reach-full-coverage.md): Infection is recommended; its minimum score is
-> on request.
 
 Every recommended Tool is proposed to every target its Pack applies to. For some that is noise. Semgrep was close to
 useless on young projects that already had their guardrails: it finds little in code written under them, and pays off
