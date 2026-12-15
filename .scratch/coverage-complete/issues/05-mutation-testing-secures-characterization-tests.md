@@ -1,23 +1,52 @@
 # 05 — Mutation testing secures the characterization tests
 
 Type: task
-Status: needs-triage
+Status: ready-for-agent
 Blocked by: —
 
 Coverage measures what runs, not what is checked: a test without an assertion reaches 100 %. `coverage-complete`
-writes many characterization tests, and they are where a test that only runs the code is most likely. Today
-Infection opens only through a plan whose pin checks little (`packs/php/infection.md`, *Opener*). The maintainer has
-seen mutation testing used early secure characterization tests well, and wants it discussed in a grilling round of its
-own (2026-12-15). Source: the phpunit.expert analysis and the maintainer's notes from a training with Sebastian
-Bergmann, both in the hub.
+writes many characterization tests, and mutation testing is the tool that shows whether they check what they run.
+`coverage-complete` itself stays about coverage alone: mutation testing helps reach it with tests worth having, it
+adds no criterion. Infection was kept on request for lack of experience with it; the maintainer has that now.
+Settled in a grilling round with the maintainer, 2026-12-15.
 
-Open questions:
+## Decisions
 
-- Does a coverage ticket open Infection, and when: with its first part, or once a share of the classes is covered?
-- Does each part run Infection only over its own class (`--filter`), and does the merge request report the score?
-- Is a minimum set per part, or only the Ratchet `infection.md` already has?
-- What happens to a surviving mutant: blocks the part, becomes a candidate, or a comment for the human?
-- The group `characterization` marks these tests; does mutation testing aim at that group?
-- **Where small tests are missing** (decided to go with this ticket): with tests of every size counted in the
-  coverage, find the classes that are covered only by medium or large tests and add small tests there. The maintainer
-  expects this analysis to belong to `coverage-complete` itself, later.
+**The Stage `infection` (Tool Infection), Recommended once `coverage-complete` applies.**
+- Proposed before `coverage-complete`; `coverage-complete` does not wait for it.
+- MR scope: the dependency and a config (`testFramework`, `source`); no minimum score, no CI job (a CI job with
+  nothing to fail on would only inform; a target may add one itself).
+- Fulfilled when Infection runs locally.
+- Its Openers go: a Recommended Tool needs none.
+
+**The Stage `infection-minimum` (Tool Infection Minimum), on request, no Opener.** In `infection.md` too, after the
+pattern of Psalm and Psalm Taint Analysis. Needs `infection`. Holds what `infection` does today about the score, so
+the maintainer can still set it up to gain experience with it:
+- `minMsi` and `minCoveredMsi`, set by one full run;
+- the CI job over the diff (`--git-diff-filter=AM`), failing below the minimum;
+- the Ratchet, with the metadata Stages' exception (`coverage-floor.md`, *Two exceptions*);
+- the Housekeeping full run that raises the minimum.
+- The search reads the escaped-mutant log for the signal *Untested or hard to test* only where this Stage is
+  fulfilled: without full runs the log has gaps.
+
+**A part of a coverage ticket**, where the Role Mutation Testing is filled:
+- after its characterization tests, it mutates its own class alone (`infection --filter=src/Checkout.php`,
+  `pest --mutate --class=App\Checkout`), never the whole code;
+- an escaped mutant gets an assertion that holds what the code does;
+- the merge request names the mutants left, each with its reason (equivalent, would need a restructuring); no score,
+  no threshold: a part is done at 100 % coverage as before;
+- it raises no minimum (as Q22 of `../spec.md`);
+- without the Role filled, or where the tool does not run locally, the part goes on without it and says so. A part
+  never fetches Infection for itself.
+
+**Pest:** the same rules for the Role; `pest-mutate` no longer needs `--min` in a CI job.
+
+## Later (ideas, not part of this ticket)
+
+- Mutation testing for every merge request that writes new test classes, structural tickets too (Q20).
+- Whether `infection-minimum`'s Ratchet over MSI pays off: judge once it has been seen in the field.
+
+## Done when
+
+`infection.md`, `pest-mutate.md`, `pack.json`, the coverage ticket's steps (`planning-a-baseline-ticket.md`,
+`implement-point.md`), the signals and the docs read as above; the scenarios that cover Infection are played.
