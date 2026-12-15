@@ -293,7 +293,8 @@ every class under test. Its ticket stays open for many merge requests, one class
 changes often and much of it is untested.
 
 The tests it writes are characterization tests. They record what the code does today, even where that looks
-wrong. A suspected bug is not fixed: the suite opens a ticket for you, leaves it unmarked so that no run picks it
+wrong, and carry the group `characterization`, so you can later find them and replace them with tests of what
+the code should do. A suspected bug is not fixed: the suite opens a ticket for you, leaves it unmarked so that no run picks it
 up, and links it in the merge request. Where code offers a test no way in, the suite makes a small change that
 keeps behaviour, such as a constructor parameter whose default does what the code did before, or a call moved
 into a method a test can override. Each change is one commit, and the test that needs it is in the same merge
