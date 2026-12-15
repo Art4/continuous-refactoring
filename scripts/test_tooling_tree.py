@@ -882,7 +882,7 @@ class SuiteDataTests(unittest.TestCase):
     def test_the_tracks_hold_the_stages_a_ticket_is_filed_for(self):
         out = self.compute({})
         self.assertEqual(len(out["tracks"]["Safety Net"]["nodes"]), 18)
-        self.assertEqual(len(out["tracks"]["Guardrails"]["nodes"]), 23)
+        self.assertEqual(len(out["tracks"]["Guardrails"]["nodes"]), 24)
         listed = {n["node"] for t in out["tracks"].values() for n in t["nodes"]}
         self.assertNotIn("psalm", listed)
 
@@ -998,13 +998,27 @@ class SuiteDataTests(unittest.TestCase):
         out = self.compute({**ready, "not_applicable": ["roave-bc-check"]})
         self.assertIn("rector-type-coverage", out["tracks"]["Safety Net"]["workable"])
 
-    def test_mutation_testing_is_on_request_and_pest_takes_its_place(self):
-        self.assertEqual(self.model["tools"]["infection"]["status"], "on-request")
-        self.assertEqual(self.model["stages"]["infection"]["requires"], ["testing"])
-        self.assertEqual(self.model["stages"]["infection"]["waits_for"], ["coverage-floor"])
-        out = self.compute({"fulfilled": ["pest-mutate"], "requested": ["infection"]})
+    def test_mutation_testing_is_recommended_and_pest_takes_its_place(self):
+        self.assertEqual(self.model["tools"]["infection"]["status"], "recommended")
+        self.assertEqual(self.model["stages"]["infection"]["requires"], ["coverage-metadata-required"])
+        self.assertEqual(self.model["stages"]["infection"]["waits_for"], [])
+        self.assertIsNone(self.model["roles"]["mutation-testing"]["signal"])
+        out = self.compute({"fulfilled": ["pest-mutate"]})
         self.assertEqual({r["role"]: r["filled_by"] for r in out["roles"]}["mutation-testing"], "pest-mutate")
         self.assertIn("infection", [t["tool"] for t in out["tools"] if t["out"]])
+
+    def test_infection_comes_before_the_coverage_it_helps_reach(self):
+        safety_net = [s for s in self.model["stages"] if self.model["stages"][s]["track"] == "Safety Net"]
+        out = self.compute({"fulfilled": safety_net + ["coverage-floor", "coverage-metadata-required"]})
+        backlog = out["tracks"]["Guardrails"]["backlog"]
+        self.assertLess(backlog.index("infection"), backlog.index("coverage-complete"))
+
+    def test_the_mutation_score_is_on_request_and_carries_the_signal(self):
+        self.assertEqual(self.model["tools"]["infection-minimum"]["status"], "on-request")
+        self.assertEqual(self.model["stages"]["infection-minimum"]["requires"], ["infection"])
+        self.assertEqual(self.model["roles"]["mutation-score"]["signal"], "Untested / hard-to-test")
+        self.assertNotIn("infection-minimum", self.compute({})["tracks"]["Guardrails"]["backlog"])
+        self.assertIn("infection-minimum", self.compute({"requested": ["infection-minimum"]})["tracks"]["Guardrails"]["backlog"])
 
     def test_the_security_scanners_are_proposed_only_on_request(self):
         for slug in ("semgrep", "psalm-taint-analysis"):
@@ -1020,11 +1034,11 @@ class SuiteDataTests(unittest.TestCase):
 
     def test_a_php_floor_below_a_tools_minimum_blocks_its_first_stage(self):
         out = self.compute({"runtime": {"php": "5.6"}})
-        self.assertEqual({b["node"] for b in out["runtime_blocked"]}, {"phpstan-level-0"})
-        out = self.compute({"runtime": {"php": "5.6"}, "requested": ["infection"]})
         self.assertEqual({b["node"] for b in out["runtime_blocked"]}, {"phpstan-level-0", "infection"})
+        out = self.compute({"runtime": {"php": "5.6"}, "requested": ["infection-minimum"]})
+        self.assertEqual({b["node"] for b in out["runtime_blocked"]}, {"phpstan-level-0", "infection", "infection-minimum"})
         out = self.compute({"runtime": {"php": "5.2"}})
-        self.assertEqual({b["node"] for b in out["runtime_blocked"]}, {"phpstan-level-0", "php-cs-fixer-adoption", "phpunit"})
+        self.assertEqual({b["node"] for b in out["runtime_blocked"]}, {"phpstan-level-0", "php-cs-fixer-adoption", "phpunit", "infection"})
         self.assertEqual(self.compute({"runtime": {"php": "8.3"}})["runtime_blocked"], [])
 
     def test_the_tracks_partition_the_ticketable_stages(self):

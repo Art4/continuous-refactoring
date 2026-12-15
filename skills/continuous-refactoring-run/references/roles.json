@@ -53,6 +53,12 @@
       "slug": "mutation-testing",
       "name": "Mutation Testing",
       "purpose": "Small faults are planted in the code one at a time, and the tests must notice each: they are judged by what they catch, not by what they reach.",
+      "signal": null
+    },
+    {
+      "slug": "mutation-score",
+      "name": "Mutation Score",
+      "purpose": "A minimum share of planted faults the tests must catch is enforced on every change and only rises.",
       "signal": "Untested / hard-to-test"
     },
     {

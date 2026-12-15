@@ -2,6 +2,7 @@
 
 > Amends [ADR-0099](0099-every-ticket-of-the-suite-carries-the-candidate-mark.md): a bug the suite finds is filed
 > without the **Candidate** mark.
+> Amended by [ADR-0101](0101-infection-helps-reach-full-coverage.md): a part judges its tests by mutation testing.
 
 Untested code is legacy code. The suite measured coverage, but nothing raised it: the coverage floor only kept it from
 falling, and no step wrote the commit that would lift the floor. The untested signal counted a file only far under the

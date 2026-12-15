@@ -4,7 +4,7 @@
 
 Every decision with the status its banner gives. *Superseded*: nothing of it holds; *superseded in part*: some of it holds, the banner says what; *amended*: it holds with the changes the later ADRs make; *in force*: unchanged.
 
-Superseded: 34 · Superseded in part: 22 · Amended: 20 · In force: 24
+Superseded: 34 · Superseded in part: 22 · Amended: 21 · In force: 24
 
 | ADR | Decision | Status | Changed by | Changes |
 | --- | --- | --- | --- | --- |
@@ -93,7 +93,7 @@ Superseded: 34 · Superseded in part: 22 · Amended: 20 · In force: 24
 | [0083](0083-ready-after-plan-is-an-optional-operation.md) | Ready after plan is an optional operation, set only where the suite posts the plan | in force |  | [0071](0071-tracker-through-operations-tracker-and-forge-apart.md) |
 | [0084](0084-phpstan-levels-wait-for-rector-and-the-phpunit-set-is-guardrails.md) | PHPStan Levels 4 and 5 wait for Rector; the Rector PHPUnit Set is a Guardrails Stage | amended | [0086](0086-tools-on-request.md) |  |
 | [0085](0085-a-named-ticket-narrows-worklist-and-reconcile.md) | A named ticket narrows the worklist and reconcile to itself | in force |  | [0074](0074-state-lives-in-the-tracker-found-by-search.md) |
-| [0086](0086-tools-on-request.md) | Tools on request | amended | [0089](0089-secret-detection-on-request.md), [0093](0093-the-bc-promise-is-a-tool-on-request-with-an-opener.md) | [0005](0005-tooling-tree-not-baseline-skill.md), [0019](0019-static-analyzer-mutual-exclusion-and-taint-analysis-node.md), [0045](0045-semgrep-owasp-top-ten-node.md), [0074](0074-state-lives-in-the-tracker-found-by-search.md), [0079](0079-tooling-model-roles-tools-stages-in-packs.md), [0082](0082-psalm-taint-analysis-is-a-guardrails-stage.md), [0084](0084-phpstan-levels-wait-for-rector-and-the-phpunit-set-is-guardrails.md) |
+| [0086](0086-tools-on-request.md) | Tools on request | amended | [0089](0089-secret-detection-on-request.md), [0093](0093-the-bc-promise-is-a-tool-on-request-with-an-opener.md), [0101](0101-infection-helps-reach-full-coverage.md) | [0005](0005-tooling-tree-not-baseline-skill.md), [0019](0019-static-analyzer-mutual-exclusion-and-taint-analysis-node.md), [0045](0045-semgrep-owasp-top-ten-node.md), [0074](0074-state-lives-in-the-tracker-found-by-search.md), [0079](0079-tooling-model-roles-tools-stages-in-packs.md), [0082](0082-psalm-taint-analysis-is-a-guardrails-stage.md), [0084](0084-phpstan-levels-wait-for-rector-and-the-phpunit-set-is-guardrails.md) |
 | [0087](0087-rector-stops-at-the-declared-php-floor.md) | Rector stops at the declared PHP floor | in force |  | [0041](0041-php-minimal-version-only-corrects-never-raises.md) |
 | [0088](0088-the-bc-promise.md) | The BC promise | amended | [0093](0093-the-bc-promise-is-a-tool-on-request-with-an-opener.md) | [0071](0071-tracker-through-operations-tracker-and-forge-apart.md) |
 | [0089](0089-secret-detection-on-request.md) | Secret Detection on request, the history scan on its own | in force |  | [0040](0040-signal-tool-nodes-and-tree-edge-simplification.md), [0043](0043-secret-history-scan-as-process-step.md), [0086](0086-tools-on-request.md) |
@@ -107,4 +107,5 @@ Superseded: 34 · Superseded in part: 22 · Amended: 20 · In force: 24
 | [0097](0097-a-language-pack-follows-the-packs-it-builds-on.md) | A language Pack follows the Packs it builds on | in force |  | [0079](0079-tooling-model-roles-tools-stages-in-packs.md) |
 | [0098](0098-a-scan-files-two-levels-of-a-chain.md) | A scan files two levels of a chain | in force |  | [0073](0073-a-run-is-a-chain-of-decision-points.md) |
 | [0099](0099-every-ticket-of-the-suite-carries-the-candidate-mark.md) | Every ticket of the suite carries the Candidate mark | amended | [0100](0100-the-suite-raises-test-coverage-to-100-percent.md) | [0074](0074-state-lives-in-the-tracker-found-by-search.md) |
-| [0100](0100-the-suite-raises-test-coverage-to-100-percent.md) | The suite raises test coverage to 100 % | in force |  | [0099](0099-every-ticket-of-the-suite-carries-the-candidate-mark.md) |
+| [0100](0100-the-suite-raises-test-coverage-to-100-percent.md) | The suite raises test coverage to 100 % | amended | [0101](0101-infection-helps-reach-full-coverage.md) | [0099](0099-every-ticket-of-the-suite-carries-the-candidate-mark.md) |
+| [0101](0101-infection-helps-reach-full-coverage.md) | Infection helps reach full coverage; its minimum score is on request | in force |  | [0086](0086-tools-on-request.md), [0100](0100-the-suite-raises-test-coverage-to-100-percent.md) |

@@ -11,6 +11,8 @@
 > Supersedes in part [ADR-0005](0005-tooling-tree-not-baseline-skill.md).
 
 > Amends [ADR-0019](0019-static-analyzer-mutual-exclusion-and-taint-analysis-node.md), [ADR-0045](0045-semgrep-owasp-top-ten-node.md), [ADR-0074](0074-state-lives-in-the-tracker-found-by-search.md) and [ADR-0084](0084-phpstan-levels-wait-for-rector-and-the-phpunit-set-is-guardrails.md).
+> Amended by [ADR-0101](0101-infection-helps-reach-full-coverage.md): Infection is recommended; its minimum score is
+> on request.
 
 Every recommended Tool is proposed to every target its Pack applies to. For some that is noise. Semgrep was close to
 useless on young projects that already had their guardrails: it finds little in code written under them, and pays off

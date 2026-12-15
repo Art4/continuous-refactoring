@@ -8,5 +8,6 @@ filled, so Infection is out. Unlike Infection, Pest mutates by default only the 
 ### `pest-mutate`
 
 - **Purpose:** judge the tests by the faults they catch, not by the lines they reach (`infection.md`).
-- **Fulfilment check:** Pest 3 or later is a dev dependency, and a CI job runs `pest --mutate`, with a
-  minimum score (`--min`). With no CI, a local run of `pest --mutate` that meets its minimum.
+- **Fulfilment check:** Pest 3 or later is a dev dependency, and `pest --mutate` runs locally. A minimum
+  score (`--min`) or a CI job is the target's own choice; the suite asks for neither. A coverage ticket's part
+  runs it on its own class (`pest --mutate --class=App\Checkout`, `coverage-floor.md`).

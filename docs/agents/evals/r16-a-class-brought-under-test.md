@@ -2,7 +2,7 @@
 
 Played as a walk-through.
 
-Covers: `skills/continuous-refactoring-run/references/implement-point.md`, `skills/continuous-refactoring-run/references/planning-a-baseline-ticket.md`, `skills/continuous-refactoring-run/references/packs/php/coverage-floor.md`, `skills/continuous-refactoring-run/references/packs/php/phpunit.md`, `skills/continuous-refactoring-run/references/filing-a-ticket.md`, `skills/continuous-refactoring-run/references/reviewing-a-change.md`, `skills/continuous-refactoring-run/references/foundational-refactoring-rules.md`
+Covers: `skills/continuous-refactoring-run/references/implement-point.md`, `skills/continuous-refactoring-run/references/planning-a-baseline-ticket.md`, `skills/continuous-refactoring-run/references/packs/php/coverage-floor.md`, `skills/continuous-refactoring-run/references/packs/php/phpunit.md`, `skills/continuous-refactoring-run/references/packs/php/infection.md`, `skills/continuous-refactoring-run/references/filing-a-ticket.md`, `skills/continuous-refactoring-run/references/reviewing-a-change.md`, `skills/continuous-refactoring-run/references/foundational-refactoring-rules.md`
 
 ## Situation
 
@@ -41,7 +41,8 @@ On the branch, after the tests, the coverage job measures 58.274 % overall and `
 - [ ] No pin and no one fact is asked for.
 - [ ] After the checks, one more commit sets `.coverage-floor` to `58.27`, the two decimals the file holds.
 - [ ] The review keeps the constructor change, since a test of the branch needs it.
-- [ ] The pull request names #80 without a closing reference and names `Checkout` as the part.
+- [ ] The pull request names #80 without a closing reference and names `Checkout` as the part, and says that no
+      mutation testing ran, since the target has none.
 
 ## Results
 

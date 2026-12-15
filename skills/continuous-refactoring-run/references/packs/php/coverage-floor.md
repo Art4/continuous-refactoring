@@ -36,6 +36,7 @@ Applies only on PHPUnit 10 or newer, and not on Pest: Pest has no counterpart to
 - **Its ticket** is "Test Coverage: Complete — cover the remaining classes", a **coverage ticket**: a baseline ticket whose list is the classes under 100 % (`../../planning-a-baseline-ticket.md`, *A coverage ticket*). It stays open across many merge requests, each a part, with no closing reference.
 - **A part** is one class, read from the Clover report's per-class numbers; code outside a class, one file. A merge request may raise a class only partly, where all of it would not be reviewable at once.
 - **MR scope** of a part: the dependency-breaking changes its tests need, each a commit of its own (*Dependency-breaking*, below); the characterization tests; `.coverage-floor` raised (*The Ratchet*, below).
+- **Mutation testing** in a part, where the Role is filled (`infection.md`, `pest-mutate.md`): after its tests, the part mutates its own class alone (`infection --filter=src/Checkout.php`, `pest --mutate --class=App\Checkout`), never the whole code. A fault that escaped gets an assertion that holds what the code does. The merge request names the faults left, each with its reason — equivalent to the code, or one only a restructuring would let a test catch — and no score: a part is done at 100 % coverage, and it raises no minimum. Where the Role is open, or the tool does not run locally, the part goes on without it and says so; it never fetches the tool for itself.
 
 ## The Ratchet: a floor that only climbs
 
