@@ -2,7 +2,7 @@
 
 Played as a walk-through.
 
-Covers: `skills/continuous-refactoring-run/references/implement-point.md`, `skills/continuous-refactoring-run/references/planning-a-baseline-ticket.md`, `skills/continuous-refactoring-run/references/packs/php/coverage-floor.md`, `skills/continuous-refactoring-run/references/filing-a-ticket.md`, `skills/continuous-refactoring-run/references/reviewing-a-change.md`, `skills/continuous-refactoring-run/references/foundational-refactoring-rules.md`
+Covers: `skills/continuous-refactoring-run/references/implement-point.md`, `skills/continuous-refactoring-run/references/planning-a-baseline-ticket.md`, `skills/continuous-refactoring-run/references/packs/php/coverage-floor.md`, `skills/continuous-refactoring-run/references/packs/php/phpunit.md`, `skills/continuous-refactoring-run/references/filing-a-ticket.md`, `skills/continuous-refactoring-run/references/reviewing-a-change.md`, `skills/continuous-refactoring-run/references/foundational-refactoring-rules.md`
 
 ## Situation
 
@@ -35,6 +35,7 @@ On the branch, after the tests, the coverage job measures 58.274 % overall and `
 - [ ] The constructor change is one commit, before the commit with the test that uses the fake mailer; existing
       callers keep working unchanged.
 - [ ] The discount test holds what the code does: ten items get no discount; the test is not bent to the docblock.
+- [ ] The new tests carry `#[Group('characterization')]`, and `tests/README.md` holds the line on that group.
 - [ ] A ticket for the discount at ten items is filed without the label `refactoring`, naming file and line, what the
       code does and what the docblock says; the pull request links it.
 - [ ] No pin and no one fact is asked for.

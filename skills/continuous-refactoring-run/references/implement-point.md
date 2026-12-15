@@ -46,11 +46,14 @@ merge request is its own matter. Then go to step 4.
 **The suite's own**, by the kind of ticket:
 
 - **A tooling ticket** → make the change the plan's slices name: a dependency, configuration, a CI job.
+  A package is installed by the name its Pack's file gives; any other name is looked up in the package registry
+  first (its vendor, its repository, how widely it is used), never taken from memory: a name that only looks
+  right is a known attack on agents.
   Where the tool rewrites code (Rector, a code-style fixer), the tool's own run is one commit and holds
   no code typed by hand: only the tool's changes and the configuration line that switches them on. No test is written.
 - **A coverage ticket** → stretch by stretch of the plan: its dependency-breaking change first, one commit, kept to
   the rules of its catalogue (PHP: `packs/php/coverage-floor.md`, *Dependency-breaking*); then its characterization
-  tests, run on the code as it stands and seen to pass, and committed. A test is never bent to what the code should
+  tests, marked as such (PHP: `packs/php/phpunit.md`, *Test layout*), run on the code as it stands and seen to pass, and committed. A test is never bent to what the code should
   do: where the code looks wrong, the test holds what it does, and the bug is filed for the human
   (`filing-a-ticket.md`, *A bug found on the way*). No pin and no one fact: the tests are the work.
 - **A baseline ticket** (any other) → no test is written: the existing suite is what notices a behaviour change. By its list:
@@ -59,7 +62,7 @@ merge request is its own matter. Then go to step 4.
   - suppressions: fix the part's rule at its cause, then prune the suppressions file and commit it by itself;
   - rules marked `Not yet:`: the tool's own run is the commit, where the tool fixes; PHPMD's findings are fixed
     by hand, file by file.
-- **Any other ticket** → first the pin: where the plan's pin is new, write it, run it on the code as it
+- **Any other ticket** → first the pin: where the plan's pin is new, write it (its tests marked as characterization tests, as above), run it on the code as it
   stands and see it pass, and commit it before any commit moves structure; where it names existing tests,
   run them the same way. Then slice by slice, test-first at the plan's seam: write one failing test through the
   seam's public interface, watch it fail for the expected reason, write the code that makes it pass,
