@@ -270,13 +270,29 @@ Guardrails, where it does not hold up structural work either. The price is that 
 changes run on code that is only partly styled for a while; a conflict there is resolved by running the
 fixer again.
 
+## Why does the suite make PHPUnit stricter in three steps, after setting it up?
+
+Out of the box, PHPUnit passes a test that asserts nothing, prints, triggers a warning or a deprecation, or works
+only because another test ran first. A test without an assertion even counts towards coverage. Setting PHPUnit up
+stays light, a dependency and a minimal configuration, and three steps follow: tests that check nothing or print
+fail; warnings, notices and deprecations your own code triggers fail; tests run in random order. Each step repairs
+the tests it turns red, and each needs a different kind of repair, so one step is one reviewable merge request. The
+coverage floor waits for the first step, so that it starts from a number no empty test inflates.
+
+Before a step changes the configuration, the suite measures with PHPUnit's command-line options what would fail.
+Where the repairs are too many for one merge request, a second configuration runs the strict switches over the test
+directories already repaired, and grows with each merge request until it covers everything and goes away. The
+suite sets each switch on its own and only those your PHPUnit version knows, so an upgrade that brings a new switch
+proposes the step again, as a small merge request. Deprecations raised by your dependencies among themselves are
+filtered out; from PHPUnit 10.4 one you cannot fix yet goes into PHPUnit's baseline, which only shrinks.
+
 ## Why does each test have to say what it covers, and may my coverage floor go down for it?
 
 A coverage report counts a class as covered when any test runs it, also the test of another class that
 merely passes through. The suite reads those numbers to find code without tests, and such a class looks
 tested when nobody tests it. So after the coverage floor, the suite proposes two more steps: every test
 names the class it covers, and then, on PHPUnit 10 or newer, also what it only uses, so a test that runs
-code it does not name fails. Integration and functional tests are marked as medium and large tests, which
+code it does not name fails, and from PHPUnit 13.2 also a test that names a class but never runs it. Integration and functional tests are marked as medium and large tests, which
 PHPUnit spares that second check: they run real collaborators and need no list of everything behind them.
 Two steps, because PHPUnit switches each check on for the whole test suite at once and has no baseline for it.
 

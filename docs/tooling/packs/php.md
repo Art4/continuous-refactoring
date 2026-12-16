@@ -36,6 +36,9 @@ flowchart TD
     s_php_cs_fixer_rollout["PHP CS Fixer: take in the remaining rules"]
     s_phpmd_adoption["PHPMD"]
     s_phpmd_rollout["PHPMD: take in the remaining rules"]
+    s_phpunit_strict_risky["PHPUnit Strict: Risky Tests"]
+    s_phpunit_strict_issues["PHPUnit Strict: Issues"]
+    s_phpunit_random_order["PHPUnit Strict: Random Order"]
     s_infection["Infection"]
     s_infection_minimum["Infection Minimum"]
     s_coverage_floor["Test Coverage Floor"]
@@ -67,9 +70,13 @@ flowchart TD
   s_composer --> s_phpmd_adoption
   s_phpmd_adoption --> s_phpmd_rollout
   s_composer --> s_phpunit
+  s_phpunit --> s_phpunit_strict_risky
+  s_phpunit_strict_risky --> s_phpunit_strict_issues
+  s_phpunit_strict_issues --> s_phpunit_random_order
   s_coverage_metadata_required --> s_infection
   s_infection --> s_infection_minimum
   s_phpunit --> s_coverage_floor
+  s_phpunit_strict_risky -.-> s_coverage_floor
   s_coverage_floor --> s_coverage_metadata_required
   s_coverage_metadata_required --> s_coverage_metadata_strict
   s_coverage_metadata_required --> s_coverage_complete
@@ -135,7 +142,7 @@ Solid arrow: requires · dashed arrow: waits for · solid outline: recommended �
 | Easy Coding Standard (`ecs`) | recognized | Code Style | Easy Coding Standard | – | [packs/php/ecs.md](../../../skills/continuous-refactoring-run/references/packs/php/ecs.md) |
 | PHP_CodeSniffer (`phpcs`) | recognized | Code Style | PHP_CodeSniffer | – | [packs/php/phpcs.md](../../../skills/continuous-refactoring-run/references/packs/php/phpcs.md) |
 | PHPMD (`phpmd`) | recommended | Code Smell Detection | PHPMD | – | [packs/php/phpmd.md](../../../skills/continuous-refactoring-run/references/packs/php/phpmd.md) |
-| PHPUnit (`phpunit`) | recommended | Testing | PHPUnit | php 5.3 | [packs/php/phpunit.md](../../../skills/continuous-refactoring-run/references/packs/php/phpunit.md) |
+| PHPUnit (`phpunit-runner`) | recommended | Testing | PHPUnit | php 5.3 | [packs/php/phpunit.md](../../../skills/continuous-refactoring-run/references/packs/php/phpunit.md) |
 | Infection (`infection`) | recommended | Mutation Testing | Infection | php 7.0 | [packs/php/infection.md](../../../skills/continuous-refactoring-run/references/packs/php/infection.md) |
 | Infection Minimum (`infection-minimum`) | on-request | Mutation Score | Infection | php 7.0 | [packs/php/infection.md](../../../skills/continuous-refactoring-run/references/packs/php/infection.md) |
 | Test Coverage Floor (`test-coverage-floor`) | recommended | Test Coverage | PHPUnit | – | [packs/php/coverage-floor.md](../../../skills/continuous-refactoring-run/references/packs/php/coverage-floor.md) |
@@ -160,10 +167,13 @@ Solid arrow: requires · dashed arrow: waits for · solid outline: recommended �
 | PHP_CodeSniffer (`phpcs`) | `phpcs` | Safety Net | `composer` | – | – |
 | PHPMD (`phpmd-adoption`) | `phpmd` | Guardrails | `composer` | – | – |
 | PHPMD: take in the remaining rules (`phpmd-rollout`) | `phpmd` | Guardrails | `phpmd-adoption` | – | – |
-| PHPUnit (`phpunit`) | `phpunit` | Safety Net | `composer` | – | – |
+| PHPUnit (`phpunit`) | `phpunit-runner` | Safety Net | `composer` | – | – |
+| PHPUnit Strict: Risky Tests (`phpunit-strict-risky`) | `phpunit-runner` | Guardrails | `phpunit` | – | – |
+| PHPUnit Strict: Issues (`phpunit-strict-issues`) | `phpunit-runner` | Guardrails | `phpunit-strict-risky` | – | – |
+| PHPUnit Strict: Random Order (`phpunit-random-order`) | `phpunit-runner` | Guardrails | `phpunit-strict-issues` | – | – |
 | Infection (`infection`) | `infection` | Guardrails | `coverage-metadata-required` | – | – |
 | Infection Minimum (`infection-minimum`) | `infection-minimum` | Guardrails | `infection` | – | – |
-| Test Coverage Floor (`coverage-floor`) | `test-coverage-floor` | Guardrails | `phpunit` | – | – |
+| Test Coverage Floor (`coverage-floor`) | `test-coverage-floor` | Guardrails | `phpunit` | `phpunit-strict-risky` | – |
 | Test Coverage: Metadata Required (`coverage-metadata-required`) | `test-coverage-floor` | Guardrails | `coverage-floor` | – | – |
 | Test Coverage: Strict Metadata (`coverage-metadata-strict`) | `test-coverage-floor` | Guardrails | `coverage-metadata-required` | – | The project runs its tests with PHPUnit 10 or newer, not with Pest. |
 | Test Coverage: Complete (`coverage-complete`) | `test-coverage-floor` | Guardrails | `coverage-metadata-required` | – | – |
