@@ -55,6 +55,7 @@ has the line and that each path exists; which files belong on it is the author's
 | `r16-a-class-brought-under-test` | a run | walk-through |
 | `r17-coverage-stalls-at-untestable-code` | a run | walk-through |
 | `r18-phpunit-made-strict` | a run | walk-through |
+| `r19-a-coverage-driver-chosen` | a run | walk-through |
 
 ## Playing one
 
