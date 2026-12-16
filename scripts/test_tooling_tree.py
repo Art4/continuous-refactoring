@@ -881,8 +881,8 @@ class SuiteDataTests(unittest.TestCase):
 
     def test_the_tracks_hold_the_stages_a_ticket_is_filed_for(self):
         out = self.compute({})
-        self.assertEqual(len(out["tracks"]["Safety Net"]["nodes"]), 18)
-        self.assertEqual(len(out["tracks"]["Guardrails"]["nodes"]), 27)
+        self.assertEqual(len(out["tracks"]["Safety Net"]["nodes"]), 19)
+        self.assertEqual(len(out["tracks"]["Guardrails"]["nodes"]), 29)
         listed = {n["node"] for t in out["tracks"].values() for n in t["nodes"]}
         self.assertNotIn("psalm", listed)
 
@@ -1012,6 +1012,24 @@ class SuiteDataTests(unittest.TestCase):
         out = self.compute({"fulfilled": safety_net + ["coverage-floor", "coverage-metadata-required"]})
         backlog = out["tracks"]["Guardrails"]["backlog"]
         self.assertLess(backlog.index("infection"), backlog.index("coverage-complete"))
+
+    def test_level_1_waits_for_phpstan_phpunit_which_needs_phpunit(self):
+        stages = self.model["stages"]
+        self.assertEqual(stages["phpstan-phpunit"]["requires"], ["phpstan-level-0", "phpunit"])
+        self.assertEqual(stages["phpstan-level-1"]["waits_for"], ["phpstan-phpunit"])
+        base = ["composer", "php-cs-fixer-adoption", "phpstan-level-0"]
+        out = self.compute({"fulfilled": base})
+        reasons = {w["node"]: w["reason"] for w in out["tracks"]["Safety Net"]["withheld"]}
+        self.assertEqual(reasons["phpstan-level-1"], "waiting on: phpstan-phpunit")
+        out = self.compute({"fulfilled": base, "rejected": {"phpstan-phpunit": None}})
+        self.assertIn("phpstan-level-1", out["tracks"]["Safety Net"]["workable"])
+
+    def test_the_strict_rules_start_at_level_5_and_roll_out_in_guardrails(self):
+        stages = self.model["stages"]
+        self.assertEqual(stages["phpstan-strict-rules-adoption"]["requires"], ["phpstan-level-5"])
+        self.assertEqual(stages["phpstan-strict-rules-adoption"]["track"], "Guardrails")
+        self.assertEqual(stages["phpstan-strict-rules-rollout"]["requires"], ["phpstan-strict-rules-adoption"])
+        self.assertEqual(stages["phpstan-strict-rules-rollout"]["track"], "Guardrails")
 
     def test_the_strict_phpunit_stages_are_a_chain_the_floor_waits_on(self):
         stages = self.model["stages"]

@@ -2,6 +2,8 @@
 
 > Amended by [ADR-0086](0086-tools-on-request.md): `after` is renamed `waits_for`.
 
+> Amended by [ADR-0103](0103-phpstan-extensions-take-no-baseline.md): PHPStan Level 1 waits for the PHPUnit extension.
+
 > Keeps [ADR-0040](0040-signal-tool-nodes-and-tree-edge-simplification.md)'s cut at PHPStan Level 5: the Safety Net still ends there.
 
 The PHPStan level chain and the Rector Stages were independent apart from Rector Type Coverage waiting for Level 3. A

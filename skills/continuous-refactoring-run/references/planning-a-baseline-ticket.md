@@ -29,6 +29,8 @@ A strict PHPUnit Stage's rollout is planned the same way, with the Stage's switc
 
 PHP CS Fixer's rollout is planned the same way, with the rule in progress in place of the group (`packs/php/php-cs-fixer.md`, *Taking in a rule*). A rollout file exists → its rule is this merge request's; otherwise measure the rules marked `Not yet:` in the main config and take the one in the fewest files. The part is that rule whole, or its next path step, or its last. *Done when* `check` reports zero diffs with the main config and with the rollout file where it is left, the rule's line is ended as its `Recommended:` says after its last part, `php -l` on the floor PHP passes over the changed files, and the test suite is green. `This merge request` names the rule, the paths of the part, and the paths and rules that stay.
 
+PHPStan Strict Rules' rollout is planned the same way, with a strict rule in place of PHP CS Fixer's (`packs/php/phpstan.md`, *`phpstan-strict-rules-rollout`*); *Done when* `vendor/bin/phpstan analyse` is green with the main config and with `phpstan.rollout.neon` where it is left, and the test suite is green.
+
 ESLint's suppressions and rollout are planned the same way, with a rule's suppressions or a rule's path step as the part (`packs/js/eslint.md`). *Done when* `npx eslint .` exits 0, the part's entries are gone from the suppressions file or its rule is on for the part's paths, and the test suite is green.
 
 A group that only a behaviour change could remove is skipped and named in the plan under `Decisions`.

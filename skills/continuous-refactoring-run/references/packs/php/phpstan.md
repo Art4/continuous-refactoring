@@ -1,8 +1,8 @@
 # PHPStan
 
-The recommended Tool for the Role Static Analysis in the PHP Pack. It has a minimum runtime of PHP 7.0 (`pack.json`). One file for the whole family: the level chain, the deprecation rules and the Psalm equivalence are one story. The Stages are `phpstan-level-0`, `phpstan-level-1` through `phpstan-level-10` and `phpstan-deprecation-rules`.
+The recommended Tool for the Role Static Analysis in the PHP Pack. It has a minimum runtime of PHP 7.0 (`pack.json`). One file for the whole family: the level chain, the extensions and the Psalm equivalence are one story. The Stages are `phpstan-level-0`, `phpstan-phpunit`, `phpstan-level-1` through `phpstan-level-10`, `phpstan-deprecation-rules`, `phpstan-strict-rules-adoption` and `phpstan-strict-rules-rollout`.
 
-**Why this order.** The levels are a chain, one step at a time, with the same rules throughout; no level is skipped. Levels 0 to 5 are Safety Net Stages, level 6 on and the deprecation rules are Guardrails Stages, workable once the Safety Net is fulfilled. Level 5 is the chain's fork point: Deprecation Rules start from it. Levels above 5 stay fully proposable; the chain just stops being load-bearing for the Safety Net. Levels 6 and up start the stricter array-typing rules, a bar not worth clearing before ordinary structural refactoring can begin. Psalm Taint Analysis and Rector Type Coverage use levels 4 and 3 as their thresholds. Two levels wait for a Rector Stage to be decided, because the rewrites shrink their baseline before it is fixed by hand: level 4 for Rector Dead Code, whose rules remove what level 4 reports (unreachable code, conditions and type checks that are always true or false), and level 5 for Rector Type Coverage, so the argument types level 5 checks are measured once against the declared types rather than fixed against docblocks the rewrites later replace. A rejected Rector Stage releases the level; it just goes in without the rewrites.
+**Why this order.** The levels are a chain, one step at a time, with the same rules throughout; no level is skipped. Levels 0 to 5 are Safety Net Stages, level 6 on and the deprecation rules are Guardrails Stages, workable once the Safety Net is fulfilled. Level 5 is the chain's fork point: Deprecation Rules and Strict Rules start from it. Levels above 5 stay fully proposable; the chain just stops being load-bearing for the Safety Net. Levels 6 and up start the stricter array-typing rules, a bar not worth clearing before ordinary structural refactoring can begin. Psalm Taint Analysis and Rector Type Coverage use levels 4 and 3 as their thresholds. Two levels wait for a Rector Stage to be decided, because the rewrites shrink their baseline before it is fixed by hand: level 4 for Rector Dead Code, whose rules remove what level 4 reports (unreachable code, conditions and type checks that are always true or false), and level 5 for Rector Type Coverage, so the argument types level 5 checks are measured once against the declared types rather than fixed against docblocks the rewrites later replace. A rejected Rector Stage releases the level; it just goes in without the rewrites. Level 1 waits for PHPStan PHPUnit: without it PHPStan misreads PHPUnit's mocks and assertions, and the false alarms in the tests would be fixed by hand or kept in the baseline. As PHPStan PHPUnit requires PHPUnit, a target that has not set PHPUnit up and has not declined it stays at level 0 until it has.
 
 ### `phpstan-level-0`
 
@@ -47,6 +47,41 @@ The recommended Tool for the Role Static Analysis in the PHP Pack. It has a mini
 - **Fulfilment check:** PHPStan's deprecation rules are enabled (the bundled deprecation ruleset or an equivalent extension) and the current `phpstan.neon` runs green with them on.
 - **MR scope:** the dependency or config enabling the ruleset; no production-code change beyond fixing surfaced deprecations. Also add the Housekeeping line below to the target's Housekeeping template (`../../implement-point.md`, *Slices every kind of ticket can have*).
 - **Housekeeping:** after any dependency update, re-run PHPStan and check for newly surfaced deprecation warnings (a dependency bump can start calling an API this ruleset did not flag before); fix in scope.
+
+### Extensions take no baseline
+
+An extension's findings never go into `phpstan-baseline.neon`: a baseline that is not empty leaves its level unfulfilled and holds up the next one (*Empty baseline*). An extension is taken in rule by rule instead, as PHP CS Fixer's preset is (`php-cs-fixer.md`, *Rules switched off*). A rule with more findings than one merge request can fix is switched off in `phpstan.neon` with a comment above it, `Not yet:` with its count and `Recommended:` with its target (`default` where the line goes once the rule is taken in):
+
+```neon
+parameters:
+    strictRules:
+        # Not yet: 45 findings. Recommended: default.
+        strictFunctionCalls: false
+        # Declined: the team keeps loose comparison in the legacy templates.
+        disallowedLooseComparison: false
+```
+
+`Declined:` with a reason is a rule the target does not want; only a human declines, and many findings are no reason. A rule switched off with no marker is the target's own choice, accepted and never proposed again. A rule is counted by switching it on in a temporary config outside the target that includes `phpstan.neon`, run with `--error-format=json`, nothing written into the target.
+
+### `phpstan-phpunit`
+
+- **Purpose:** let PHPStan read PHPUnit's mocks and assertions (`phpstan/phpstan-phpunit`): a mock is typed as both the mocked class and a mock, an `assert*` call narrows the type it checks, and from level 4 an assertion that is always true or false is reported. Its rules (`rules.neon`) report real mistakes in tests, such as `assertSame(true, …)` or a `#[CoversClass]` naming a class that does not exist.
+- **Fulfilment check:** `phpstan/phpstan-phpunit` is a dev dependency, its `extension.neon` and `rules.neon` are included, by `includes` in `phpstan.neon` or through `phpstan/extension-installer`, no rule of it is marked `Not yet:`, and `vendor/bin/phpstan analyse` is green.
+- **MR scope:** one merge request: the dependency, both includes, and the findings fixed. The extension mostly removes findings; entries of the baseline it makes obsolete are removed by regenerating it, which may only shrink. A rule with too many findings for this merge request is switched off with `Not yet:` and taken in by later merge requests of this Stage's ticket, the fewest findings first.
+
+### `phpstan-strict-rules-adoption`
+
+- **Purpose:** take in `phpstan/phpstan-strict-rules`, rules stricter than any level: loose comparison, `empty()`, non-boolean conditions, strict function calls, useless casts and more. It is proposed from level 5, where the types are sure enough that its findings are not follow-on errors of weak typing.
+- **Fulfilment check:** `phpstan/phpstan-strict-rules` is a dev dependency, its `rules.neon` is included, `allRules` is left at its default, every rule with findings is switched off with `Not yet:` or `Declined:` (*Extensions take no baseline*), and `vendor/bin/phpstan analyse` is green.
+- **MR scope:** the dependency and the include; each rule counted, the rules without findings left on, the others switched off with `Not yet:`, their count and `Recommended: default.` Then, as PHP CS Fixer's adoption does (`php-cs-fixer.md`), one commit per rule taken in, the fewest findings first, until the merge request is full; the rest stay `Not yet:`. Also add the Housekeeping line below to the target's Housekeeping template (`../../implement-point.md`, *Slices every kind of ticket can have*).
+- **Housekeeping:** after an update of `phpstan/phpstan-strict-rules`, count the rules it switches on that were not there before; each one with findings gets a `Not yet:` line in the update's merge request, and `phpstan-strict-rules-rollout` is open again.
+
+### `phpstan-strict-rules-rollout`
+
+- **Purpose:** take in every strict rule the adoption left `Not yet:`.
+- **Fulfilment check:** `phpstan-strict-rules-adoption` is fulfilled and `phpstan.neon` holds no `Not yet:`; `Declined:` lines stay.
+- **Its ticket** is "PHPStan Strict Rules: take in the remaining rules", a baseline ticket: each run plans the next part (`../../planning-a-baseline-ticket.md`), and each merge request carries no closing reference.
+- **A part** is one rule, the fewest findings first by a fresh count: its findings fixed at their cause and its line ended as its `Recommended:` says. A rule too large for one merge request is cut by directory with a second config, `phpstan.rollout.neon` by default, that includes `phpstan.neon` and switches the rule on. The paths already done are passed on the command line, which takes the place of the config's `paths`: `vendor/bin/phpstan analyse -c phpstan.rollout.neon lib/Legacy src/Billing`. CI runs it beside the main config, and the last part deletes it with the rule's `Not yet:` line.
 
 ## PHPStan and Psalm
 

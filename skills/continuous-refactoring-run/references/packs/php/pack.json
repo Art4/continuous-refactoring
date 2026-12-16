@@ -314,11 +314,18 @@
           "waits_for": []
         },
         {
+          "slug": "phpstan-phpunit",
+          "name": "PHPStan PHPUnit",
+          "track": "Safety Net",
+          "requires": ["phpstan-level-0", "phpunit"],
+          "waits_for": []
+        },
+        {
           "slug": "phpstan-level-1",
           "name": "PHPStan Level 1",
           "track": "Safety Net",
           "requires": ["phpstan-level-0"],
-          "waits_for": []
+          "waits_for": ["phpstan-phpunit"]
         },
         {
           "slug": "phpstan-level-2",
@@ -388,6 +395,20 @@
           "name": "PHPStan Deprecation Rules",
           "track": "Guardrails",
           "requires": ["phpstan-level-5"],
+          "waits_for": []
+        },
+        {
+          "slug": "phpstan-strict-rules-adoption",
+          "name": "PHPStan Strict Rules",
+          "track": "Guardrails",
+          "requires": ["phpstan-level-5"],
+          "waits_for": []
+        },
+        {
+          "slug": "phpstan-strict-rules-rollout",
+          "name": "PHPStan Strict Rules: take in the remaining rules",
+          "track": "Guardrails",
+          "requires": ["phpstan-strict-rules-adoption"],
           "waits_for": []
         }
       ]
