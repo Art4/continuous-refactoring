@@ -18,8 +18,8 @@ Xdebug 3.5 have a stable release for PHP 8.4. A coverage run measures 62.47 %.
 
 **Variant A.** No coverage driver is installed, locally or in CI.
 
-**Variant B.** The CI job already installs PCOV through `shivammathur/setup-php` with `coverage: pcov`, for no job that
-uses it yet.
+**Variant B.** The CI job already installs PCOV in its image (`pecl install pcov`), and the developers have it
+locally; no job uses it yet.
 
 ## Call
 
