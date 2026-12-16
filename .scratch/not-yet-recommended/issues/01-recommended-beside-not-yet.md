@@ -1,7 +1,7 @@
 # 01 — Every `Not yet:` line names its target with `Recommended:`
 
 Type: task
-Status: ready-for-agent
+Status: done
 Blocked by: —
 
 A `Not yet:` line says that a rule is not taken in yet and how much it reports. It does not say how the line should
