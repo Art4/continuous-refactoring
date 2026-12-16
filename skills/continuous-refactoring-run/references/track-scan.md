@@ -112,7 +112,7 @@ while a class is under it. Its proposal is titled "Test Coverage: Complete — c
 got there. Its proposal is titled "PHPMD: replace the baseline"; the merge request is one, not a series
 (`packs/php/phpmd.md`, *MR scope*).
 
-**A rollout Stage** (PHPMD, PHP CS Fixer, ESLint) is not fulfilled while its config marks a rule `Not yet:` or a
+**A rollout Stage** (PHPMD, PHP CS Fixer, PHPStan Strict Rules, ESLint) is not fulfilled while its config marks a rule `Not yet:` or a
 rollout file or ruleset exists; the check of its ticket is whether either is left. Its proposal is titled by its Name,
 "<Tool>: take in the remaining rules", also when proposed before the adoption.
 

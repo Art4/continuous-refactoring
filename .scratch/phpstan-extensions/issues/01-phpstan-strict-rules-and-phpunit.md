@@ -1,7 +1,7 @@
 # 01 — PHPStan strict rules and PHPStan PHPUnit as Stages of the Tool `phpstan`
 
 Type: task
-Status: ready-for-agent
+Status: done
 Blocked by: `../../not-yet-recommended/issues/01-recommended-beside-not-yet.md`
 
 `phpstan/phpstan-strict-rules` adds stricter rules than any level; `phpstan/phpstan-phpunit` lets PHPStan understand

@@ -227,6 +227,14 @@ cannot fix yet. An upgrade that brings such a switch proposes the step again.
 
 **What to do:** nothing; the new merge request is small.
 
+## PHPStan stays at level 0 until PHPUnit is set up
+
+PHPStan's level 1 waits for its PHPUnit extension, and the extension needs PHPUnit. On a project that has not set up
+PHPUnit, PHPStan therefore stays at level 0 until it has.
+
+**What to do:** work the PHPUnit ticket first, or decline PHPUnit or the PHPStan PHPUnit tool; a declined tool
+releases level 1.
+
 ## Full coverage holds structural work back, and stops at code that cannot be tested
 
 Once the coverage floor and the first metadata step are in place, the suite works towards full coverage in

@@ -280,6 +280,16 @@ the config then shows where it is heading, not only what is missing. The same ho
 ESLint's rules. A line written before this, without the target, is fine; the next run that changes the config adds
 it.
 
+## Why do PHPStan's extensions not use the baseline?
+
+A PHPStan level counts only once its baseline is empty, and the next level waits for it. An extension that put its
+findings into the same baseline would hold the whole chain until they were fixed, and its findings would be hard to
+tell from the level's. So the PHPUnit extension is set up in one merge request that fixes what it finds, and the
+strict rules start with every rule that finds something switched off in `phpstan.neon`, with a comment that says how
+many findings it has and what it should become. They are then taken in one rule per merge request, the fewest
+findings first, and the baseline stays the level's alone. Level 1 waits for the PHPUnit extension, for the reason
+levels 4 and 5 wait for Rector: the false alarms it removes in the tests would otherwise be fixed by hand.
+
 ## Why does the suite make PHPUnit stricter in three steps, after setting it up?
 
 Out of the box, PHPUnit passes a test that asserts nothing, prints, triggers a warning or a deprecation, or works

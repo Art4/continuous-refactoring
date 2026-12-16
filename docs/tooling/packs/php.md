@@ -18,6 +18,7 @@ flowchart TD
     s_phpcs["PHP_CodeSniffer"]
     s_phpunit["PHPUnit"]
     s_phpstan_level_0["PHPStan Level 0"]
+    s_phpstan_phpunit["PHPStan PHPUnit"]
     s_phpstan_level_1["PHPStan Level 1"]
     s_phpstan_level_2["PHPStan Level 2"]
     s_phpstan_level_3["PHPStan Level 3"]
@@ -52,6 +53,8 @@ flowchart TD
     s_phpstan_level_9["PHPStan Level 9"]
     s_phpstan_level_10["PHPStan Level 10"]
     s_phpstan_deprecation_rules["PHPStan Deprecation Rules"]
+    s_phpstan_strict_rules_adoption["PHPStan Strict Rules"]
+    s_phpstan_strict_rules_rollout["PHPStan Strict Rules: take in the remaining rules"]
     s_rector_phpunit_set["Rector: PHPUnit Set"]
     s_psalm_taint_analysis["Psalm Taint Analysis"]
     s_semgrep["Semgrep (OWASP Top 10)"]
@@ -83,7 +86,10 @@ flowchart TD
   s_phpunit --> r_testing
   r_testing --> s_pest_mutate
   s_composer --> s_phpstan_level_0
+  s_phpstan_level_0 --> s_phpstan_phpunit
+  s_phpunit --> s_phpstan_phpunit
   s_phpstan_level_0 --> s_phpstan_level_1
+  s_phpstan_phpunit -.-> s_phpstan_level_1
   s_phpstan_level_1 --> s_phpstan_level_2
   s_phpstan_level_2 --> s_phpstan_level_3
   s_phpstan_level_3 --> s_phpstan_level_4
@@ -96,6 +102,8 @@ flowchart TD
   s_phpstan_level_8 --> s_phpstan_level_9
   s_phpstan_level_9 --> s_phpstan_level_10
   s_phpstan_level_5 --> s_phpstan_deprecation_rules
+  s_phpstan_level_5 --> s_phpstan_strict_rules_adoption
+  s_phpstan_strict_rules_adoption --> s_phpstan_strict_rules_rollout
   s_composer --> s_psalm
   s_phpstan_level_0 --> r_static_analysis
   s_psalm --> r_static_analysis
@@ -179,7 +187,8 @@ Solid arrow: requires · dashed arrow: waits for · solid outline: recommended �
 | Test Coverage: Complete (`coverage-complete`) | `test-coverage-floor` | Guardrails | `coverage-metadata-required` | – | – |
 | Pest Mutation Testing (`pest-mutate`) | `pest-mutate` | Guardrails | `testing` (Role) | – | – |
 | PHPStan Level 0 (`phpstan-level-0`) | `phpstan` | Safety Net | `composer` | – | – |
-| PHPStan Level 1 (`phpstan-level-1`) | `phpstan` | Safety Net | `phpstan-level-0` | – | – |
+| PHPStan PHPUnit (`phpstan-phpunit`) | `phpstan` | Safety Net | `phpstan-level-0`; `phpunit` | – | – |
+| PHPStan Level 1 (`phpstan-level-1`) | `phpstan` | Safety Net | `phpstan-level-0` | `phpstan-phpunit` | – |
 | PHPStan Level 2 (`phpstan-level-2`) | `phpstan` | Safety Net | `phpstan-level-1` | – | – |
 | PHPStan Level 3 (`phpstan-level-3`) | `phpstan` | Safety Net | `phpstan-level-2` | – | – |
 | PHPStan Level 4 (`phpstan-level-4`) | `phpstan` | Safety Net | `phpstan-level-3` | `rector-dead-code` | – |
@@ -190,6 +199,8 @@ Solid arrow: requires · dashed arrow: waits for · solid outline: recommended �
 | PHPStan Level 9 (`phpstan-level-9`) | `phpstan` | Guardrails | `phpstan-level-8` | – | – |
 | PHPStan Level 10 (`phpstan-level-10`) | `phpstan` | Guardrails | `phpstan-level-9` | – | – |
 | PHPStan Deprecation Rules (`phpstan-deprecation-rules`) | `phpstan` | Guardrails | `phpstan-level-5` | – | – |
+| PHPStan Strict Rules (`phpstan-strict-rules-adoption`) | `phpstan` | Guardrails | `phpstan-level-5` | – | – |
+| PHPStan Strict Rules: take in the remaining rules (`phpstan-strict-rules-rollout`) | `phpstan` | Guardrails | `phpstan-strict-rules-adoption` | – | – |
 | Psalm (`psalm`) | `psalm` | Safety Net | `composer` | – | – |
 | Rector: PHP Set (`rector-php-set`) | `rector` | Safety Net | `static-analysis` (Role) | `code-style` (Role) | – |
 | Rector: Dead Code Set (`rector-dead-code`) | `rector` | Safety Net | `rector-php-set` | `code-style` (Role) | – |
