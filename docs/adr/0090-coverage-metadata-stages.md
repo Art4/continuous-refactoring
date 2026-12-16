@@ -1,5 +1,8 @@
 # Coverage metadata: two Stages after the coverage floor
 
+> Amended by [ADR-0102](0102-a-strict-phpunit-configuration-in-three-stages.md): `coverage-metadata-strict` asks for
+> `requireCoverageContribution` from PHPUnit 13.2.
+
 > Amends [ADR-0044](0044-coverage-floor-node.md): the floor may go down once, when a metadata Stage changes what is
 > measured.
 

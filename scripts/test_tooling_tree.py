@@ -882,7 +882,7 @@ class SuiteDataTests(unittest.TestCase):
     def test_the_tracks_hold_the_stages_a_ticket_is_filed_for(self):
         out = self.compute({})
         self.assertEqual(len(out["tracks"]["Safety Net"]["nodes"]), 18)
-        self.assertEqual(len(out["tracks"]["Guardrails"]["nodes"]), 24)
+        self.assertEqual(len(out["tracks"]["Guardrails"]["nodes"]), 27)
         listed = {n["node"] for t in out["tracks"].values() for n in t["nodes"]}
         self.assertNotIn("psalm", listed)
 
@@ -1012,6 +1012,16 @@ class SuiteDataTests(unittest.TestCase):
         out = self.compute({"fulfilled": safety_net + ["coverage-floor", "coverage-metadata-required"]})
         backlog = out["tracks"]["Guardrails"]["backlog"]
         self.assertLess(backlog.index("infection"), backlog.index("coverage-complete"))
+
+    def test_the_strict_phpunit_stages_are_a_chain_the_floor_waits_on(self):
+        stages = self.model["stages"]
+        self.assertEqual(stages["phpunit-strict-risky"]["requires"], ["phpunit"])
+        self.assertEqual(stages["phpunit-strict-issues"]["requires"], ["phpunit-strict-risky"])
+        self.assertEqual(stages["phpunit-random-order"]["requires"], ["phpunit-strict-issues"])
+        self.assertEqual(stages["coverage-floor"]["waits_for"], ["phpunit-strict-risky"])
+        safety_net = [s for s in stages if stages[s]["track"] == "Safety Net"]
+        backlog = self.compute({"fulfilled": safety_net})["tracks"]["Guardrails"]["backlog"]
+        self.assertLess(backlog.index("phpunit-strict-risky"), backlog.index("coverage-floor"))
 
     def test_the_mutation_score_is_on_request_and_carries_the_signal(self):
         self.assertEqual(self.model["tools"]["infection-minimum"]["status"], "on-request")

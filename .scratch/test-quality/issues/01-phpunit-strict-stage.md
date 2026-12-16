@@ -1,7 +1,7 @@
 # 01 — A strict PHPUnit configuration, as a ladder of three Stages
 
 Type: task
-Status: ready-for-agent
+Status: done
 Blocked by: —
 
 PHPUnit lets a test without an assertion, a test that prints, a warning, a deprecation and shared state between tests

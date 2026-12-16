@@ -5,6 +5,8 @@
 
 > Amended by [ADR-0090](0090-coverage-metadata-stages.md): the floor may go down once, when a metadata Stage changes
 > what is measured.
+> Amended by [ADR-0102](0102-a-strict-phpunit-configuration-in-three-stages.md): the floor waits for the Stage that
+> fails a test without an assertion.
 
 ## Context
 

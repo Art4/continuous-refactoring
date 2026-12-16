@@ -219,6 +219,14 @@ only when it collects coverage, so a test run without coverage passes where the 
 **What to do:** on PHPUnit 9, the step is proposed once you move to PHPUnit 10. Locally, run the tests the
 way your coverage job does before you push.
 
+## A PHPUnit upgrade can propose a strictness step again
+
+The three steps that make PHPUnit stricter set only the switches your PHPUnit version knows. Below 10.1 the step on
+warnings and deprecations cannot fail on deprecations or notices, and below 10.4 it has no baseline for what it
+cannot fix yet. An upgrade that brings such a switch proposes the step again.
+
+**What to do:** nothing; the new merge request is small.
+
 ## Full coverage holds structural work back, and stops at code that cannot be tested
 
 Once the coverage floor and the first metadata step are in place, the suite works towards full coverage in
