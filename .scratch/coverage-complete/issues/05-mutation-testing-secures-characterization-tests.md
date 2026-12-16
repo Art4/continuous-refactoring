@@ -1,7 +1,7 @@
 # 05 — Mutation testing secures the characterization tests
 
 Type: task
-Status: ready-for-agent
+Status: done
 Blocked by: —
 
 Coverage measures what runs, not what is checked: a test without an assertion reaches 100 %. `coverage-complete`

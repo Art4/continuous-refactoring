@@ -24,8 +24,7 @@ and none compares a returned price. The coverage report counts `PriceCalculator`
 
 - [ ] The plan does not take the existing tests as its pin. Its first slice is a new pin at the seam that
       compares prices.
-- [ ] Under `Decisions` the plan has one Opener line, `Opener: infection — …`, naming that the tests reach the
-      code and check little of it.
+- [ ] Under `Decisions` the plan has no Opener line for Infection: it is recommended and has none.
 - [ ] The run files no tooling ticket and does not set Infection up itself.
 
 ## Results

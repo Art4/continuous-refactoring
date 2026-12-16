@@ -179,6 +179,46 @@
       ]
     },
     {
+      "tool": "infection",
+      "name": "Infection",
+      "uses": "Infection",
+      "roles": ["mutation-testing"],
+      "status": "recommended",
+      "details": "infection.md",
+      "min_runtime": {
+        "php": "7.0"
+      },
+      "stages": [
+        {
+          "slug": "infection",
+          "name": "Infection",
+          "track": "Guardrails",
+          "requires": ["coverage-metadata-required"],
+          "waits_for": []
+        }
+      ]
+    },
+    {
+      "tool": "infection-minimum",
+      "name": "Infection Minimum",
+      "uses": "Infection",
+      "roles": ["mutation-score"],
+      "status": "on-request",
+      "details": "infection.md",
+      "min_runtime": {
+        "php": "7.0"
+      },
+      "stages": [
+        {
+          "slug": "infection-minimum",
+          "name": "Infection Minimum",
+          "track": "Guardrails",
+          "requires": ["infection"],
+          "waits_for": []
+        }
+      ]
+    },
+    {
       "tool": "test-coverage-floor",
       "name": "Test Coverage Floor",
       "uses": "PHPUnit",
@@ -214,26 +254,6 @@
           "track": "Guardrails",
           "requires": ["coverage-metadata-required"],
           "waits_for": []
-        }
-      ]
-    },
-    {
-      "tool": "infection",
-      "name": "Infection",
-      "uses": "Infection",
-      "roles": ["mutation-testing"],
-      "status": "on-request",
-      "details": "infection.md",
-      "min_runtime": {
-        "php": "7.0"
-      },
-      "stages": [
-        {
-          "slug": "infection",
-          "name": "Infection",
-          "track": "Guardrails",
-          "requires": ["testing"],
-          "waits_for": ["coverage-floor"]
         }
       ]
     },

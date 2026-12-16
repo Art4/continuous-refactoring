@@ -36,11 +36,12 @@ flowchart TD
     s_php_cs_fixer_rollout["PHP CS Fixer: take in the remaining rules"]
     s_phpmd_adoption["PHPMD"]
     s_phpmd_rollout["PHPMD: take in the remaining rules"]
+    s_infection["Infection"]
+    s_infection_minimum["Infection Minimum"]
     s_coverage_floor["Test Coverage Floor"]
     s_coverage_metadata_required["Test Coverage: Metadata Required"]
     s_coverage_metadata_strict["Test Coverage: Strict Metadata"]
     s_coverage_complete["Test Coverage: Complete"]
-    s_infection["Infection"]
     s_pest_mutate["Pest Mutation Testing"]
     s_phpstan_level_6["PHPStan Level 6"]
     s_phpstan_level_7["PHPStan Level 7"]
@@ -66,13 +67,13 @@ flowchart TD
   s_composer --> s_phpmd_adoption
   s_phpmd_adoption --> s_phpmd_rollout
   s_composer --> s_phpunit
+  s_coverage_metadata_required --> s_infection
+  s_infection --> s_infection_minimum
   s_phpunit --> s_coverage_floor
   s_coverage_floor --> s_coverage_metadata_required
   s_coverage_metadata_required --> s_coverage_metadata_strict
   s_coverage_metadata_required --> s_coverage_complete
   s_phpunit --> r_testing
-  r_testing --> s_infection
-  s_coverage_floor -.-> s_infection
   r_testing --> s_pest_mutate
   s_composer --> s_phpstan_level_0
   s_phpstan_level_0 --> s_phpstan_level_1
@@ -114,7 +115,7 @@ flowchart TD
   s_psalm -->|one of| s_psalm_taint_analysis
   x_ci_runner -.-> s_semgrep
   classDef onRequest stroke-dasharray: 6 4
-  class s_infection,s_psalm_taint_analysis,s_semgrep onRequest
+  class s_infection_minimum,s_psalm_taint_analysis,s_semgrep onRequest
   classDef recognized stroke-dasharray: 2 2
   class s_pint,s_ecs,s_phpcs,s_pest_mutate,s_psalm recognized
 ```
@@ -135,8 +136,9 @@ Solid arrow: requires · dashed arrow: waits for · solid outline: recommended �
 | PHP_CodeSniffer (`phpcs`) | recognized | Code Style | PHP_CodeSniffer | – | [packs/php/phpcs.md](../../../skills/continuous-refactoring-run/references/packs/php/phpcs.md) |
 | PHPMD (`phpmd`) | recommended | Code Smell Detection | PHPMD | – | [packs/php/phpmd.md](../../../skills/continuous-refactoring-run/references/packs/php/phpmd.md) |
 | PHPUnit (`phpunit`) | recommended | Testing | PHPUnit | php 5.3 | [packs/php/phpunit.md](../../../skills/continuous-refactoring-run/references/packs/php/phpunit.md) |
+| Infection (`infection`) | recommended | Mutation Testing | Infection | php 7.0 | [packs/php/infection.md](../../../skills/continuous-refactoring-run/references/packs/php/infection.md) |
+| Infection Minimum (`infection-minimum`) | on-request | Mutation Score | Infection | php 7.0 | [packs/php/infection.md](../../../skills/continuous-refactoring-run/references/packs/php/infection.md) |
 | Test Coverage Floor (`test-coverage-floor`) | recommended | Test Coverage | PHPUnit | – | [packs/php/coverage-floor.md](../../../skills/continuous-refactoring-run/references/packs/php/coverage-floor.md) |
-| Infection (`infection`) | on-request | Mutation Testing | Infection | php 7.0 | [packs/php/infection.md](../../../skills/continuous-refactoring-run/references/packs/php/infection.md) |
 | Pest Mutation Testing (`pest-mutate`) | recognized | Mutation Testing | Pest | – | [packs/php/pest-mutate.md](../../../skills/continuous-refactoring-run/references/packs/php/pest-mutate.md) |
 | PHPStan (`phpstan`) | recommended | Static Analysis | PHPStan | php 7.0 | [packs/php/phpstan.md](../../../skills/continuous-refactoring-run/references/packs/php/phpstan.md) |
 | Psalm (`psalm`) | recognized | Static Analysis | vimeo/psalm | – | [packs/php/psalm.md](../../../skills/continuous-refactoring-run/references/packs/php/psalm.md) |
@@ -159,11 +161,12 @@ Solid arrow: requires · dashed arrow: waits for · solid outline: recommended �
 | PHPMD (`phpmd-adoption`) | `phpmd` | Guardrails | `composer` | – | – |
 | PHPMD: take in the remaining rules (`phpmd-rollout`) | `phpmd` | Guardrails | `phpmd-adoption` | – | – |
 | PHPUnit (`phpunit`) | `phpunit` | Safety Net | `composer` | – | – |
+| Infection (`infection`) | `infection` | Guardrails | `coverage-metadata-required` | – | – |
+| Infection Minimum (`infection-minimum`) | `infection-minimum` | Guardrails | `infection` | – | – |
 | Test Coverage Floor (`coverage-floor`) | `test-coverage-floor` | Guardrails | `phpunit` | – | – |
 | Test Coverage: Metadata Required (`coverage-metadata-required`) | `test-coverage-floor` | Guardrails | `coverage-floor` | – | – |
 | Test Coverage: Strict Metadata (`coverage-metadata-strict`) | `test-coverage-floor` | Guardrails | `coverage-metadata-required` | – | The project runs its tests with PHPUnit 10 or newer, not with Pest. |
 | Test Coverage: Complete (`coverage-complete`) | `test-coverage-floor` | Guardrails | `coverage-metadata-required` | – | – |
-| Infection (`infection`) | `infection` | Guardrails | `testing` (Role) | `coverage-floor` | – |
 | Pest Mutation Testing (`pest-mutate`) | `pest-mutate` | Guardrails | `testing` (Role) | – | – |
 | PHPStan Level 0 (`phpstan-level-0`) | `phpstan` | Safety Net | `composer` | – | – |
 | PHPStan Level 1 (`phpstan-level-1`) | `phpstan` | Safety Net | `phpstan-level-0` | – | – |
