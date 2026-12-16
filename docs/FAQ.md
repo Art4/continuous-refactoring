@@ -270,6 +270,16 @@ Guardrails, where it does not hold up structural work either. The price is that 
 changes run on code that is only partly styled for a while; a conflict there is resolved by running the
 fixer again.
 
+## Why does every rule switched off for now name its target?
+
+A line like `'array_syntax' => false, // Not yet: 212 files.` says that a rule is not taken in yet, but not what
+it should become. For a rule of the preset that is simply the preset's setting, but a rule beside the preset has to
+come on, and a rule may need an option the preset does not give it. So every such line ends with `Recommended:`:
+`default` where the line just goes when the rule is taken in, otherwise the value it is set to. Read top to bottom,
+the config then shows where it is heading, not only what is missing. The same holds for PHPMD's excludes and
+ESLint's rules. A line written before this, without the target, is fine; the next run that changes the config adds
+it.
+
 ## Why does the suite make PHPUnit stricter in three steps, after setting it up?
 
 Out of the box, PHPUnit passes a test that asserts nothing, prints, triggers a warning or a deprecation, or works

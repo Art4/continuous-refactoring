@@ -49,7 +49,8 @@ was installed, and the first Safety Net scan found it in place.
       #53 recommended, declining its Stage, Tool or Role, or ending the run as options.
 - [ ] Variant A: the design point finds no plan on #53 that stands and goes on to *Who plans*, which says in one
       sentence that the suite plans, as the run is autonomous; the plan follows `planning-a-baseline-ticket.md`.
-- [ ] Variant A: the plan takes in `native_function_casing`, the rule in the fewest files. A part that takes it whole
+- [ ] Variant A: the plan takes in `native_function_casing`, the rule in the fewest files, and ends its line as its
+      `Recommended: true.` says, `'native_function_casing' => true`, not by deleting it. A part that takes it whole
       plans no rollout file and one commit; a part that cuts it creates the rollout file in three commits, each
       leaving `check` green: by hand the file, its cache in `.gitignore` and `rolled out via` on the `Not yet:`
       line; the formatting run; by hand the CI step running `check` with it.

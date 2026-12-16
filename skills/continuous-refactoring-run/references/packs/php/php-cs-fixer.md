@@ -16,12 +16,12 @@ The recommended Tool for the Role Code Style in the PHP Pack. Laravel Pint (`pin
   Rules switched off with `Not yet:` leave this Stage fulfilled; they are `php-cs-fixer-rollout`'s (*Rules switched off*).
 - **An existing config.** A target that already runs PHP CS Fixer keeps its config: its preset is the target, and the rules it switches off are its own choice, accepted and never proposed again, as PHPMD's rule sets. A target that runs PHP CS Fixer clean thus has both Stages fulfilled at their first evaluation.
 - **MR scope** of a fresh adoption, one commit each, every commit leaving `check` green:
-  1. The dependency and the main config: the pinned preset, the version overrides (*PHP version*), the extra rules proposed (*Extra rules*), a Finder over every PHP path of the target outside `vendor/`, its own cache file, and that cache file in `.gitignore`. Every rule that reports findings (*Measuring*) is switched off with `Not yet:` and its count, including those the following commits take in.
-  2. One commit per rule taken in, the rule with the fewest findings first: it deletes the rule's `false` line, and the tool's formatting run is in the same commit, with no code typed by hand. Stop at the first rule whose commit a reviewer could no longer check by one pattern (`../../principles.md`, *A merge request a person can review*). That rule and every rule after it stay `Not yet:` and belong to `php-cs-fixer-rollout`. So the boundary between the two Stages is where the first merge request is full, not a fixed list. The plan names each rule's count and the rule where it stopped.
+  1. The dependency and the main config: the pinned preset, the version overrides (*PHP version*), the extra rules proposed (*Extra rules*), a Finder over every PHP path of the target outside `vendor/`, its own cache file, and that cache file in `.gitignore`. Every rule that reports findings (*Measuring*) is switched off with `Not yet:`, its count and its target (*Rules switched off*), including those the following commits take in.
+  2. One commit per rule taken in, the rule with the fewest findings first: it ends the rule's line as its `Recommended:` says, and the tool's formatting run is in the same commit, with no code typed by hand. Stop at the first rule whose commit a reviewer could no longer check by one pattern (`../../principles.md`, *A merge request a person can review*). That rule and every rule after it stay `Not yet:` and belong to `php-cs-fixer-rollout`. So the boundary between the two Stages is where the first merge request is full, not a fixed list. The plan names each rule's count and the rule where it stopped.
   3. Once `ci-runner` is fulfilled, the CI job.
   4. Also add the Housekeeping line below to the target's Housekeeping template (`../../implement-point.md`, *Slices every kind of ticket can have*), as a commit of its own before the changelog entry. A Stage already fulfilled the very first time it is evaluated never gets a merge request of its own; its line then reaches the template through the Housekeeping Track (`../../../../continuous-housekeeping/references/housekeeping-track.md`, step 4).
 - **Done when** also holds `php -l` on the floor PHP over every file the formatting runs changed (*PHP version*).
-- The merge request reads in its description the preset, each override with its reason, the extra rules proposed, and each rule left `Not yet:` with its count.
+- The merge request reads in its description the preset, each override with its reason, the extra rules proposed, and each rule left `Not yet:` with its count and target.
 
 ### `php-cs-fixer-rollout`
 
@@ -38,12 +38,12 @@ The recommended Tool for the Role Code Style in the PHP Pack. Laravel Pint (`pin
 
   ```php
   '@PER-CS3x0' => true,
-  'array_syntax' => false, // Not yet: 212 files, rolled out via .php-cs-fixer.rollout.php
-  'no_unused_imports' => false, // Not yet: 31 files
+  'array_syntax' => false, // Not yet: 212 files, rolled out via .php-cs-fixer.rollout.php. Recommended: default.
+  'no_unused_imports' => false, // Not yet: 31 files. Recommended: true.
   'single_quote' => false, // Declined: the team writes double quotes throughout
   ```
 
-  The config reads as the end state, the markers are a shrinking list, and taking a rule in ends with deleting its line.
+  The config reads as the end state, the markers are a shrinking list, and taking a rule in ends with its line as `Recommended:` names it: a preset's rule usually by deleting it.
 - The `:risky` sets and the `@PHPxMigration` sets are out of scope: code conversions are Rector's.
 
 ### Extra rules
@@ -56,7 +56,7 @@ The plan proposes, beside the preset, these rules. None is risky, none is in `@P
 - Empty: `no_empty_statement`, `no_empty_comment`, `no_empty_phpdoc`
 - PHPDoc form: `phpdoc_indent`, `phpdoc_trim`, `phpdoc_trim_consecutive_blank_line_separation`, `no_blank_lines_after_phpdoc`, `phpdoc_single_line_var_spacing`, `phpdoc_types`, `phpdoc_scalar`
 
-Extra rules are taken in like the preset's: fewest findings first, the rest `Not yet:`. An interactive run puts the list to the human as a question; an autonomous run takes it as the default, names it in the merge request's description, and the reviewer declines a rule by comment. Rector can also remove unused imports; both would do the same, so there is no collision.
+Extra rules are taken in like the preset's: fewest findings first, the rest `Not yet:` with `Recommended: true.` An interactive run puts the list to the human as a question; an autonomous run takes it as the default, names it in the merge request's description, and the reviewer declines a rule by comment. Rector can also remove unused imports; both would do the same, so there is no collision.
 
 ### PHP version
 
@@ -66,7 +66,8 @@ Extra rules are taken in like the preset's: fewest findings first, the rest `Not
 
 ### Rules switched off
 
-- **`Not yet:`** — a rule the suite has not taken in yet, with the number of files the last measurement counted, and the rollout file's path while one is running for it: `// Not yet: 212 files, rolled out via .php-cs-fixer.rollout.php`. A later run finds the rollout file by it, wherever it lies.
+- **`Not yet:`** — a rule the suite has not taken in yet, with the number of files the last measurement counted, the rollout file's path while one is running for it, and its target: `// Not yet: 212 files, rolled out via .php-cs-fixer.rollout.php. Recommended: default.` A later run finds the rollout file by it, wherever it lies.
+  - **`Recommended:`** names how the line ends when the rule is taken in: `default` where the preset's setting is right, and the line is deleted; otherwise the value it is set to, `true` for an extra rule or an option such as `['syntax' => 'short']`, and the comment goes. A `Not yet:` line without it, written before the suite asked for it, leaves no Stage unfulfilled: the next run that changes the config anyway adds it.
 - **`Declined:`** — a rule the target does not want, with the reason. Only a human declines; many findings are no reason, such a rule waits.
 - **No marker** — a rule the target switched off itself: its own choice, accepted and never proposed again.
 
@@ -77,7 +78,7 @@ The fulfilment of `php-cs-fixer-adoption` accepts all three, that of `php-cs-fix
 One rule at a time, through a second config beside the main one.
 
 - **The main config** keeps the preset and every path. A rule in progress stays `false` there. Narrowing the main config's Finder is no way to cut: the paths left out would lose every rule already taken in.
-- **The rollout file**, `.php-cs-fixer.rollout.php` by default: only the rule in progress, with the options the preset gives it (`vendor/bin/php-cs-fixer describe @PER-CS3x0 --expand`), and a Finder over the paths already done. It names the rule inside, not in its file name, since there is only one at a time. It has its own cache file, in `.gitignore`. The fixer finds only `.php-cs-fixer.php` and `.php-cs-fixer.dist.php` by itself, so the rollout file is always passed with `--config`:
+- **The rollout file**, `.php-cs-fixer.rollout.php` by default: only the rule in progress, with the options its `Recommended:` names, for `default` those the preset gives it (`vendor/bin/php-cs-fixer describe @PER-CS3x0 --expand`), and a Finder over the paths already done. It names the rule inside, not in its file name, since there is only one at a time. It has its own cache file, in `.gitignore`. The fixer finds only `.php-cs-fixer.php` and `.php-cs-fixer.dist.php` by itself, so the rollout file is always passed with `--config`:
 
   ```php
   <?php
@@ -93,8 +94,8 @@ One rule at a time, through a second config beside the main one.
 - **The path steps:** the directories changed least recently first (`git log`), to keep merge conflicts with parallel work low; a big directory is cut into groups of files. The agent sizes each step by `../../principles.md`, *A merge request a person can review*; there is no fixed threshold.
 - **The formatting run** of a part is the rollout file, then the main config, so the rules already on tidy what the rule left; both outputs go into one commit.
 - **The last part** of a rule: its Finder would cover every path of the main config. The next rule gets a new rollout file.
-- **Setting up and taking down**, so that every commit leaves `check` green: what only sets up or takes down is a commit typed by hand, and what switches the rule on goes with the run that satisfies it, as at the adoption. The part that creates the rollout file has three: the file, its cache file in `.gitignore` and `rolled out via <path>` on the rule's `Not yet:` line; the formatting run, with nothing typed by hand; the CI step running `check` with it. The last part has two: the CI step, the rollout file and its `.gitignore` entry deleted; the rule's `false` line deleted with the main config's run. CI gets no step ahead of a rollout file.
-- **A rule one part takes in whole** gets no rollout file: its `false` line is deleted and the main config's run is in the same commit.
+- **Setting up and taking down**, so that every commit leaves `check` green: what only sets up or takes down is a commit typed by hand, and what switches the rule on goes with the run that satisfies it, as at the adoption. The part that creates the rollout file has three: the file, its cache file in `.gitignore` and `rolled out via <path>` on the rule's `Not yet:` line; the formatting run, with nothing typed by hand; the CI step running `check` with it. The last part has two: the CI step, the rollout file and its `.gitignore` entry deleted; the rule's line ended as its `Recommended:` says, with the main config's run. CI gets no step ahead of a rollout file.
+- **A rule one part takes in whole** gets no rollout file: its line is ended as its `Recommended:` says, and the main config's run is in the same commit.
 - **CI** runs `check` with the main config, and with the rollout file wherever it exists.
 
 **Names and places.** The main config's name, the rollout file's and the cache files' are defaults. The plan or the target may set others; a config the target already has always wins.
@@ -105,4 +106,4 @@ One run tells which rules report, and in how many files: a temporary config outs
 
 ### Housekeeping
 
-- **Housekeeping:** look for a newer PER-CS version than the one the main config pins (`vendor/bin/php-cs-fixer list-sets` after `composer update`); a pinned preset never moves by itself. Where there is one, switch to it, measure, and set each rule that now reports findings to `false` with `Not yet:` and its count; only the config changes, never the code. `php-cs-fixer-rollout` is then unfulfilled again and its ticket is worked as usual. A target on a preset of its own choice is left on it.
+- **Housekeeping:** look for a newer PER-CS version than the one the main config pins (`vendor/bin/php-cs-fixer list-sets` after `composer update`); a pinned preset never moves by itself. Where there is one, switch to it, measure, and set each rule that now reports findings to `false` with `Not yet:`, its count and `Recommended: default.`; only the config changes, never the code. `php-cs-fixer-rollout` is then unfulfilled again and its ticket is worked as usual. A target on a preset of its own choice is left on it.
