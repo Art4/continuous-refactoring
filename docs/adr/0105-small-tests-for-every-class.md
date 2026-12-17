@@ -26,9 +26,12 @@ The PHP Pack also tied size to folder: `tests/Integration/` was medium, `tests/F
   runs the small tests with no database or network, medium in doubt.
 - **Two exceptions, as groups.** `adapter` on the medium or large test of an adapter, where a small test with doubles
   would check only the doubles. `intent-unclear` on a characterization test whose class's intent is not on record,
-  after the merge request asked the human.
+  after the merge request asked the human, set per test method, with the question in a comment beside it. The
+  answer comes back through the code: once a human writes the intent down and removes the group, the class falls
+  under 100 % and a later part replaces the tests.
 - **A characterization test is replaced only where the intent is on record**: docs, a ticket, an ADR, an interface or
-  standard implemented, a name with one reading. A small test never replaces the target's medium or large test.
+  standard implemented, a name with one reading, one test method at a time. A small test never replaces the
+  target's medium or large test.
 
 ## Considered Options
 
