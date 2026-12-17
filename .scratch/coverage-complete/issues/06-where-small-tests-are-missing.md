@@ -1,8 +1,8 @@
 # 06 — Where small tests are missing: the Stage `test-coverage-small`
 
 Type: task
-Status: ready-for-agent
-Blocked by: `07-test-coverage-slugs.md`
+Status: done
+Blocked by: —
 
 `test-coverage-complete` brings every class to 100 % line coverage, whatever test covers it. A class covered only by a
 medium or large test, or only by characterization tests, counts as done although no small test checks what it should

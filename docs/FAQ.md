@@ -312,7 +312,7 @@ A coverage report counts a class as covered when any test runs it, also the test
 merely passes through. The suite reads those numbers to find code without tests, and such a class looks
 tested when nobody tests it. So after the coverage floor, the suite proposes two more steps: every test
 names the class it covers, and then, on PHPUnit 10 or newer, also what it only uses, so a test that runs
-code it does not name fails, and from PHPUnit 13.2 also a test that names a class but never runs it. Integration and functional tests are marked as medium and large tests, which
+code it does not name fails, and from PHPUnit 13.2 also a test that names a class but never runs it. Tests that use a database, the network or files are marked as medium or large tests by what they use, which
 PHPUnit spares that second check: they run real collaborators and need no list of everything behind them.
 Two steps, because PHPUnit switches each check on for the whole test suite at once and has no baseline for it.
 
@@ -341,6 +341,22 @@ the other classes. Every merge request that raises coverage also raises the floo
 Coverage counts lines, over what the PHPUnit configuration measures. Code you do not want measured, generated
 code say, belongs in the configuration's exclude list, where you review it; the suite never adds ignore
 annotations.
+
+## Why does the suite want small tests when coverage is already 100 %?
+
+At 100 % every class is run by some test, but not every class has a test that says what it should do. A class
+reached only by a large test is checked from far away, and a failure there points at it only vaguely. A class reached
+only by the characterization tests the suite wrote is held to what it does today, its bugs included. So after full
+coverage the suite measures the coverage of the small tests alone (one process, no database, network or files) and
+works the classes that fall short, one per merge request.
+
+Size is what a test uses, not where it lives: a test in `tests/Integration/` can be small. The first merge request
+gives every test its size, proposed from what the test uses and checked by a CI job that runs the small tests with no
+database or network; in doubt a test is medium. Your own tests count as tests of what the code should do. The suite
+replaces a characterization test only where the intent is written down somewhere: in docs, a ticket, an interface, or
+a name that allows one reading. Where it is not, the merge request asks you and marks the tests `intent-unclear`.
+The test of an adapter, a repository or a controller say, where a small test would only check test doubles, stays
+medium or large with the group `adapter`.
 
 ## Why do PHPStan Levels 4 and 5 wait for Rector?
 

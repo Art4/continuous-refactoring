@@ -1,5 +1,7 @@
 # The suite raises test coverage to 100 %
 
+> Amended by [ADR-0105](0105-small-tests-for-every-class.md): after 100 %, a Stage measures the small tests alone.
+
 > Amended by [ADR-0104](0104-the-coverage-stages-take-the-test-coverage-prefix.md): the slug is `test-coverage-complete`.
 
 > Amends [ADR-0099](0099-every-ticket-of-the-suite-carries-the-candidate-mark.md): a bug the suite finds is filed

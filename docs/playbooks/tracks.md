@@ -9,7 +9,7 @@ A **Track** is one of four kinds of work a run can spend itself on. Each run wor
 | Track | Purpose | Its tickets |
 |---|---|---|
 | **Safety Net** | Set up the deterministic tooling (test runner, coding standards, static analysis, CI, a backward-compatibility check under a SemVer promise; the BC promise itself on request) that catches a regression *before* structural work starts | one per tool still to set up |
-| **Guardrails** | Set up further quality and security tooling once the Safety Net is in place (a stricter test runner, coverage floor and tests up to full coverage, mess detection, stricter static analysis, …) | one per tool still to set up |
+| **Guardrails** | Set up further quality and security tooling once the Safety Net is in place (a stricter test runner, coverage floor, tests up to full coverage and a small test for every class, mess detection, stricter static analysis, …) | one per tool still to set up |
 | **Housekeeping** | Recurring maintenance, and the small refactoring ideas noted along the way ([playbook](housekeeping.md)) | one standing ticket per template |
 | **Investigation** | Structural refactoring — a hot spot, a module worth deepening | the tickets the suite filed after exploring, and tickets you wrote |
 
@@ -105,6 +105,12 @@ small behaviour-keeping changes those tests need to get in, and raises `.coverag
 the tests find gets a ticket of its own for you, without the suite's mark. Code that stays untestable gets a
 refactoring ticket and blocks only its own class; when every class left is blocked, Guardrails has nothing to do
 and Investigation works those tickets. A merged one frees its class again.
+
+Once every class is under test, one more ticket follows, "Test Coverage: Small — a small test for every class". Its
+first merge request gives every test a size by what it uses: small, one process with no I/O; medium, one machine;
+large, beyond. Then it works the classes the small tests alone do not reach, one each, with small tests of what the
+class should do where that is written down, and a question to you where it is not. The test of an adapter, where a
+small test would only check doubles, stays as it is with the group `adapter`.
 
 ## Investigation without tickets
 

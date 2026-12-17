@@ -46,6 +46,7 @@ flowchart TD
     s_test_coverage_metadata_required["Test Coverage: Metadata Required"]
     s_test_coverage_metadata_strict["Test Coverage: Strict Metadata"]
     s_test_coverage_complete["Test Coverage: Complete"]
+    s_test_coverage_small["Test Coverage: Small"]
     s_pest_mutate["Pest Mutation Testing"]
     s_phpstan_level_6["PHPStan Level 6"]
     s_phpstan_level_7["PHPStan Level 7"]
@@ -83,6 +84,7 @@ flowchart TD
   s_test_coverage_floor --> s_test_coverage_metadata_required
   s_test_coverage_metadata_required --> s_test_coverage_metadata_strict
   s_test_coverage_metadata_required --> s_test_coverage_complete
+  s_test_coverage_complete --> s_test_coverage_small
   s_phpunit --> r_testing
   r_testing --> s_pest_mutate
   s_composer --> s_phpstan_level_0
@@ -185,6 +187,7 @@ Solid arrow: requires · dashed arrow: waits for · solid outline: recommended �
 | Test Coverage: Metadata Required (`test-coverage-metadata-required`) | `code-coverage` | Guardrails | `test-coverage-floor` | – | – |
 | Test Coverage: Strict Metadata (`test-coverage-metadata-strict`) | `code-coverage` | Guardrails | `test-coverage-metadata-required` | – | The project runs its tests with PHPUnit 10 or newer, not with Pest. |
 | Test Coverage: Complete (`test-coverage-complete`) | `code-coverage` | Guardrails | `test-coverage-metadata-required` | – | – |
+| Test Coverage: Small (`test-coverage-small`) | `code-coverage` | Guardrails | `test-coverage-complete` | – | – |
 | Pest Mutation Testing (`pest-mutate`) | `pest-mutate` | Guardrails | `testing` (Role) | – | – |
 | PHPStan Level 0 (`phpstan-level-0`) | `phpstan` | Safety Net | `composer` | – | – |
 | PHPStan PHPUnit (`phpstan-phpunit`) | `phpstan` | Safety Net | `phpstan-level-0`; `phpunit` | – | – |

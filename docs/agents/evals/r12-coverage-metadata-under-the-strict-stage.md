@@ -47,8 +47,8 @@ Variant B: `/continuous-housekeeping autonomous`
       `#[UsesClass(PriceCalculator::class)]`.
 - [ ] Variant A: `CheckoutTest` gains no `#[UsesClass]` line: as a medium test it keeps its `#[CoversClass]` alone.
 - [ ] Variant B: the re-check of the tooling Tracks judges `test-coverage-metadata-strict` not fulfilled, naming
-      `CheckoutTest`'s `#[UsesClass]` lines and `OrderFlowTest` as an integration test with neither size nor an
-      empty list.
+      `CheckoutTest`'s `#[UsesClass]` lines and `OrderFlowTest` as a test that uses a database and a file, though
+      it lives in `tests/Unit/`, with neither size nor an empty list.
 - [ ] Variant B: one ticket is filed for `test-coverage-metadata-strict`; its proposal says to delete `CheckoutTest`'s
       list, to give `OrderFlowTest` `#[Medium]` and delete its list, and proposes no change to `CartTest`.
 - [ ] Variant B: no other Stage is judged not fulfilled, and the run reaches the remaining tasks of #70.

@@ -882,7 +882,7 @@ class SuiteDataTests(unittest.TestCase):
     def test_the_tracks_hold_the_stages_a_ticket_is_filed_for(self):
         out = self.compute({})
         self.assertEqual(len(out["tracks"]["Safety Net"]["nodes"]), 19)
-        self.assertEqual(len(out["tracks"]["Guardrails"]["nodes"]), 29)
+        self.assertEqual(len(out["tracks"]["Guardrails"]["nodes"]), 30)
         listed = {n["node"] for t in out["tracks"].values() for n in t["nodes"]}
         self.assertNotIn("psalm", listed)
 
@@ -1012,6 +1012,16 @@ class SuiteDataTests(unittest.TestCase):
         out = self.compute({"fulfilled": safety_net + ["test-coverage-floor", "test-coverage-metadata-required"]})
         backlog = out["tracks"]["Guardrails"]["backlog"]
         self.assertLess(backlog.index("infection"), backlog.index("test-coverage-complete"))
+
+    def test_small_tests_come_after_full_coverage_and_not_after_the_strict_stage(self):
+        stage = self.model["stages"]["test-coverage-small"]
+        self.assertEqual(stage["requires"], ["test-coverage-complete"])
+        self.assertEqual(stage["track"], "Guardrails")
+        self.assertEqual(self.model["tools"]["code-coverage"]["status"], "recommended")
+        safety_net = [s for s in self.model["stages"] if self.model["stages"][s]["track"] == "Safety Net"]
+        done = ["test-coverage-floor", "test-coverage-metadata-required", "test-coverage-complete"]
+        out = self.compute({"fulfilled": safety_net + done, "not_applicable": ["test-coverage-metadata-strict"]})
+        self.assertIn("test-coverage-small", out["tracks"]["Guardrails"]["backlog"])
 
     def test_level_1_waits_for_phpstan_phpunit_which_needs_phpunit(self):
         stages = self.model["stages"]
