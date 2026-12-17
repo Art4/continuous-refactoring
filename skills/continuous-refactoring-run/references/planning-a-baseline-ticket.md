@@ -43,7 +43,7 @@ pointing to it.
 ## A coverage ticket
 
 A baseline ticket whose list is the classes under 100 % ("Test Coverage: Complete — cover the remaining classes",
-`packs/php/coverage-floor.md`). It writes tests, which no other baseline ticket does.
+`packs/php/code-coverage.md`). It writes tests, which no other baseline ticket does.
 
 1. **The list.** Run the coverage the target's way and read the per-class numbers (PHP: the Clover report); code
    outside a class counts per file. A part a comment on the ticket names as blocked, by a ticket not yet done, is
@@ -57,7 +57,7 @@ A baseline ticket whose list is the classes under 100 % ("Test Coverage: Complet
      stands, also where that looks wrong; a snapshot (golden master) where the output is large.
      Small tests as a rule; a medium or large one where the class runs only with real collaborators, the plan saying why;
    - the **dependency-breaking change** a test needs to get in, like those in the catalogue of the Tool's `details` files
-     (PHP: `packs/php/coverage-floor.md`, *Dependency-breaking*), one per commit, before that test;
+     (PHP: `packs/php/code-coverage.md`, *Dependency-breaking*), one per commit, before that test;
    - a stretch no test reaches, as the code stands or with such a change, stays uncovered: a ticket is filed for it as `filing-a-ticket.md`
      says for a proposal without a Stage, with the signal *Untested or hard to test*, and a comment on this ticket
      names what stays of the part as blocked by it. Where no part is left that is not blocked, the ticket gets as its blockers

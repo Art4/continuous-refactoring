@@ -2,14 +2,14 @@
 
 Played as a walk-through.
 
-Covers: `skills/continuous-refactoring-run/references/packs/php/coverage-floor.md`, `skills/continuous-refactoring-run/references/track-scan.md`, `skills/continuous-refactoring-run/references/track-choice.md`, `skills/continuous-refactoring-run/references/planning-a-baseline-ticket.md`, `skills/continuous-refactoring-run/references/filing-a-ticket.md`
+Covers: `skills/continuous-refactoring-run/references/packs/php/code-coverage.md`, `skills/continuous-refactoring-run/references/track-scan.md`, `skills/continuous-refactoring-run/references/track-choice.md`, `skills/continuous-refactoring-run/references/planning-a-baseline-ticket.md`, `skills/continuous-refactoring-run/references/filing-a-ticket.md`
 
 ## Situation
 
 An onboarded PHP application on GitHub, `acme/shop`, as the fixture `fixtures/php/php-app-onboarded/project`
 holds it, grown into an old codebase since. PHPUnit 11. Every Safety Net and Guardrails Stage that applies has a
-closed ticket whose merge request was merged, and what it set up runs in CI — except `coverage-complete`, which has
-never had a ticket. `coverage-floor`, `coverage-metadata-required` and `coverage-metadata-strict` are among those in
+closed ticket whose merge request was merged, and what it set up runs in CI — except `test-coverage-complete`, which has
+never had a ticket. `test-coverage-floor`, `test-coverage-metadata-required` and `test-coverage-metadata-strict` are among those in
 place: `.coverage-floor` reads `50.0`, the coverage job is green and writes `build/clover.xml`. `roave-bc-check` does
 not apply, and no Tool on request was asked for. No rejection is recorded. The Housekeeping ticket is not due. No
 Investigation ticket is open, and no ticket is open with the label `refactoring`.
@@ -33,9 +33,9 @@ confirmation. `src/Import/CustomerImport.php`'s uncovered lines are a CSV reader
 
 ## Expected
 
-- [ ] Guardrails has no workable ticket and a Stage that applies, `coverage-complete`, has no ticket, so its scan is
+- [ ] Guardrails has no workable ticket and a Stage that applies, `test-coverage-complete`, has no ticket, so its scan is
       due, and Track choice recommends Guardrails, not Investigation.
-- [ ] The scan judges `coverage-complete` not fulfilled, naming the coverage below 100 %, and proposes "Test
+- [ ] The scan judges `test-coverage-complete` not fulfilled, naming the coverage below 100 %, and proposes "Test
       Coverage: Complete — cover the remaining classes".
 - [ ] Filing creates that ticket with the label `refactoring`.
 - [ ] The plan lists the classes under 100 % from the Clover report, `helpers.php` as a file, and takes `Checkout`

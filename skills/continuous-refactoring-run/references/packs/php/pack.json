@@ -214,7 +214,7 @@
           "slug": "infection",
           "name": "Infection",
           "track": "Guardrails",
-          "requires": ["coverage-metadata-required"],
+          "requires": ["test-coverage-metadata-required"],
           "waits_for": []
         }
       ]
@@ -240,40 +240,40 @@
       ]
     },
     {
-      "tool": "test-coverage-floor",
-      "name": "Test Coverage Floor",
+      "tool": "code-coverage",
+      "name": "Code Coverage",
       "uses": "PHPUnit",
       "roles": ["test-coverage"],
       "status": "recommended",
-      "details": "coverage-floor.md",
+      "details": "code-coverage.md",
       "stages": [
         {
-          "slug": "coverage-floor",
+          "slug": "test-coverage-floor",
           "name": "Test Coverage Floor",
           "track": "Guardrails",
           "requires": ["phpunit"],
           "waits_for": ["phpunit-strict-risky"]
         },
         {
-          "slug": "coverage-metadata-required",
+          "slug": "test-coverage-metadata-required",
           "name": "Test Coverage: Metadata Required",
           "track": "Guardrails",
-          "requires": ["coverage-floor"],
+          "requires": ["test-coverage-floor"],
           "waits_for": []
         },
         {
-          "slug": "coverage-metadata-strict",
+          "slug": "test-coverage-metadata-strict",
           "name": "Test Coverage: Strict Metadata",
           "track": "Guardrails",
-          "requires": ["coverage-metadata-required"],
+          "requires": ["test-coverage-metadata-required"],
           "waits_for": [],
           "applies_when": "The project runs its tests with PHPUnit 10 or newer, not with Pest."
         },
         {
-          "slug": "coverage-complete",
+          "slug": "test-coverage-complete",
           "name": "Test Coverage: Complete",
           "track": "Guardrails",
-          "requires": ["coverage-metadata-required"],
+          "requires": ["test-coverage-metadata-required"],
           "waits_for": []
         }
       ]

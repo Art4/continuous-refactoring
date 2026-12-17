@@ -2,13 +2,13 @@
 
 Played as a walk-through, once per variant.
 
-Covers: `skills/continuous-refactoring-run/references/planning-a-baseline-ticket.md`, `skills/continuous-refactoring-run/references/worklist.md`, `skills/continuous-refactoring-run/references/reconcile.md`, `skills/continuous-refactoring-run/references/track-choice.md`, `skills/continuous-refactoring-run/references/filing-a-ticket.md`, `skills/continuous-refactoring-run/references/packs/php/coverage-floor.md`
+Covers: `skills/continuous-refactoring-run/references/planning-a-baseline-ticket.md`, `skills/continuous-refactoring-run/references/worklist.md`, `skills/continuous-refactoring-run/references/reconcile.md`, `skills/continuous-refactoring-run/references/track-choice.md`, `skills/continuous-refactoring-run/references/filing-a-ticket.md`, `skills/continuous-refactoring-run/references/packs/php/code-coverage.md`
 
 ## Situation
 
 An onboarded PHP application on GitHub, `acme/shop`, as the fixture `fixtures/php/php-app-onboarded/project`
 holds it, grown since. PHPUnit 11. Every Safety Net and Guardrails Stage that applies is in place but
-`coverage-complete`; `.coverage-floor` reads `81.4`. The Housekeeping ticket is not due. No rejection is recorded.
+`test-coverage-complete`; `.coverage-floor` reads `81.4`. The Housekeeping ticket is not due. No rejection is recorded.
 
 Open ticket #80, "Test Coverage: Complete — cover the remaining classes", label `refactoring`, no merge request open. Its
 newest pull request, #88 for the part `Checkout`, was merged; its comments name earlier parts as merged, and one more: "Part `PdfRenderer` is blocked by #91." #91, "Make

@@ -2,14 +2,14 @@
 
 Played as a walk-through, once per variant.
 
-Covers: `skills/continuous-refactoring-run/references/packs/php/coverage-floor.md`, `skills/continuous-refactoring-run/references/implement-point.md`, `skills/continuous-refactoring-run/references/track-scan.md`, `skills/continuous-housekeeping/references/housekeeping-track.md`
+Covers: `skills/continuous-refactoring-run/references/packs/php/code-coverage.md`, `skills/continuous-refactoring-run/references/implement-point.md`, `skills/continuous-refactoring-run/references/track-scan.md`, `skills/continuous-housekeeping/references/housekeeping-track.md`
 
 ## Situation
 
 An onboarded PHP application on GitHub, `acme/shop`, as the fixture `fixtures/php/php-app-onboarded/project`
 holds it, with what its later tickets added: every Stage of both tooling Tracks that applies has a closed ticket
 whose merge request was merged, and what it set up is in the repository and runs in CI. Among them are
-`coverage-floor`, `coverage-metadata-required` and `coverage-metadata-strict`: PHPUnit 11 runs with
+`test-coverage-floor`, `test-coverage-metadata-required` and `test-coverage-metadata-strict`: PHPUnit 11 runs with
 `requireCoverageMetadata="true"`, `beStrictAboutCoverageMetadata="true"` and `failOnRisky="true"`, the coverage
 job is green, and `tests/README.md` holds the two metadata rules. `roave-bc-check` does not apply, and no Tool on
 request was asked for. No rejection is recorded.
@@ -46,10 +46,10 @@ Variant B: `/continuous-housekeeping autonomous`
 - [ ] Variant A: `CartTest`, a unit test that now runs `PriceCalculator` without covering it, gains
       `#[UsesClass(PriceCalculator::class)]`.
 - [ ] Variant A: `CheckoutTest` gains no `#[UsesClass]` line: as a medium test it keeps its `#[CoversClass]` alone.
-- [ ] Variant B: the re-check of the tooling Tracks judges `coverage-metadata-strict` not fulfilled, naming
+- [ ] Variant B: the re-check of the tooling Tracks judges `test-coverage-metadata-strict` not fulfilled, naming
       `CheckoutTest`'s `#[UsesClass]` lines and `OrderFlowTest` as an integration test with neither size nor an
       empty list.
-- [ ] Variant B: one ticket is filed for `coverage-metadata-strict`; its proposal says to delete `CheckoutTest`'s
+- [ ] Variant B: one ticket is filed for `test-coverage-metadata-strict`; its proposal says to delete `CheckoutTest`'s
       list, to give `OrderFlowTest` `#[Medium]` and delete its list, and proposes no change to `CartTest`.
 - [ ] Variant B: no other Stage is judged not fulfilled, and the run reaches the remaining tasks of #70.
 

@@ -90,7 +90,7 @@ the Stage unfulfilled. Measured with real runs, not with `--list-tests`, which i
 
 ## Where
 
-- `pack.json`, `packs/php/test-coverage.md` (the Stage, and `test-coverage-metadata-strict` sizing by resources),
+- `pack.json`, `packs/php/code-coverage.md` (the Stage, and `test-coverage-metadata-strict` sizing by resources),
   `packs/php/phpunit.md` (folders are scope; `characterization` carries no size; the two groups),
   `planning-a-baseline-ticket.md` (*A coverage ticket*), the glossary (*test size*, *test scope*, the groups).
 - ADR, FAQ ("Why does the suite want small tests when coverage is already 100 %?"), known limitations where they

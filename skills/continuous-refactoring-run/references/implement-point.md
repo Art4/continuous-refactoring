@@ -52,9 +52,9 @@ merge request is its own matter. Then go to step 4.
   Where the tool rewrites code (Rector, a code-style fixer), the tool's own run is one commit and holds
   no code typed by hand: only the tool's changes and the configuration line that switches them on. No test is written.
 - **A coverage ticket** → stretch by stretch of the plan: its dependency-breaking change first, one commit, kept to
-  the rules of its catalogue (PHP: `packs/php/coverage-floor.md`, *Dependency-breaking*); then its characterization
+  the rules of its catalogue (PHP: `packs/php/code-coverage.md`, *Dependency-breaking*); then its characterization
   tests, marked as such (PHP: `packs/php/phpunit.md`, *Test layout*), run on the code as it stands and seen to pass, and committed; where the target has mutation testing, it judges them next (PHP:
-  `packs/php/coverage-floor.md`, *`coverage-complete`*). A test is never bent to what the code should
+  `packs/php/code-coverage.md`, *`test-coverage-complete`*). A test is never bent to what the code should
   do: where the code looks wrong, the test holds what it does, and the bug is filed for the human
   (`filing-a-ticket.md`, *A bug found on the way*). No pin and no one fact: the tests are the work.
 - **A baseline ticket** (any other) → no test is written: the existing suite is what notices a behaviour change. By its list:
@@ -107,7 +107,7 @@ Run all of these on the branch, after the last commit:
   locally; CI decides it, and the merge request still opens.
 
 **The floor.** Where the target has a coverage floor and the coverage-enabled run measured above it, one more
-commit sets the floor to the value measured, rounded down to the decimals the file holds, the way its Tool's `details` file says (PHP: `packs/php/coverage-floor.md`,
+commit sets the floor to the value measured, rounded down to the decimals the file holds, the way its Tool's `details` file says (PHP: `packs/php/code-coverage.md`,
 *The Ratchet*); it changes nothing a check reads but the floor, so the checks need not run again for it. A run that
 did not run locally leaves the floor as it is.
 

@@ -4,7 +4,7 @@
 
 Every decision with the status its banner gives. *Superseded*: nothing of it holds; *superseded in part*: some of it holds, the banner says what; *amended*: it holds with the changes the later ADRs make; *in force*: unchanged.
 
-Superseded: 34 · Superseded in part: 22 · Amended: 22 · In force: 25
+Superseded: 34 · Superseded in part: 22 · Amended: 22 · In force: 26
 
 | ADR | Decision | Status | Changed by | Changes |
 | --- | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ Superseded: 34 · Superseded in part: 22 · Amended: 22 · In force: 25
 | [0041](0041-php-minimal-version-only-corrects-never-raises.md) | `php-minimal-version` only corrects an already-true PHP floor, never raises it | superseded | [0087](0087-rector-stops-at-the-declared-php-floor.md) |  |
 | [0042](0042-psr4-wires-autoloader-into-entry-points.md) | `psr-4` wires the autoloader into the target's entry points, not just proves the mechanism | amended | [0056](0056-agent-judged-fulfilment.md) |  |
 | [0043](0043-secret-history-scan-as-process-step.md) | Retroactive secret-history scan is a `refactor-scan` process step, not a tooling-tree node | superseded in part | [0076](0076-standing-housekeeping-ticket-from-a-template.md), [0089](0089-secret-detection-on-request.md) |  |
-| [0044](0044-coverage-floor-node.md) | `coverage-floor` — a self-tightening ratchet, not a fixed percentage | amended | [0056](0056-agent-judged-fulfilment.md), [0079](0079-tooling-model-roles-tools-stages-in-packs.md), [0090](0090-coverage-metadata-stages.md), [0102](0102-a-strict-phpunit-configuration-in-three-stages.md) |  |
+| [0044](0044-coverage-floor-node.md) | `coverage-floor` — a self-tightening ratchet, not a fixed percentage | amended | [0056](0056-agent-judged-fulfilment.md), [0079](0079-tooling-model-roles-tools-stages-in-packs.md), [0090](0090-coverage-metadata-stages.md), [0102](0102-a-strict-phpunit-configuration-in-three-stages.md), [0104](0104-the-coverage-stages-take-the-test-coverage-prefix.md) |  |
 | [0045](0045-semgrep-owasp-top-ten-node.md) | `semgrep` — OWASP Top 10 coverage behind `psalm-taint-analysis`, not `composer` | amended | [0054](0054-onboarding-safety-net-and-signal-wave.md), [0079](0079-tooling-model-roles-tools-stages-in-packs.md), [0086](0086-tools-on-request.md) |  |
 | [0046](0046-utility-script-entry-point-exclusion.md) | A non-empty `unwired_entry_points` result is an agentic judgement call, not a parser guess | superseded in part | [0056](0056-agent-judged-fulfilment.md) |  |
 | [0047](0047-tooling-tree-proposals-are-pre-filed-before-ranking.md) | Tooling-tree proposals are pre-filed as candidate issues before ranking, not only the winner | superseded | [0056](0056-agent-judged-fulfilment.md), [0063](0063-loop-creates-tickets-and-ticket-create-mode.md), [0074](0074-state-lives-in-the-tracker-found-by-search.md) |  |
@@ -97,7 +97,7 @@ Superseded: 34 · Superseded in part: 22 · Amended: 22 · In force: 25
 | [0087](0087-rector-stops-at-the-declared-php-floor.md) | Rector stops at the declared PHP floor | in force |  | [0041](0041-php-minimal-version-only-corrects-never-raises.md) |
 | [0088](0088-the-bc-promise.md) | The BC promise | amended | [0093](0093-the-bc-promise-is-a-tool-on-request-with-an-opener.md) | [0071](0071-tracker-through-operations-tracker-and-forge-apart.md) |
 | [0089](0089-secret-detection-on-request.md) | Secret Detection on request, the history scan on its own | in force |  | [0040](0040-signal-tool-nodes-and-tree-edge-simplification.md), [0043](0043-secret-history-scan-as-process-step.md), [0086](0086-tools-on-request.md) |
-| [0090](0090-coverage-metadata-stages.md) | Coverage metadata: two Stages after the coverage floor | amended | [0102](0102-a-strict-phpunit-configuration-in-three-stages.md) | [0044](0044-coverage-floor-node.md) |
+| [0090](0090-coverage-metadata-stages.md) | Coverage metadata: two Stages after the coverage floor | amended | [0102](0102-a-strict-phpunit-configuration-in-three-stages.md), [0104](0104-the-coverage-stages-take-the-test-coverage-prefix.md) | [0044](0044-coverage-floor-node.md) |
 | [0091](0091-the-tracker-file-may-live-elsewhere.md) | The tracker file may live elsewhere, named in `AGENTS.md` | in force |  | [0071](0071-tracker-through-operations-tracker-and-forge-apart.md) |
 | [0092](0092-the-driver-takes-the-main-name.md) | The Driver takes the main name; a run gets a skill of its own | in force |  | [0075](0075-one-skill-with-references-the-targets-own-skills-first.md) |
 | [0093](0093-the-bc-promise-is-a-tool-on-request-with-an-opener.md) | The BC promise is a Tool on request, proposed through an Opener | in force |  | [0086](0086-tools-on-request.md), [0088](0088-the-bc-promise.md) |
@@ -107,7 +107,8 @@ Superseded: 34 · Superseded in part: 22 · Amended: 22 · In force: 25
 | [0097](0097-a-language-pack-follows-the-packs-it-builds-on.md) | A language Pack follows the Packs it builds on | in force |  | [0079](0079-tooling-model-roles-tools-stages-in-packs.md) |
 | [0098](0098-a-scan-files-two-levels-of-a-chain.md) | A scan files two levels of a chain | in force |  | [0073](0073-a-run-is-a-chain-of-decision-points.md) |
 | [0099](0099-every-ticket-of-the-suite-carries-the-candidate-mark.md) | Every ticket of the suite carries the Candidate mark | amended | [0100](0100-the-suite-raises-test-coverage-to-100-percent.md) | [0074](0074-state-lives-in-the-tracker-found-by-search.md) |
-| [0100](0100-the-suite-raises-test-coverage-to-100-percent.md) | The suite raises test coverage to 100 % | amended | [0101](0101-infection-helps-reach-full-coverage.md) | [0099](0099-every-ticket-of-the-suite-carries-the-candidate-mark.md) |
+| [0100](0100-the-suite-raises-test-coverage-to-100-percent.md) | The suite raises test coverage to 100 % | amended | [0101](0101-infection-helps-reach-full-coverage.md), [0104](0104-the-coverage-stages-take-the-test-coverage-prefix.md) | [0099](0099-every-ticket-of-the-suite-carries-the-candidate-mark.md) |
 | [0101](0101-infection-helps-reach-full-coverage.md) | Infection helps reach full coverage; its minimum score is on request | in force |  | [0086](0086-tools-on-request.md), [0100](0100-the-suite-raises-test-coverage-to-100-percent.md) |
 | [0102](0102-a-strict-phpunit-configuration-in-three-stages.md) | A strict PHPUnit configuration in three Stages | in force |  | [0044](0044-coverage-floor-node.md), [0090](0090-coverage-metadata-stages.md) |
 | [0103](0103-phpstan-extensions-take-no-baseline.md) | PHPStan's PHPUnit extension and strict rules, taken in without a baseline | in force |  | [0084](0084-phpstan-levels-wait-for-rector-and-the-phpunit-set-is-guardrails.md) |
+| [0104](0104-the-coverage-stages-take-the-test-coverage-prefix.md) | The coverage Stages' slugs take the prefix `test-coverage-`; the Tool is `code-coverage` | in force |  | [0044](0044-coverage-floor-node.md), [0090](0090-coverage-metadata-stages.md), [0100](0100-the-suite-raises-test-coverage-to-100-percent.md) |

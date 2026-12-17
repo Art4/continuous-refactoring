@@ -100,7 +100,7 @@ _Avoid_: baseline, tooling gate
 
 **Guardrails**:
 The tooling-tree Stages whose Track is Guardrails — workable only once the **Safety Net** (above) is fulfilled. Also names the **Track** (above) that works through these Stages. Orthogonal to a Role's own **Signal** (below): one names *when* a Stage becomes workable, the other names *which factor* its tool feeds once adopted. Every Stage whose Role carries a Signal is a Guardrails Stage today.
-_Avoid_: signal wave (this concept's former name — renamed for symmetry once both it and **Safety Net** became **Track** names, and to stop reading as an alternate spelling of the unrelated **Signal** field below), security wave (not every Guardrails Stage is security-flavored — `phpmd-adoption`/`coverage-floor` feed Understandability/Testability, not Security)
+_Avoid_: signal wave (this concept's former name — renamed for symmetry once both it and **Safety Net** became **Track** names, and to stop reading as an alternate spelling of the unrelated **Signal** field below), security wave (not every Guardrails Stage is security-flavored — `phpmd-adoption`/`test-coverage-floor` feed Understandability/Testability, not Security)
 
 **Fulfilment check**:
 A Stage's own test for whether it's already adopted — agent-judged for every Stage. An agent walking the tree during its **Track**'s scan recognizes any real, working tool that serves the Role's stated Purpose rather than matching a fixed list of names (a Laravel-Pint-configured target satisfies `php-cs-fixer-adoption`'s Fulfilment check the same as a directly-configured one). Lives in the Tool's `details` file, alongside the Stage's **MR scope** (what an adoption's merge request actually delivers) — every Stage carries both, together they're what "a Stage" means operationally. Run during a Track's scan, and again right before the Stage's ticket is worked (**Fulfilled at pick-up**, below).
@@ -131,11 +131,11 @@ A tooling **ticket** whose remaining work is a recorded list that shrinks with e
 _Avoid_: rollout ticket, long-running ticket
 
 **Coverage ticket**:
-The **baseline ticket** of the Stage that raises test coverage to 100 % (PHP: `coverage-complete`): its list is the classes under 100 %, a **part** is one class, hot spots first. Unlike any other baseline ticket it writes tests — characterization tests that hold what the code does as it stands, a snapshot (golden master) where the output is large — and makes the **dependency-breaking changes** they need. A part is done when its class is measured at 100 %, or what is left is blocked by a ticket for code that stays hard to test. A bug a test finds is filed for the human, not fixed.
+The **baseline ticket** of the Stage that raises test coverage to 100 % (PHP: `test-coverage-complete`): its list is the classes under 100 %, a **part** is one class, hot spots first. Unlike any other baseline ticket it writes tests — characterization tests that hold what the code does as it stands, a snapshot (golden master) where the output is large — and makes the **dependency-breaking changes** they need. A part is done when its class is measured at 100 %, or what is left is blocked by a ticket for code that stays hard to test. A bug a test finds is filed for the human, not fixed.
 _Avoid_: test ticket, coverage task
 
 **Dependency-breaking change**:
-A small change that keeps behaviour and gives a test a way into code that offers none, after Feathers: a constructor parameter with the old default, an interface extracted, a call moved into a method a test can override. Made only by a **coverage ticket**, each one commit before the test that needs it, like those in the catalogue of the Tool's `details` file (PHP: `packs/php/coverage-floor.md`, *Dependency-breaking*). One that no test of the branch needs is taken off.
+A small change that keeps behaviour and gives a test a way into code that offers none, after Feathers: a constructor parameter with the old default, an interface extracted, a call moved into a method a test can override. Made only by a **coverage ticket**, each one commit before the test that needs it, like those in the catalogue of the Tool's `details` file (PHP: `packs/php/code-coverage.md`, *Dependency-breaking*). One that no test of the branch needs is taken off.
 _Avoid_: seam change, test hook
 
 **Horizon**:
