@@ -49,3 +49,5 @@ an `assertSame(true, …)` in `tests/Unit/CartTest.php` and a `#[CoversClass]` n
 - [ ] Variant B: no rule is left `Not yet:`, the baseline stays empty, and the pull request closes the ticket.
 
 ## Results
+
+2026-12-17, on f080f97: pass, every line, both variants, as a walk-through.
