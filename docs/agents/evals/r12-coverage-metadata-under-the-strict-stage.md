@@ -13,7 +13,7 @@ whose merge request was merged, and what it set up is in the repository and runs
 `requireCoverageMetadata="true"`, `beStrictAboutCoverageMetadata="true"` and `failOnRisky="true"`, the coverage
 job is green, and `tests/README.md` holds the two metadata rules. `test-coverage-small` a human declined with a reason
 on its ticket. `roave-bc-check` does not apply, and no Tool on
-request was asked for. No rejection is recorded.
+request was asked for. No other rejection is recorded.
 
 The tests that matter here:
 
@@ -63,3 +63,6 @@ integration nor a functional test lists what it uses, since a run on another tic
 
 2026-12-12, on 46b220c, with the Stage `coverage-complete` beside it: pass, every line, both variants, as a
 walk-through.
+
+2026-12-17, on 717fef2 with sizes by what a test uses and `test-coverage-small` beside it: variant B pass, every
+line, as a walk-through.
