@@ -24,7 +24,7 @@ What a tool is for (Roles), which tools can play them, and the Packs the tools c
 | Autoloading (`autoloading`) | Classes are found by a convention, not by hand-written includes. | – | PSR-4 Autoloading (recommended, php) |
 | Code Style (`code-style`) | An automatic fixer keeps the code in one style, so later automated rewrites land styled. | – | PHP CS Fixer (recommended, php); Laravel Pint (recognized, php); Easy Coding Standard (recognized, php); PHP_CodeSniffer (recognized, php); Twig-CS-Fixer (recommended, twig-php) |
 | Testing (`testing`) | A test suite that runs locally and catches regressions. | – | PHPUnit (recommended, php) |
-| Test Coverage (`test-coverage`) | The share of the code the tests reach is measured and may not fall. | Untested / hard-to-test | Test Coverage Floor (recommended, php) |
+| Test Coverage (`test-coverage`) | The share of the code the tests reach is measured and may not fall. | Untested / hard-to-test | Code Coverage (recommended, php) |
 | Mutation Testing (`mutation-testing`) | Small faults are planted in the code one at a time, and the tests must notice each: they are judged by what they catch, not by what they reach. | – | Infection (recommended, php); Pest Mutation Testing (recognized, php) |
 | Mutation Score (`mutation-score`) | A minimum share of planted faults the tests must catch is enforced on every change and only rises. | Untested / hard-to-test | Infection Minimum (on-request, php) |
 | Static Analysis (`static-analysis`) | A tool reads the code without running it and reports defects, at a level of strictness the project raises step by step. | – | PHPStan (recommended, php); Psalm (recognized, php); ESLint (recommended, js); TwigStan (recommended, twig-php) |

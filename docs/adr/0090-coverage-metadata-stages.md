@@ -1,5 +1,8 @@
 # Coverage metadata: two Stages after the coverage floor
 
+> Amended by [ADR-0104](0104-the-coverage-stages-take-the-test-coverage-prefix.md): the slugs are `test-coverage-metadata-required` and
+> `test-coverage-metadata-strict`.
+
 > Amended by [ADR-0102](0102-a-strict-phpunit-configuration-in-three-stages.md): `coverage-metadata-strict` asks for
 > `requireCoverageContribution` from PHPUnit 13.2.
 

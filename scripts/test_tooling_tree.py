@@ -1000,7 +1000,7 @@ class SuiteDataTests(unittest.TestCase):
 
     def test_mutation_testing_is_recommended_and_pest_takes_its_place(self):
         self.assertEqual(self.model["tools"]["infection"]["status"], "recommended")
-        self.assertEqual(self.model["stages"]["infection"]["requires"], ["coverage-metadata-required"])
+        self.assertEqual(self.model["stages"]["infection"]["requires"], ["test-coverage-metadata-required"])
         self.assertEqual(self.model["stages"]["infection"]["waits_for"], [])
         self.assertIsNone(self.model["roles"]["mutation-testing"]["signal"])
         out = self.compute({"fulfilled": ["pest-mutate"]})
@@ -1009,9 +1009,9 @@ class SuiteDataTests(unittest.TestCase):
 
     def test_infection_comes_before_the_coverage_it_helps_reach(self):
         safety_net = [s for s in self.model["stages"] if self.model["stages"][s]["track"] == "Safety Net"]
-        out = self.compute({"fulfilled": safety_net + ["coverage-floor", "coverage-metadata-required"]})
+        out = self.compute({"fulfilled": safety_net + ["test-coverage-floor", "test-coverage-metadata-required"]})
         backlog = out["tracks"]["Guardrails"]["backlog"]
-        self.assertLess(backlog.index("infection"), backlog.index("coverage-complete"))
+        self.assertLess(backlog.index("infection"), backlog.index("test-coverage-complete"))
 
     def test_level_1_waits_for_phpstan_phpunit_which_needs_phpunit(self):
         stages = self.model["stages"]
@@ -1036,10 +1036,10 @@ class SuiteDataTests(unittest.TestCase):
         self.assertEqual(stages["phpunit-strict-risky"]["requires"], ["phpunit"])
         self.assertEqual(stages["phpunit-strict-issues"]["requires"], ["phpunit-strict-risky"])
         self.assertEqual(stages["phpunit-random-order"]["requires"], ["phpunit-strict-issues"])
-        self.assertEqual(stages["coverage-floor"]["waits_for"], ["phpunit-strict-risky"])
+        self.assertEqual(stages["test-coverage-floor"]["waits_for"], ["phpunit-strict-risky"])
         safety_net = [s for s in stages if stages[s]["track"] == "Safety Net"]
         backlog = self.compute({"fulfilled": safety_net})["tracks"]["Guardrails"]["backlog"]
-        self.assertLess(backlog.index("phpunit-strict-risky"), backlog.index("coverage-floor"))
+        self.assertLess(backlog.index("phpunit-strict-risky"), backlog.index("test-coverage-floor"))
 
     def test_the_mutation_score_is_on_request_and_carries_the_signal(self):
         self.assertEqual(self.model["tools"]["infection-minimum"]["status"], "on-request")

@@ -1,5 +1,7 @@
 # `coverage-floor` — a self-tightening ratchet, not a fixed percentage
 
+> Amended by [ADR-0104](0104-the-coverage-stages-take-the-test-coverage-prefix.md): the slug is `test-coverage-floor`, the Tool `code-coverage`.
+
 > Amended by [ADR-0056](0056-agent-judged-fulfilment.md) and [ADR-0079](0079-tooling-model-roles-tools-stages-in-packs.md): fulfilment is judged by the agent against `coverage-floor.md`; the
 > detection in `tooling_tree.py` below is gone, and the Stage is a Guardrails Stage. The ratchet stands.
 

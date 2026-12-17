@@ -2,7 +2,7 @@
 
 Played as a walk-through, once per variant.
 
-Covers: `skills/continuous-refactoring-run/references/packs/php/coverage-floor.md`, `skills/continuous-refactoring-run/references/implement-point.md`
+Covers: `skills/continuous-refactoring-run/references/packs/php/code-coverage.md`, `skills/continuous-refactoring-run/references/implement-point.md`
 
 ## Situation
 
@@ -27,7 +27,7 @@ locally; no job uses it yet.
 
 ## Expected
 
-- [ ] The Guardrails work taken up is `coverage-floor`.
+- [ ] The Guardrails work taken up is `test-coverage-floor`.
 - [ ] Variant A: the plan picks Xdebug, since both drivers have a stable release for PHP 8.4, and gives that reason.
 - [ ] Variant B: the plan keeps PCOV, the driver the target already runs, and does not switch to Xdebug.
 - [ ] The coverage run turns OPcache's optimizer off with `-d opcache.optimization_level=0`, since OPcache runs on

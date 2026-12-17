@@ -2,13 +2,13 @@
 
 Played as a walk-through.
 
-Covers: `skills/continuous-refactoring-run/references/implement-point.md`, `skills/continuous-refactoring-run/references/planning-a-baseline-ticket.md`, `skills/continuous-refactoring-run/references/packs/php/coverage-floor.md`, `skills/continuous-refactoring-run/references/packs/php/phpunit.md`, `skills/continuous-refactoring-run/references/packs/php/infection.md`, `skills/continuous-refactoring-run/references/filing-a-ticket.md`, `skills/continuous-refactoring-run/references/reviewing-a-change.md`, `skills/continuous-refactoring-run/references/foundational-refactoring-rules.md`
+Covers: `skills/continuous-refactoring-run/references/implement-point.md`, `skills/continuous-refactoring-run/references/planning-a-baseline-ticket.md`, `skills/continuous-refactoring-run/references/packs/php/code-coverage.md`, `skills/continuous-refactoring-run/references/packs/php/phpunit.md`, `skills/continuous-refactoring-run/references/packs/php/infection.md`, `skills/continuous-refactoring-run/references/filing-a-ticket.md`, `skills/continuous-refactoring-run/references/reviewing-a-change.md`, `skills/continuous-refactoring-run/references/foundational-refactoring-rules.md`
 
 ## Situation
 
 An onboarded PHP application on GitHub, `acme/shop`, as the fixture `fixtures/php/php-app-onboarded/project`
 holds it, grown since. PHPUnit 11, PHPStan at Level 6 with an empty baseline, PCOV in CI and locally. Every Safety
-Net and Guardrails Stage that applies is in place but `coverage-complete`; `.coverage-floor` reads `50.00`. No BC
+Net and Guardrails Stage that applies is in place but `test-coverage-complete`; `.coverage-floor` reads `50.00`. No BC
 promise, `roave-bc-check` does not apply.
 
 Open ticket #80, "Test Coverage: Complete — cover the remaining classes", label `refactoring`, filed by the suite. Its newest

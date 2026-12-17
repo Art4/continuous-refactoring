@@ -12,16 +12,16 @@ through an adapter, and needs a coverage driver. It changes the code one small f
 `true` to `false`, a removed call — and runs the tests that reach that line; a fault no test notices
 *escaped*.
 
-**Why this order.** Both are Guardrails Stages. `infection` requires `coverage-metadata-required`, the Stage
-`coverage-complete` requires too: the tests worth judging are the ones a coverage ticket is about to write, and
-the coverage floor has wired the driver by then. It comes before `coverage-complete`, which does not wait for
+**Why this order.** Both are Guardrails Stages. `infection` requires `test-coverage-metadata-required`, the Stage
+`test-coverage-complete` requires too: the tests worth judging are the ones a coverage ticket is about to write, and
+the coverage floor has wired the driver by then. It comes before `test-coverage-complete`, which does not wait for
 it. `infection-minimum` requires `infection`. A target that runs Pest's own mutation testing has the Role
 Mutation Testing filled, and Infection is out (`pest-mutate.md`).
 
 ### `infection`
 
 - **Purpose:** the tests a coverage ticket writes check what they run, not only reach its lines
-  (`coverage-floor.md`, *`coverage-complete`*). It sets no score and gates nothing.
+  (`code-coverage.md`, *`test-coverage-complete`*). It sets no score and gates nothing.
 - **Fulfilment check:** `infection/infection` is a dev dependency, or its PHAR is committed; an Infection
   config (`infection.json5`, `infection.json5.dist`, `infection.json` or `infection.json.dist`) is committed;
   and a local run over one source file exits without an error of its own.
@@ -39,9 +39,9 @@ Mutation Testing filled, and Infection is out (`pest-mutate.md`).
   `--threads` as the runner allows, the coverage driver the coverage floor uses. The merge request states the
   score it measured.
 - **Ratchet:** `minMsi` and `minCoveredMsi` start at what the first full run measures and only rise, through
-  an ordinary reviewed commit, as `.coverage-floor` does (`coverage-floor.md`). A metadata Stage of the
+  an ordinary reviewed commit, as `.coverage-floor` does (`code-coverage.md`). A metadata Stage of the
   coverage floor can lower the score: a mutant is then judged only by the tests that cover its line. Its
-  merge request measures again and keeps the minimum the way it keeps the floor (`coverage-floor.md`, *Two
+  merge request measures again and keeps the minimum the way it keeps the floor (`code-coverage.md`, *Two
   exceptions*).
 - **Signal:** once fulfilled, the search for structural candidates reads the escaped faults per file for the
   Untested / hard-to-test signal (`../../signals.md`): a place whose tests run its code but catch none of the

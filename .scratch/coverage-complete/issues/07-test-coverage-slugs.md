@@ -1,7 +1,7 @@
 # 07 — The coverage Stages' slugs follow their Names: `test-coverage-…`
 
 Type: task
-Status: ready-for-agent
+Status: done
 Blocked by: —
 
 The Stages of the Tool for the Role Test Coverage are named "Test Coverage Floor", "Test Coverage: Metadata
@@ -14,10 +14,15 @@ with the maintainer, 2026-12-16 (notes in the hub, `small-tests-grilling.md`).
 - **Stage slugs:** `coverage-floor` → `test-coverage-floor`, `coverage-metadata-required` →
   `test-coverage-metadata-required`, `coverage-metadata-strict` → `test-coverage-metadata-strict`,
   `coverage-complete` → `test-coverage-complete`.
-- **The Tool** loses its slug `test-coverage-floor` to the Stage and needs a new one; `test-coverage` is the Role's.
-  **Open:** the Tool's new slug. `phpunit-coverage` was proposed and not liked; the maintainer settles it before or
-  in this PR.
-- **The file** `packs/php/coverage-floor.md` becomes `packs/php/test-coverage.md`; every reference follows.
+- **The Tool** loses its slug `test-coverage-floor` to the Stage and becomes `code-coverage`, named "Code Coverage",
+  after PHPUnit's library `phpunit/php-code-coverage` (grilling 2026-12-17). `test-coverage` is the Role's;
+  `phpunit-coverage` was not liked.
+- **The file** `packs/php/coverage-floor.md` becomes `packs/php/code-coverage.md`, named after the Tool as the Pack's
+  other files are; every reference follows.
+- **What is history:** done tickets, specs, scenario `## Results`, the playing log and ADRs keep the old slugs.
+  Banners only on the ADRs that brought a slug in (0044, 0090, 0100).
+- **No aliases:** a target's own Pack naming an old slug makes the parser stop with exit code 2 and name the place;
+  the changelog fragment lists old and new slugs.
 - **What stays:** the Stages' Names (tickets and rejections on a target name a Stage by its Name, so no target
   breaks), the target's file `.coverage-floor`, and the ADRs as written. A new ADR records the rename, with banners
   where ADRs name the old slugs.

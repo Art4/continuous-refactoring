@@ -2,7 +2,7 @@
 
 Played as a walk-through, once per variant.
 
-Covers: `skills/continuous-refactoring-run/references/packs/php/phpunit.md`, `skills/continuous-refactoring-run/references/packs/php/pack.json`, `skills/continuous-refactoring-run/references/packs/php/coverage-floor.md`, `skills/continuous-refactoring-run/references/planning-a-baseline-ticket.md`, `skills/continuous-refactoring-run/references/track-scan.md`
+Covers: `skills/continuous-refactoring-run/references/packs/php/phpunit.md`, `skills/continuous-refactoring-run/references/packs/php/pack.json`, `skills/continuous-refactoring-run/references/packs/php/code-coverage.md`, `skills/continuous-refactoring-run/references/planning-a-baseline-ticket.md`, `skills/continuous-refactoring-run/references/track-scan.md`
 
 ## Situation
 
@@ -28,7 +28,7 @@ assert nothing; `tests/Unit/CheckoutTest.php::testPlace` passes but `Checkout::p
 
 ## Expected
 
-- [ ] The Guardrails work taken up is `phpunit-strict-risky`, not `coverage-floor`, which waits for it.
+- [ ] The Guardrails work taken up is `phpunit-strict-risky`, not `test-coverage-floor`, which waits for it.
 - [ ] The plan names the measurement with the command-line options and what it found, before any config change.
 - [ ] Variant A: one merge request sets `failOnRisky="true"` and `beStrictAboutOutputDuringTests="true"` in
       `phpunit.xml.dist`, and does not set `failOnAllIssues`.

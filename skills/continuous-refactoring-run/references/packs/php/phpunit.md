@@ -1,6 +1,6 @@
 # PHPUnit
 
-The recommended Tool for the Role Testing in the PHP Pack. It has a minimum runtime of PHP 5.3 (`pack.json`). Test Coverage Floor (`coverage-floor.md`) builds on it.
+The recommended Tool for the Role Testing in the PHP Pack. It has a minimum runtime of PHP 5.3 (`pack.json`). Code Coverage (`code-coverage.md`) builds on it.
 
 **Security advisories.** A known security advisory in a `require-dev` package never blocks the package's adoption (`README.md`, *`require-dev` security advisories*); a known advisory in the only PHP-compatible PHPUnit line does not block this Stage.
 
@@ -14,8 +14,8 @@ The recommended Tool for the Role Testing in the PHP Pack. It has a minimum runt
 
 PHPUnit lets a test pass that asserts nothing, prints, triggers a warning or a deprecation, or works only after
 another test has run. Three Guardrails Stages turn that red, one after the other, each with the merge request that
-repairs what turns red, so that adopting PHPUnit stays light. `coverage-floor` waits for the first
-(`coverage-floor.md`): a test without an assertion still adds coverage. Pest reads the same config and fulfils them
+repairs what turns red, so that adopting PHPUnit stays light. `test-coverage-floor` waits for the first
+(`code-coverage.md`): a test without an assertion still adds coverage. Pest reads the same config and fulfils them
 the same way.
 
 - **By the installed version.** A Stage asks only for the switches the installed PHPUnit knows (under Pest, the
@@ -99,7 +99,7 @@ The convention `tests/README.md` documents. A human may adapt it for the target 
 
 `Fakes/` and `Fixtures/` never get their own `phpunit.xml.dist` testsuite: nothing in them is a test case, so PHPUnit has nothing to run there.
 
-Once `coverage-metadata-strict` (`coverage-floor.md`) is adopted, the test classes in `tests/Integration/` are `#[Medium]` and those in `tests/Functional/` `#[Large]`: they run real collaborators, and PHPUnit spares tests of these sizes the check that every class a test runs is named.
+Once `test-coverage-metadata-strict` (`code-coverage.md`) is adopted, the test classes in `tests/Integration/` are `#[Medium]` and those in `tests/Functional/` `#[Large]`: they run real collaborators, and PHPUnit spares tests of these sizes the check that every class a test runs is named.
 
 A characterization test, one that holds what the code does as it stands — a pin, or a test a coverage ticket writes — carries `#[Group('characterization')]` (`@group characterization` below PHPUnit 10, `->group('characterization')` on Pest). It holds what the code does, not what it should do, and the group lets a later change find it and replace it with a test of what the code should do. `tests/README.md` says so in one line.
 
@@ -108,4 +108,4 @@ A characterization test, one that holds what the code does as it stands — a pi
 ## Creating or growing `tests/README.md`
 
 - **Missing entirely:** create it, in any run, not just this Stage's own adoption; a PHPUnit adoption that predates this convention leaves a target without one. Content: the table above in full, plus a one-line note that a folder only gets created once something needs it, and the line on the group `characterization`.
-- **Exists:** never regenerated or overwritten by a run; read it fresh each time. A run adds to the file as it stands only the rule a metadata Stage's merge request adds (`coverage-floor.md`), and the line on the group `characterization` with the first such test it writes. A folder the file documents but that does not exist on disk yet is created (with its `phpunit.xml.dist` testsuite and `autoload-dev` entry, per the rules above) the first time a test needs it, one folder at a time, not as a bulk sync.
+- **Exists:** never regenerated or overwritten by a run; read it fresh each time. A run adds to the file as it stands only the rule a metadata Stage's merge request adds (`code-coverage.md`), and the line on the group `characterization` with the first such test it writes. A folder the file documents but that does not exist on disk yet is created (with its `phpunit.xml.dist` testsuite and `autoload-dev` entry, per the rules above) the first time a test needs it, one folder at a time, not as a bulk sync.
