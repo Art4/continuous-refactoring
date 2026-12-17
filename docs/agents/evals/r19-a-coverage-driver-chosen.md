@@ -40,3 +40,5 @@ locally; no job uses it yet.
 - [ ] The pull request closes the ticket.
 
 ## Results
+
+2026-12-17, on e9ade84 with the rollouts ahead of it in place: pass, every line, both variants, as a walk-through.

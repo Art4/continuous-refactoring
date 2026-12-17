@@ -46,3 +46,5 @@ assert nothing; `tests/Unit/CheckoutTest.php::testPlace` passes but `Checkout::p
 - [ ] Variant B: the pull request names the ticket without a closing reference and says what stays.
 
 ## Results
+
+2026-12-17, on e9ade84 with the rollouts ahead of it in place: pass, every line, both variants, as a walk-through.
