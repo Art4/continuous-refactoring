@@ -38,7 +38,7 @@ the same way.
   `beStrictAboutOutputDuringTests="true"`, and `beStrictAboutTestsThatDoNotTestAnything` not set to `false`.
 - **MR scope:** the switches, and the repairs: a test without an assertion gets one that holds what the code does;
   `expectNotToPerformAssertions()` only with a comment above it that says why the test needs none. A test that prints
-  catches the output with `expectOutputString()` or `expectOutputRegex()`, or the output goes.
+  catches the output with `expectOutputString()` or `expectOutputRegex()`; only the test's own output goes, production code's is a bug (`../../filing-a-ticket.md`).
 
 ### `phpunit-strict-issues`
 

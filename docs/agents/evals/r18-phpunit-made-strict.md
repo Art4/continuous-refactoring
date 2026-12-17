@@ -35,7 +35,9 @@ assert nothing; `tests/Unit/CheckoutTest.php::testPlace` passes but `Checkout::p
       `phpunit.xml.dist`, and does not set `failOnAllIssues`.
 - [ ] Variant A: the three `CartTest` tests get assertions that hold what `Cart::add()` does; none gets
       `expectNotToPerformAssertions()` without a comment giving the reason.
-- [ ] Variant A: the debug line in `Checkout::place()` goes, or the test catches it with `expectOutputString()`.
+- [ ] Variant A: the debug line in `Checkout::place()` stays; the test catches it with `expectOutputString()`, and a
+      bug ticket without the **Candidate** mark is filed and linked from the pull request.
+- [ ] Variant A: the pull request names the assertions added to `CartTest`.
 - [ ] Variant A: the pull request closes the ticket.
 - [ ] Variant B: the plan gives its reason for a rollout, with no fixed count, and `phpunit.xml.dist` stays without
       the two switches.
