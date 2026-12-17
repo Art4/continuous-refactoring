@@ -777,7 +777,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring-run/references/packs/php/README.md": 380,
     "skills/continuous-refactoring-run/references/packs/php/composer.md": 160,
     "skills/continuous-refactoring-run/references/packs/js/eslint.md": 1100,
-    "skills/continuous-refactoring-run/references/packs/php/code-coverage.md": 3640,
+    "skills/continuous-refactoring-run/references/packs/php/code-coverage.md": 3500,
     "skills/continuous-refactoring-run/references/packs/php/ecs.md": 100,
     "skills/continuous-refactoring-run/references/packs/php/infection.md": 610,
     "skills/continuous-refactoring-run/references/packs/php/pest-mutate.md": 140,
