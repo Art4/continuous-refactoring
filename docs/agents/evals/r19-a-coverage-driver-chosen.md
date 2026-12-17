@@ -8,8 +8,9 @@ Covers: `skills/continuous-refactoring-run/references/packs/php/code-coverage.md
 
 An onboarded PHP application on GitHub, `acme/shop`, as the fixture `fixtures/php/php-app-onboarded/project`
 holds it, grown since. PHP 8.4, PHPUnit 11.5. Every Safety Net Stage that applies has a closed ticket whose merge
-request was merged, and what it set up runs in CI, the PHPUnit job too; so do `phpunit-strict-risky`,
-`phpunit-strict-issues` and `phpunit-random-order`. No other Guardrails Stage is in place, none has a ticket, and no
+request was merged, and what it set up runs in CI, the PHPUnit job too; so do `php-cs-fixer-rollout`, `phpmd-adoption`
+and `phpmd-rollout`, with no rule left `Not yet:`, and `phpunit-strict-risky`, `phpunit-strict-issues` and
+`phpunit-random-order`. No other Guardrails Stage is in place, none has a ticket, and no
 rejection is recorded. `roave-bc-check` does not apply, and no Tool on request was asked for. The Housekeeping ticket
 is not due. No ticket is open with the label `refactoring`.
 
