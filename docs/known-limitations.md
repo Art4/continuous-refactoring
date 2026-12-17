@@ -247,6 +247,16 @@ without the suite's mark, and a mark you add does not make a run fix it.
 **What to do:** name the Investigation Track in the call when structural work should come first for a while.
 Fix the bug tickets yourself, or close them where the behaviour is meant.
 
+## Small tests stop where nobody wrote down what the code should do
+
+The step after full coverage writes small tests of what a class should do, and it takes that only from what is on
+record: docs, a ticket, a decision record, an interface or a standard the class implements, or a name with one
+reading. Where none of these says it, the suite asks you in the merge request and marks the class's characterization
+tests `intent-unclear`; they count for the step, and the class keeps only tests of what it does today.
+
+**What to do:** answer the question in the merge request, or write the intent down where the suite can read it; a
+later run replaces the tests.
+
 ## A frontend linter waits for the PHP Safety Net
 
 Every Guardrails step waits until the Safety Net is in place, and the PHP Safety Net counts wherever the project has

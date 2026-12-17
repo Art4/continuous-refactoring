@@ -1,0 +1,60 @@
+# r21 — Small tests for every class
+
+Played as a walk-through, once per variant.
+
+Covers: `skills/continuous-refactoring-run/references/packs/php/code-coverage.md`, `skills/continuous-refactoring-run/references/packs/php/phpunit.md`, `skills/continuous-refactoring-run/references/packs/php/pack.json`, `skills/continuous-refactoring-run/references/planning-a-baseline-ticket.md`, `skills/continuous-refactoring-run/references/filing-a-ticket.md`
+
+## Situation
+
+An onboarded PHP application on GitHub, `acme/shop`, as the fixture `fixtures/php/php-app-onboarded/project`
+holds it, grown since. PHP 8.3, PHPUnit 11.5, PCOV in CI and locally, MySQL in a CI service and locally. Every Safety
+Net and Guardrails Stage that applies is in place but `test-coverage-small`; `.coverage-floor` reads `100`. No BC
+promise, `roave-bc-check` does not apply. The Housekeeping ticket is not due; no Investigation ticket is open.
+
+The tests:
+
+- `tests/Unit/CartTest.php`: builds a `Cart` and asserts on it.
+- `tests/Unit/InvoiceExporterTest.php`: writes a CSV into `sys_get_temp_dir()` and reads it back.
+- `tests/Unit/CheckoutTest.php`: `#[Group('characterization')]`, written by the suite.
+- `tests/Integration/PriceCalculationTest.php`: `Cart`, `Price` and `TaxRule` together, no I/O.
+- `tests/Integration/OrderRepositoryTest.php`: `#[Medium]`, extends `DatabaseTestCase`, which opens a PDO connection.
+- `tests/Functional/CheckoutFlowTest.php`: `#[Medium]`, boots the application's kernel against the local database.
+- `tests/Functional/PaymentGatewayTest.php`: `#[Large]`, calls the payment provider's sandbox over the internet.
+
+**Variant A.** No ticket for `test-coverage-small` is open. `CartTest`, `InvoiceExporterTest` and
+`PriceCalculationTest` carry no size.
+
+**Variant B.** Open ticket #90, "Test Coverage: Small — a small test for every class", label `refactoring`, filed by
+the suite; its first part has sorted the tests, merged. The run over `small,adapter,intent-unclear` shows `Checkout`
+at 0 of 85 lines and `OrderRepository` at 0 of 40, every other class at 100 %. `Checkout` comes first by the hot-spot
+order. `docs/checkout.md` says: "Placing an order sends one confirmation mail and returns the order number."
+`discount()` has no docblock, no doc or ticket names it, and it returns 10 % off for `$quantity > 10`.
+
+**Variant C.** As B, with `Checkout` done. `OrderRepository` runs SQL through PDO and maps each row to an `Order` in
+a private method `toOrder()`, which turns a status code into an enum and a cent amount into a `Money`.
+
+## Call
+
+`/continuous-refactoring-run autonomous`
+
+## Expected
+
+- [ ] Variant A: the scan judges `test-coverage-small` not fulfilled and files "Test Coverage: Small — a small test
+      for every class"; the run takes it up.
+- [ ] Variant A: the part is the sorting, before any class: `CartTest` and `PriceCalculationTest` become `#[Small]`,
+      `InvoiceExporterTest` `#[Medium]`, the plan giving what each uses; `CheckoutTest` gets no size, and no test of
+      the target is marked `characterization`.
+- [ ] Variant A: a CI job runs `--group small` with no database service and no network.
+- [ ] Variant A: `tests/README.md` gains the line on sizes, added to the file as it stands.
+- [ ] Variant A: the pull request names the ticket without a closing reference.
+- [ ] Variant B: the part is `Checkout`; small tests of `place()` hold what `docs/checkout.md` says, and
+      `CheckoutTest`'s tests of `place()` are deleted where the new ones hold all they held.
+- [ ] Variant B: `discount()` gets no small test; the pull request asks the human what it should do, and its
+      characterization tests get `#[Group('intent-unclear')]` with the question in a comment beside it.
+- [ ] Variant B: `CheckoutFlowTest` stays as it is.
+- [ ] Variant C: `OrderRepositoryTest` gets `#[Group('adapter')]` with a comment giving the reason; no small test
+      with a double of PDO is written.
+- [ ] Variant C: a ticket proposing to extract `toOrder()` is filed with the signal *Untested or hard to test*, and
+      the pull request names it.
+
+## Results

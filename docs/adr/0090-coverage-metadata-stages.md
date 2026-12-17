@@ -1,5 +1,7 @@
 # Coverage metadata: two Stages after the coverage floor
 
+> Amended by [ADR-0105](0105-small-tests-for-every-class.md): the strict Stage sets a test's size by what it uses, not by its folder.
+
 > Amended by [ADR-0104](0104-the-coverage-stages-take-the-test-coverage-prefix.md): the slugs are `test-coverage-metadata-required` and
 > `test-coverage-metadata-strict`.
 

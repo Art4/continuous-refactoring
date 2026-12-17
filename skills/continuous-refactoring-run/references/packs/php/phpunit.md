@@ -99,13 +99,21 @@ The convention `tests/README.md` documents. A human may adapt it for the target 
 
 `Fakes/` and `Fixtures/` never get their own `phpunit.xml.dist` testsuite: nothing in them is a test case, so PHPUnit has nothing to run there.
 
-Once `test-coverage-metadata-strict` (`code-coverage.md`) is adopted, the test classes in `tests/Integration/` are `#[Medium]` and those in `tests/Functional/` `#[Large]`: they run real collaborators, and PHPUnit spares tests of these sizes the check that every class a test runs is named.
-
-A characterization test, one that holds what the code does as it stands — a pin, or a test a coverage ticket writes — carries `#[Group('characterization')]` (`@group characterization` below PHPUnit 10, `->group('characterization')` on Pest). It holds what the code does, not what it should do, and the group lets a later change find it and replace it with a test of what the code should do. `tests/README.md` says so in one line.
+A characterization test, one that holds what the code does as it stands — a pin, or a test a coverage ticket writes — carries `#[Group('characterization')]` (`@group characterization` below PHPUnit 10, `->group('characterization')` on Pest). It holds what the code does, not what it should do, and the group lets a later change find it and replace it with a test of what the code should do. It carries no size: the test that replaces it gets one. `tests/README.md` says so in one line. Two more groups mark exceptions (`code-coverage.md`, `test-coverage-small`): `adapter` on a medium or large test of an adapter, `intent-unclear` on a characterization test whose class's intent is not on record. `tests/README.md` explains each in one line, added with the first test that carries it.
 
 `autoload-dev` in `composer.json`, one entry per folder actually in use: PSR-4 for `tests/Unit/`, `psr-0` for `tests/Psr0/`, `classmap` for `tests/Legacy/` (it is not autoload-mappable by definition, which is why it is not in `Unit/`). The namespace prefix of `tests/Unit/`: when the Stage `psr-4` (`psr-4.md`) is fulfilled, derive it from the app-source root namespace it declares (root namespace `Acme\Shop\` gives `Acme\Shop\Tests\Unit\`), so the target's namespace has one source. When `psr-4` is not fulfilled yet, derive the prefix from `composer.json`'s own `name` field (`acme/shop` gives `Acme\Shop\Tests\Unit\`).
+
+### Size and scope
+
+The **test scope** is how much code a test checks, and is its folder (above). The **test size** is what it may use, after *Software Engineering at Google*, and is the attribute `#[Small]`, `#[Medium]` or `#[Large]` (`@small` and so on below PHPUnit 10, `->group('small')` on Pest):
+
+- **small:** one process, no I/O: no database, no network, no filesystem, no `sleep`;
+- **medium:** one machine, network to localhost only, a database or a browser there;
+- **large:** anything beyond.
+
+The two are apart: a test in `tests/Integration/` can be small, one in `tests/Unit/` that opens a file is medium. PHPUnit defines sizes only by time limits; this definition is the suite's, and `tests/README.md` holds it in one line, added with the first size a run sets. Sizes are set by `test-coverage-metadata-strict` and `test-coverage-small` (`code-coverage.md`); PHPUnit spares medium and large tests the check that every class a test runs is named.
 
 ## Creating or growing `tests/README.md`
 
 - **Missing entirely:** create it, in any run, not just this Stage's own adoption; a PHPUnit adoption that predates this convention leaves a target without one. Content: the table above in full, plus a one-line note that a folder only gets created once something needs it, and the line on the group `characterization`.
-- **Exists:** never regenerated or overwritten by a run; read it fresh each time. A run adds to the file as it stands only the rule a metadata Stage's merge request adds (`code-coverage.md`), and the line on the group `characterization` with the first such test it writes. A folder the file documents but that does not exist on disk yet is created (with its `phpunit.xml.dist` testsuite and `autoload-dev` entry, per the rules above) the first time a test needs it, one folder at a time, not as a bulk sync.
+- **Exists:** never regenerated or overwritten by a run; read it fresh each time. A run adds to the file as it stands only the rule a metadata Stage's merge request adds (`code-coverage.md`), the line on the group `characterization` with the first such test it writes, the line on sizes with the first size it sets, and the lines on `adapter` and `intent-unclear` with the first test of each. A folder the file documents but that does not exist on disk yet is created (with its `phpunit.xml.dist` testsuite and `autoload-dev` entry, per the rules above) the first time a test needs it, one folder at a time, not as a bulk sync.

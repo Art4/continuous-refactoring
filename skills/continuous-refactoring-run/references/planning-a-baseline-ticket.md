@@ -42,20 +42,24 @@ pointing to it.
 
 ## A coverage ticket
 
-A baseline ticket whose list is the classes under 100 % ("Test Coverage: Complete — cover the remaining classes",
-`packs/php/code-coverage.md`). It writes tests, which no other baseline ticket does.
+A baseline ticket whose list is the classes under 100 %: "Test Coverage: Complete — cover the remaining classes",
+or, measured over the small tests alone, "Test Coverage: Small — a small test for every class"
+(`packs/php/code-coverage.md`). It writes tests, which no other baseline ticket does.
 
 1. **The list.** Run the coverage the target's way and read the per-class numbers (PHP: the Clover report); code
    outside a class counts per file. A part a comment on the ticket names as blocked, by a ticket not yet done, is
-   left out.
+   left out. The small tests' ticket first sorts the tests by size, as its Stage says; until every test is sorted,
+   that is the part.
 2. **The newest plan** stands while its class is still under 100 % and not blocked.
 3. **The part.** The most to gain where code changes: per class, how often its file comes up in the last 300
    commits of `git log --name-only`, times its uncovered lines; the highest first, so a class with a few lines left
    does not crowd out one with many. Read the class and its callers.
 4. **The plan**, per uncovered stretch of the class:
    - the **tests**: characterization tests through the class's public interface, holding what the code does as it
-     stands, also where that looks wrong; a snapshot (golden master) where the output is large.
-     Small tests as a rule; a medium or large one where the class runs only with real collaborators, the plan saying why;
+     stands, also where that looks wrong; a snapshot (golden master) where the output is large. They carry no size,
+     and use no I/O as a rule; real collaborators only where the class runs only with them, the plan saying why.
+     The small tests' ticket writes small tests of what the class should do instead, where that is on record, and asks
+     the human where it is not, as its Stage says;
    - the **dependency-breaking change** a test needs to get in, like those in the catalogue of the Tool's `details` files
      (PHP: `packs/php/code-coverage.md`, *Dependency-breaking*), one per commit, before that test;
    - a stretch no test reaches, as the code stands or with such a change, stays uncovered: a ticket is filed for it as `filing-a-ticket.md`

@@ -275,6 +275,13 @@
           "track": "Guardrails",
           "requires": ["test-coverage-metadata-required"],
           "waits_for": []
+        },
+        {
+          "slug": "test-coverage-small",
+          "name": "Test Coverage: Small",
+          "track": "Guardrails",
+          "requires": ["test-coverage-complete"],
+          "waits_for": []
         }
       ]
     },

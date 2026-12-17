@@ -1,7 +1,7 @@
 # 01 — Raise the coverage to 100 %: the Stage `coverage-complete`
 
 Type: task
-Status: open
+Status: done
 Blocked by: —
 
 Build the decisions of `../spec.md` (Q1–Q24): the Stage in `pack.json` and `coverage-floor.md`, the coverage ticket in

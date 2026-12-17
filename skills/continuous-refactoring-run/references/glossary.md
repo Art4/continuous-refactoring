@@ -131,8 +131,16 @@ A tooling **ticket** whose remaining work is a recorded list that shrinks with e
 _Avoid_: rollout ticket, long-running ticket
 
 **Coverage ticket**:
-The **baseline ticket** of the Stage that raises test coverage to 100 % (PHP: `test-coverage-complete`): its list is the classes under 100 %, a **part** is one class, hot spots first. Unlike any other baseline ticket it writes tests — characterization tests that hold what the code does as it stands, a snapshot (golden master) where the output is large — and makes the **dependency-breaking changes** they need. A part is done when its class is measured at 100 %, or what is left is blocked by a ticket for code that stays hard to test. A bug a test finds is filed for the human, not fixed.
+The **baseline ticket** of the Stage that raises test coverage to 100 % (PHP: `test-coverage-complete`): its list is the classes under 100 %, a **part** is one class, hot spots first. Unlike any other baseline ticket it writes tests — characterization tests that hold what the code does as it stands, a snapshot (golden master) where the output is large — and makes the **dependency-breaking changes** they need. A part is done when its class is measured at 100 %, or what is left is blocked by a ticket for code that stays hard to test. A bug a test finds is filed for the human, not fixed. A second coverage ticket (PHP: `test-coverage-small`) measures the **small** tests alone (**Test size**) and writes small tests of what a class should do, where that is on record; where it is not, it asks the human and marks the class's characterization tests `intent-unclear`.
 _Avoid_: test ticket, coverage task
+
+**Test size**:
+What a test may use, after *Software Engineering at Google*: **small**, one process with no I/O; **medium**, one machine, network to localhost only; **large**, anything beyond. Set as PHPUnit's size attribute, by the suite's definition, not PHPUnit's time limits. A characterization test carries none; the test that replaces it gets one. A medium or large test of an adapter, where a small test with doubles would check only the doubles, carries the group `adapter`.
+_Avoid_: test type
+
+**Test scope**:
+How much code a test checks — one class, several together, the application through its entry point — and so the folder it lives in (`tests/Unit/`, `tests/Integration/`, `tests/Functional/`). Apart from **test size**; an integration test can be small.
+_Avoid_: test level
 
 **Dependency-breaking change**:
 A small change that keeps behaviour and gives a test a way into code that offers none, after Feathers: a constructor parameter with the old default, an interface extracted, a call moved into a method a test can override. Made only by a **coverage ticket**, each one commit before the test that needs it, like those in the catalogue of the Tool's `details` file (PHP: `packs/php/code-coverage.md`, *Dependency-breaking*). One that no test of the branch needs is taken off.
