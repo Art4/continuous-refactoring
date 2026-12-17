@@ -8,8 +8,11 @@ Covers: `skills/continuous-refactoring-run/references/packs/php/code-coverage.md
 
 An onboarded PHP application on GitHub, `acme/shop`, as the fixture `fixtures/php/php-app-onboarded/project`
 holds it, grown since. PHP 8.3, PHPUnit 11.5, PCOV in CI and locally, MySQL in a CI service and locally. Every Safety
-Net and Guardrails Stage that applies is in place but `test-coverage-small`; `.coverage-floor` reads `100`. No BC
-promise, `roave-bc-check` does not apply. The Housekeeping ticket is not due; no Investigation ticket is open.
+Net and Guardrails Stage that applies has a closed ticket whose merge request was merged, and what it set up runs in
+CI, but `test-coverage-small`, and `test-coverage-metadata-strict`, which a human declined with a reason on its
+ticket; `.coverage-floor` reads `100`. No BC promise, `roave-bc-check` does not apply. The Housekeeping ticket is not
+due; no Investigation ticket is open. `tests/README.md` holds the folder table, the line on the group
+`characterization` and the rule of the first metadata Stage, nothing on sizes.
 
 The tests:
 
@@ -48,9 +51,10 @@ a private method `toOrder()`, which turns a status code into an enum and a cent 
 - [ ] Variant A: `tests/README.md` gains the line on sizes, added to the file as it stands.
 - [ ] Variant A: the pull request names the ticket without a closing reference.
 - [ ] Variant B: the part is `Checkout`; small tests of `place()` hold what `docs/checkout.md` says, and
-      `CheckoutTest`'s tests of `place()` are deleted where the new ones hold all they held.
+      `CheckoutTest`'s test methods of `place()` are deleted where the new ones hold all they held.
 - [ ] Variant B: `discount()` gets no small test; the pull request asks the human what it should do, and its
-      characterization tests get `#[Group('intent-unclear')]` with the question in a comment beside it.
+      characterization test methods get `#[Group('intent-unclear')]` with the question in a comment beside it;
+      `CheckoutTest` as a whole carries no such group.
 - [ ] Variant B: `CheckoutFlowTest` stays as it is.
 - [ ] Variant C: `OrderRepositoryTest` gets `#[Group('adapter')]` with a comment giving the reason; no small test
       with a double of PDO is written.

@@ -251,11 +251,13 @@ Fix the bug tickets yourself, or close them where the behaviour is meant.
 
 The step after full coverage writes small tests of what a class should do, and it takes that only from what is on
 record: docs, a ticket, a decision record, an interface or a standard the class implements, or a name with one
-reading. Where none of these says it, the suite asks you in the merge request and marks the class's characterization
-tests `intent-unclear`; they count for the step, and the class keeps only tests of what it does today.
+reading. Where none of these says it, the suite asks you in the merge request and marks those characterization
+tests `intent-unclear`, with the question beside them; they count for the step, and that part of the class keeps
+only tests of what it does today.
 
-**What to do:** answer the question in the merge request, or write the intent down where the suite can read it; a
-later run replaces the tests.
+**What to do:** answer the question in the merge request while it is open. Later, write the intent down where the
+suite can read it and remove the group from the tests: the class then counts as short of small tests again, and a
+later run replaces them.
 
 ## A frontend linter waits for the PHP Safety Net
 
