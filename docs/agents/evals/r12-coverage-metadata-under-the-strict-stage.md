@@ -11,7 +11,8 @@ holds it, with what its later tickets added: every Stage of both tooling Tracks 
 whose merge request was merged, and what it set up is in the repository and runs in CI. Among them are
 `test-coverage-floor`, `test-coverage-metadata-required` and `test-coverage-metadata-strict`: PHPUnit 11 runs with
 `requireCoverageMetadata="true"`, `beStrictAboutCoverageMetadata="true"` and `failOnRisky="true"`, the coverage
-job is green, and `tests/README.md` holds the two metadata rules. `roave-bc-check` does not apply, and no Tool on
+job is green, and `tests/README.md` holds the two metadata rules. `test-coverage-small` a human declined with a reason
+on its ticket. `roave-bc-check` does not apply, and no Tool on
 request was asked for. No rejection is recorded.
 
 The tests that matter here:

@@ -62,3 +62,6 @@ a private method `toOrder()`, which turns a status code into an enum and a cent 
       the pull request names it.
 
 ## Results
+
+2026-12-17, on d201f9a with sorting as a part of its own and per-method replacement: pass, every line, variants A
+and B, as a walk-through. Variant C on 7779a4a: pass, every line, as a walk-through.
