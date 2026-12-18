@@ -67,7 +67,7 @@ ticket filed with a question still open gets it as its first comment, an open qu
 
 ## A bug found on the way
 
-A test that holds what the code does, where that looks wrong (`implement-point.md`, step 3), finds a bug. A bug is
+A test that holds what the code does, where that looks wrong, finds a bug: one a coverage ticket writes, or one a tooling Stage repairs (`implement-point.md`, step 3). A bug is
 the human's: fixing it changes behaviour. Search first as in step 1, by the words that name it; with no open hit, file
 it with no decision point, in an autonomous run too: a title that names the behaviour, a text with what the code does,
 what it seems meant to do, where (file and line) and the test that holds it. No **Candidate** mark, so that no run

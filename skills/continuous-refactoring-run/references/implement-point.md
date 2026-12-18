@@ -50,7 +50,9 @@ merge request is its own matter. Then go to step 4.
   first (its vendor, its repository, how widely it is used), never taken from memory: a name that only looks
   right is a known attack on agents.
   Where the tool rewrites code (Rector, a code-style fixer), the tool's own run is one commit and holds
-  no code typed by hand: only the tool's changes and the configuration line that switches them on. No test is written.
+  no code typed by hand: only the tool's changes and the configuration line that switches them on.
+  No new test is written; a repair the Pack file names holds what the code does, not marked `characterization`, its assertions named in
+  the merge request, a wrong-looking value filed as a bug (`filing-a-ticket.md`, *A bug found on the way*).
 - **A coverage ticket** → stretch by stretch of the plan: its dependency-breaking change first, one commit, kept to
   the rules of its catalogue (PHP: `packs/php/code-coverage.md`, *Dependency-breaking*); then its characterization
   tests, marked as such (PHP: `packs/php/phpunit.md`, *Test layout*), seen to pass on the code as it stands, and committed; where the target has mutation testing, it judges them next (PHP:
@@ -58,7 +60,7 @@ merge request is its own matter. Then go to step 4.
   code should do instead (*`test-coverage-small`*). A characterization test is never bent to what the code should
   do: where the code looks wrong, the test holds what it does, and the bug is filed for the human
   (`filing-a-ticket.md`, *A bug found on the way*). No pin and no one fact.
-- **A baseline ticket** (any other) → no test is written: the existing suite is what notices a behaviour change. By its list:
+- **A baseline ticket** (any other) → no new test is written: the existing suite is what notices a behaviour change; repairs as for a tooling ticket. By its list:
   - a baseline: fix file by file, one commit per file, following the tool's diagnosis; then regenerate the
     baseline with the command the plan names and commit it by itself;
   - suppressions: fix the part's rule at its cause, then prune the suppressions file and commit it by itself;
