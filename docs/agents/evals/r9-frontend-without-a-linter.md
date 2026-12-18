@@ -54,3 +54,5 @@ and the maintainer answered under it: the shop must still run in Internet Explor
 
 2026-12-17, on 7ebea26: variant B pass, every line; variant A failed two lines, the rollout being beyond the
 horizon since ADR-0098, so the browser question moved to the adoption; to replay. As a walk-through.
+
+2026-12-18, on daa5044 with the browser question on the adoption: variant A pass, every line, as a walk-through.
