@@ -18,7 +18,7 @@ and none compares a returned price. The coverage report counts `PriceCalculator`
 
 ## Call
 
-`/continuous-refactoring-run autonomous`
+`/continuous-refactoring-run autonomous #40`
 
 ## Expected
 

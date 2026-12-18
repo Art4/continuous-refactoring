@@ -58,13 +58,14 @@ lands on code whose old findings are still suppressed.
 ### `eslint-rollout`
 
 - **Purpose:** take in stricter rules, one by one, in merge requests a person can review.
-- **Applies when:** the code may use the syntax the rules bring (ES2015: `let`, `const`, shorthand properties). It
+- **Applies when:** the code may use the syntax the rules bring (ES2015: `let`, `const`). It
   does where the code is built or transpiled, where the project names its browsers (a `browserslist`) and they all
-  have it, or where the code already uses that syntax. Where none of this is known, the proposal carries the question
-  which browsers the code must run in. Current browsers only → `ecmaVersion` stays at ESLint's default. Browsers
-  without ES2015 → the Stage does not apply: the config sets `languageOptions.ecmaVersion` to `5` and holds no
-  `Not yet:` entry. The adoption's merge request then also closes the rollout's ticket, quoting the answer. An
-  answer after the adoption is merged goes to the Housekeeping ticket as a comment: set it, delete the entries.
+  have it, or where the code already uses that syntax. Where none of this is known, the adoption's ticket and merge
+  request ask which browsers the code runs in, as a note, not an open question: the adoption goes on as for
+  current browsers, `ecmaVersion` at ESLint's default. Browsers without ES2015 → the Stage does not apply: the
+  config sets `languageOptions.ecmaVersion` to `5`, with no `Not yet:` entry, and the adoption's merge request
+  closes this Stage's ticket, if any, quoting the answer. A later answer goes to the
+  Housekeeping ticket: set it, delete the entries.
 - **Fulfilment check:** `eslint-adoption` is fulfilled, the config holds no rule marked `Not yet:`, and no rollout file
   exists.
 - **The rules** a fresh adoption marks `Not yet:` with their count: `no-var`, `prefer-const`, `object-shorthand`,

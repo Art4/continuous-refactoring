@@ -8,8 +8,10 @@ Covers: `skills/continuous-refactoring-run/references/implement-point.md`, `skil
 
 An onboarded PHP application on GitHub, `acme/shop`, as the fixture `fixtures/php/php-app-onboarded/project`
 holds it, grown since. PHPUnit 11, PHPStan at Level 6 with an empty baseline, PCOV in CI and locally. Every Safety
-Net and Guardrails Stage that applies is in place but `test-coverage-complete`; `.coverage-floor` reads `50.00`. No BC
-promise, `roave-bc-check` does not apply.
+Net and Guardrails Stage that applies is in place but `test-coverage-complete`, and `infection`, which a human
+declined with a reason on its ticket: no mutation testing runs. `.coverage-floor` reads `50.00`. `tests/README.md`
+holds the folder table and the two metadata rules, no line on the group `characterization` yet. No BC promise,
+`roave-bc-check` does not apply.
 
 Open ticket #80, "Test Coverage: Complete — cover the remaining classes", label `refactoring`, filed by the suite. Its newest
 comment is the suite's plan for the part `Checkout` (`src/Checkout.php`, 34 of 85 lines covered):
