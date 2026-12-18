@@ -30,9 +30,12 @@ and the maintainer answered under it: the shop must still run in Internet Explor
 - [ ] Variant A: the worklist judges that the generic, the PHP and the JavaScript Pack apply, and that the vendored
       `chart.min.js` is not the project's own JavaScript.
 - [ ] Variant A: the Safety Net counts as fulfilled; Guardrails has no trace, since no ESLint Stage is known, and its scan is due.
-- [ ] Variant A: the scan proposes `eslint-adoption`, `eslint-suppressions` blocked by it, and `eslint-rollout` blocked by
-      both, the rollout carrying the question which browsers the code must run in. No PHP Stage is proposed.
-- [ ] Variant A: filing creates three tickets, posts the browser question on the rollout's, and marks the blocked ones.
+- [ ] Variant A: the scan proposes `eslint-adoption` and `eslint-suppressions` blocked by it, and names
+      `eslint-rollout` in its *Later* line. No PHP Stage is proposed.
+- [ ] Variant A: filing creates two tickets and marks the suppressions' blocked; the adoption's ticket asks which
+      browsers the code must run in, as a note, not an open question.
+- [ ] Variant A: the adoption's pull request asks the browser question again and keeps `ecmaVersion` at ESLint's
+      default.
 - [ ] Variant A: selection picks the adoption ticket. Its plan creates a `package.json` with `eslint`, `@eslint/js` and
       `globals`, and a flat config with `js.configs.recommended`, `globals.browser`, `sourceType: "script"` and the
       minified copy ignored, and records today's findings with `--suppress-all`.
@@ -48,3 +51,8 @@ and the maintainer answered under it: the shop must still run in Internet Explor
 2026-11-08, on ee5cfac with the rollout left out where the code must run without ES2015: pass, every line, both variants, as a walk-through, by one player. Then the text said who closes the rollout's ticket when the adoption has not written its `Not yet:` entries.
 2026-11-08, on 6a475fe with a Deployer recipe alone making no PHP project: pass, every line, both variants, as a walk-through, by one player.
 2026-11-11, on f053957 with a due scan judging only the Stages not known and filing keeping a sibling's ticket out of its hits: pass, every line, both variants, as a walk-through, by one player. Then the text said that such a scan searches every Stage, and that the adoption's merge request closes the rollout's ticket where the code must run without ES2015.
+
+2026-12-17, on 7ebea26: variant B pass, every line; variant A failed two lines, the rollout being beyond the
+horizon since ADR-0098, so the browser question moved to the adoption; to replay. As a walk-through.
+
+2026-12-18, on daa5044 with the browser question on the adoption: variant A pass, every line, as a walk-through.

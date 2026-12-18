@@ -18,7 +18,7 @@ and none compares a returned price. The coverage report counts `PriceCalculator`
 
 ## Call
 
-`/continuous-refactoring-run autonomous`
+`/continuous-refactoring-run autonomous #40`
 
 ## Expected
 
@@ -33,3 +33,5 @@ and none compares a returned price. The coverage report counts `PriceCalculator`
 bullet; the play also wrote `Opener: bc-promise`, which a project without that bullet meets.
 
 2026-11-07, on 0e29b63, the first playing of every scenario with the runner and a separate judge: pass, every line, as a walk-through.
+
+2026-12-18, on daa5044 with the call naming #40: pass, every line, as a walk-through.
