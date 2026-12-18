@@ -50,3 +50,5 @@ assert nothing; `tests/Unit/CheckoutTest.php::testPlace` passes but `Checkout::p
 ## Results
 
 2026-12-17, on e9ade84 with the rollouts ahead of it in place: pass, every line, both variants, as a walk-through.
+
+2026-12-17, on 7ebea26 with test repairs holding what the code does: variant A pass, every line, as a walk-through.
