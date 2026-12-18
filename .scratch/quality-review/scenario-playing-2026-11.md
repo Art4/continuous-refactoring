@@ -436,3 +436,24 @@ point; the pull request would merge. Named once, left to the agent: how a class 
 run cut by routes, reading actions first, and an estimate in statements came out high). Intended, no change: a
 characterization test that holds an error status and points to the bug ticket. Not the suite's: Rector run late, a
 catalogue of the project's test helpers. The retro's call for the count of classes left stays declined.
+
+**Round 3 of the December plays** (2026-12-17/18; r4, r7 A/B/C, r8 A/B/C, r9 A/B, r16, and r18 A replayed, on
+7ebea26, then r4, r16 and r9 A replayed on daa5044, all pass; players about 1.1M, judges about 450k). Lines that failed
+were scenario defects or the browser question beyond the horizon, fixed before the merge. Named again, counts raised:
+the bug text naming a test that lives only on the branch (four more times: r16 twice, r18 A, r4's pin); a `final`
+collaborator a fake must extend (twice more, r16); `prefer-const` with no finding and a `Not yet:` entry (twice, r9);
+the one coverage run serving both the pick-up check and the plan (twice, r16); the pick-up seed's keys when the
+worklist skipped judging (twice, r16, r8). Named once: Guardrails' known Stages in the Safety Net gate's seed; a
+standing plan's rule and paths without a rollout file, and whether it overrides fewest-files-first; finding a branch
+an earlier run left, and claiming a ticket it already assigned; the per-Tool in-place ticket naming only Stages
+without one; Rector's own suites while the BC promise is unsettled; whether a Stage measures only its own PHPUnit
+options; a Housekeeping ticket not due counted workable; "which tests cover it" for a change of tests and config only;
+a blocker that only `waits_for` written as a plain `Blocked by:`; Track choice with nothing left after Investigation;
+an empty filing decision point; a cross-Tool chain in the *Later* line; an on-request Tool behind the horizon; pull
+requests in Status the run only listed; "tests that reach the code" as pin read literally; how strong a pin is
+without Infection; a pin calling methods the plan removes; the equivalence script against "the first commit is a
+Pinning Test"; assert-nothing tests beyond the ticket; a closing keyword for a ticket named in plain words; the
+browser note's slot in filing and Status; Node.js where CI installs any version; the changelog commit where the
+target has none; `/* exported */` as fix or disguised disable; a Stage that does not apply with its ticket still open
+(r9 B, #64); the README's `characterization` line missing from a coverage plan; "where the Role is open" for a
+declined Tool.
