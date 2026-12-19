@@ -66,3 +66,5 @@ walk-through.
 
 2026-12-17, on 717fef2 with sizes by what a test uses and `test-coverage-small` beside it: variant B pass, every
 line, as a walk-through.
+
+2026-12-19, on 2c9e7f8 with the clean-up of the December plays: variant B pass, every line, as a walk-through.

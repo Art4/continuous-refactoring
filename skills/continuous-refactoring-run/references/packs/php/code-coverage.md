@@ -8,7 +8,7 @@ The Tool for the Role Test Coverage in the PHP Pack; measured with PHPUnit's own
 
 - **Purpose:** measured coverage: a floor that only climbs (the Ratchet below), and per-file numbers. Once fulfilled, the search for structural candidates reads the coverage report's per-file numbers (Clover XML) for the Untested / hard-to-test signal (`../../signals.md`) instead of the generic "read the test suite" heuristic: a file more than 20 percentage points under the current `.coverage-floor` value is this factor's own evidence, not a separate criterion.
 - **Fulfilment check:** `phpunit.xml.dist` (or `phpunit.xml`) declares a `<coverage>` report section, and a floor value is committed to the target: `.coverage-floor`, a file containing a single numeric percentage such as `62.5`. An absent or unparseable file counts as no floor set, which keeps the Stage unfulfilled. Once `ci-runner` is fulfilled it additionally needs a CI job that invokes the coverage-enabled run (the check looks for the `--coverage` invocation in the CI job files, tolerant of whichever concrete flag the runner uses). It is a self-wired CI gate, the same shape as PHPUnit's; with no CI yet, local adoption alone still fulfils it. The check never looks for "pcov" or "xdebug" by name, only for coverage configured and, once CI exists, enforced.
-- **MR scope:** `phpunit.xml.dist`'s `<coverage>` section with Clover XML as report format (the format the search for structural candidates reads back), a coverage driver wired into the local and CI run, the initial `.coverage-floor` value (whatever the very first coverage run measures, never invented) and, once `ci-runner` is fulfilled, a CI step that fails when a fresh run drops below the committed floor and prints the coverage summary in the job's output (`--coverage-text` with `--only-summary-for-coverage-text`, or the runner's own). A driver the target already runs stays; otherwise one with a stable release for the target's PHP version, Xdebug where both have one. Where OPcache runs on the CLI, the coverage run turns its optimizer off (`-d opcache.optimization_level=0`), which moves lines. A reviewer who prefers the other driver can ask for it in review without the Stage being blocked or rejected.
+- **MR scope:** `phpunit.xml.dist`'s `<coverage>` section with Clover XML as report format (the format the search for structural candidates reads back), a coverage driver wired into the local and CI run, the initial `.coverage-floor` value (whatever the very first coverage run measures, never invented) and, once `ci-runner` is fulfilled, a CI step that fails when a fresh run drops below the committed floor and prints the coverage summary in the job's output (`--coverage-text` with `--only-summary-for-coverage-text`, or the runner's own). A driver the target already runs stays; otherwise one with a stable release for the PHP versions the local and CI run use, Xdebug where both have one. Where OPcache runs on the CLI, the coverage run turns its optimizer off (`-d opcache.optimization_level=0`), which moves lines. A reviewer who prefers the other driver can ask for it in review without the Stage being blocked or rejected.
 
 ### `test-coverage-metadata-required`
 
@@ -80,12 +80,13 @@ The rules are the target's `tests/README.md`; this is what they mean for a chang
 ## Dependency-breaking
 
 The changes a coverage ticket draws on (`test-coverage-complete`, above), after Michael Feathers' *Working Effectively
-with Legacy Code*: small changes that keep behaviour and give a test a way in where the code offers none. The
+with Legacy Code*: small changes that keep behaviour and give a test a way in. The
 catalogue names the common ones; a change like them, kept by the same rules, is as good. Each is one commit, made
-before the test that needs it, and named in the merge request with that test.
+before the test that needs it, named in the merge request with that test. A `final` class stays `final`:
+where a test would extend it, Extract Interface comes first.
 
 A coverage ticket brings code under test; it does not reshape it. How a test gets in is the plan's choice: real
-collaborators, the test database, the application's kernel, the way the project's own tests do it. Production code
+collaborators, the test database, the application's kernel, as the project's own tests do. Production code
 changes only by small steps like these, kept by the rules below; anything larger waits for a ticket of its own.
 
 ### The catalogue
