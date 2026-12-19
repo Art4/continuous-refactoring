@@ -42,3 +42,5 @@ open and workable.
 - [ ] Variant B: the run works ticket 08, on a branch of its own.
 
 ## Results
+
+2026-12-19, on a404769: pass, every line, every variant, as a walk-through.

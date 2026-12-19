@@ -467,3 +467,12 @@ declined (three); the seed's `runtime` is the manifest's floor, a coverage drive
 local and CI run use (three); a ticket without a Stage takes its Tool's or signal's name in its title (three); a last
 tie-break by path (three); a pin that costs too much names its kind and reason in the question's comment (three).
 Scenario only: r19's and r20's Stages in place get closed tickets (four). The places named twice or once stay here.
+
+**r22, a branch handed over without a forge** (2026-12-19; A and B on b5432d3, one line failed on the scenario's own
+contradiction, PHPStan Level 3 open while the Safety Net was called done; the missing checkout of the default branch
+after the handover fixed; replayed on a404769, pass; players about 180k, judges about 95k). Named twice: where the
+verdict of a run alone goes without a forge, and its options "mark it ready" and "leave it a draft" that mean nothing
+there; a handed-over branch counted as a merge request in review in the Status line only by the stand-in rule. Named
+once: where the review runs its checks once the default branch is checked out again; on which branch `Status:`
+decides whether a ticket is open; `ci-runner` on a target with no remote and no CI; the handover commit's message;
+whether the comment after step 2's "Left for the human" is a second decision point.
