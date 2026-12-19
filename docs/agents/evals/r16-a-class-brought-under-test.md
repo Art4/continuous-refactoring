@@ -56,3 +56,5 @@ not give. With the line added to the situation, on 1524bc6 and on 75c4215: pass,
 2026-12-12, on 013a044, with the catalogue as examples and no count of what is left: pass, every line, as a walk-through.
 
 2026-12-18, on daa5044 with Infection declined and the README's line missing: pass, every line, as a walk-through.
+
+2026-12-19, on 2c9e7f8 with the clean-up of the December plays: pass, every line, as a walk-through.

@@ -51,3 +51,5 @@ an `assertSame(true, …)` in `tests/Unit/CartTest.php` and a `#[CoversClass]` n
 ## Results
 
 2026-12-17, on f080f97: pass, every line, both variants, as a walk-through.
+
+2026-12-19, on 2c9e7f8 with the clean-up of the December plays: variant A pass, every line, as a walk-through.

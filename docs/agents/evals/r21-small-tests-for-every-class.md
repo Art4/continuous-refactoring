@@ -67,3 +67,5 @@ a private method `toOrder()`, which turns a status code into an enum and a cent 
 and B, as a walk-through. Variant C on 7779a4a: pass, every line, as a walk-through.
 
 2026-12-19, on decd51f with Size and scope pointing to the glossary: variant A pass, every line, as a walk-through.
+
+2026-12-19, on 2c9e7f8 with the clean-up of the December plays: variant A pass, every line, as a walk-through.

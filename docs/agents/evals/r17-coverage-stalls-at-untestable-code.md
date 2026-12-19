@@ -59,3 +59,5 @@ both variants, as a walk-through.
 2026-12-12, on f99453e, with every part's blocker named on the `Blocked by` line: pass, every line of Variant A, as a walk-through; Variant B left out, its line given in the situation.
 
 2026-12-12, on 013a044, with the catalogue as examples bounded by its safety rules: pass, every line of Variant A, as a walk-through; Variant B left out, its blocked part given in the situation.
+
+2026-12-19, on 2c9e7f8 with the clean-up of the December plays: variant A pass, every line, as a walk-through.
