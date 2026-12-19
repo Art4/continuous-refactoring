@@ -111,7 +111,10 @@ works under the human's own.
 
 The branch stays local as prepared; nothing takes the place of the merge request. Post one comment on the
 ticket naming the branch and what it holds — coming from step 1, this comment is the decision point:
-post it (the recommendation), or leave the ticket untouched. In a target without a forge, later runs read the branch name
+post it (the recommendation), or leave the ticket untouched. Where tickets are files in the repository, the
+comment is the branch's last commit, with Done where the branch delivers the whole ticket; a rework adds a
+short comment on what it changed. A run alone without a forge then reviews the branch
+(`reviewing-a-merge-request.md`). In a target without a forge, later runs read the branch name
 there and treat the ticket as in review until the branch is merged (`worklist.md`, *A ticket's merge
 request*); elsewhere the next run finds the branch and continues with it. The closing report names
 the branch and the human's two ways on: merge it into the default branch themselves, or push it and open

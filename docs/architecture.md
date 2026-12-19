@@ -88,6 +88,8 @@ The suite never asks which tracker a project uses. It reads named operations fro
 
 The tracker and the **forge** — the system that hosts the repository and its merge requests — are two things. They are the same system on a GitHub or GitLab project, and different ones where tickets live in Redmine and the code on GitLab. Onboarding writes the section: from a template for GitHub, GitLab and local Markdown files, from your answers for anything else.
 
+Where tickets are files in the repository, the suite's writes to them travel on the branch of the work they belong to, inside its commits, and reach the default branch when it is merged; a run that changes no code commits them once on the default branch. No file names a commit of the branch it lies on: every commit would move the tip it names.
+
 ## The tooling tree
 
 Safety Net and Guardrails work through the **tooling tree**: the tools a project can adopt, described as **Roles** (what a tool is for: static analysis, code style, testing …) filled by **Tools** (PHPStan, Psalm, PHP CS Fixer …) that have **Stages** — one degree of a tool, such as a PHPStan level, and the unit a ticket is filed for. Tools come in **Packs** with a condition under which they apply: every project, a project with PHP code, one with JavaScript of its own, a Pack of the project's own ([tooling-model.md](../skills/continuous-refactoring-run/references/tooling-model.md) holds the rules). A Stage requires others first (a Stage, a Role, or one of several alternatives) and may wait until others are decided — fulfilled or declined.

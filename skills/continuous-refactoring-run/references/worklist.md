@@ -67,7 +67,7 @@ A Stage is **known** once the tracker shows it was dealt with before: a ticket o
 recorded rejection of it, of its Tool or of its Role (`rejection.md`, *Finding rejections*). A tooling
 Track has a **trace** when every Stage of it that applies is known. Asked of a Track with no workable
 ticket, and of one whose only workable tickets have each delivered a part already. A ticket in review, blocked
-or waiting does not hold the trace back, so a Stage nobody filed yet is found while that ticket waits. Asked over the Stages of the Track's `nodes` whose Pack applies (step 5), without those step 5 found
+or waiting does not hold the trace back. Asked over the Stages of the Track's `nodes` whose Pack applies (step 5), without those step 5 found
 not applicable and without those marked
 `on_request`, except the first Stage of a Tool whose Opener was found and not used up: a Stage nobody asked for is never
 due otherwise. An Opener is found with **Search** for `Opener: <tool>` over open and closed tickets, and over
@@ -102,6 +102,7 @@ Where a ticket has several, the newest counts.
 - Without it, and always for a baseline ticket, whose merge requests deliver a part and carry no closing
   reference → search the forge's merge requests, in every state, for the ticket's reference or title,
   with the tool **Merge requests** names.
-- **Merge requests** says `none` → the branch the ticket's comments name stands in: merged when
+- **Merge requests** says `none` → the branch the ticket's comments name stands in — where tickets are
+  files, as the file reads on each unmerged branch (`git branch --no-merged`, `git show <branch>:<file>`): merged when
   `git merge-base --is-ancestor <branch> <default branch>` succeeds or the branch is gone, open
   otherwise. Of several branches named, the newest comment's counts.

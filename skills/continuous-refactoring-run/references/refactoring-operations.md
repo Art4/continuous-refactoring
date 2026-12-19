@@ -55,6 +55,13 @@ tracker. Its three shapes:
 - `origin` on `gitlab.com` → `merge requests on this GitLab project, via glab mr`
 - another host → what the human names; no `origin` → `none — the prepared branch is handed to the human`
 
+## Tickets in the repository
+
+Where tickets are files in the repository, a write to one goes into the run's next commit on its branch and
+reaches the default branch with it; only the handover gets a commit of its own (`opening-a-merge-request.md`,
+step 5). A run that ends with no commit commits its writes once, on the default branch. No file names a commit
+of its own branch, as each commit moves the tip; `git rev-parse` reads the tip.
+
 ## Optional operations
 
 An absent bullet means the tracker lacks the capability, and the suite takes the fallback in the last
