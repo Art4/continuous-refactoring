@@ -23,10 +23,11 @@ The Tool for the Role Autoloading in the PHP Pack. Not a runnable tool: a `compo
 
   Finding the Composition root and the Entry points: walk every `.php` file outside `vendor/`, `.git/`, any `tests` directory and the PSR-4-mapped namespace directories (already-autoloaded source is never an unwired entry-point candidate). Tooling-config files with a `.php` extension that are never request-time entry points are excluded too (`rector.php`, `.php-cs-fixer.php`, `.php-cs-fixer.dist.php`). For each remaining candidate, collect every file it reaches via `require` / `include` of the `__DIR__ . "/…"` shape (`__DIR__`-relative, with or without `_once`, with or without `../` segments). A candidate that no other candidate reaches is an **Entry point**. Among the Entry points, the one required by more than half of them is the **Composition root**. The Composition root and every Entry point that does not require it must each contain a `require` / `include` resolving to `vendor/autoload.php`.
 - **MR scope:** wire `vendor/autoload.php` into the Composition root (or every Entry point that does not converge
-  on one); declare the `autoload.psr-4` mapping for new classes, its directory kept with a `.gitkeep` until the
-  first one, unless the target's mechanism already names that place; list every class file that is still
+  on one); declare the `autoload.psr-4` mapping for new classes — its namespace from `composer.json`'s `name`, its
+  directory one that holds no classmap file, kept with a `.gitkeep` until the first class — unless the
+  target's mechanism already names that place; list every class file that is still
   `require`d under `autoload.classmap`, or in the target's own mechanism, and every file of functions under
-  `autoload.files`; drop the `require` lines those make redundant; run `composer dump-autoload` and the tests.
+  `autoload.files`; drop the `require` lines those make redundant, in the tests' bootstrap file too; run `composer dump-autoload` and the tests.
 - **A file with side effects when included** — code that runs as it is read, a connection opened, a global set —
   breaks PSR-1 (2.3: a file declares symbols or causes side effects, not both). It does not go under
   `autoload.files`, where it would run wherever the autoloader loads. It stays, with its `require`, until a ticket

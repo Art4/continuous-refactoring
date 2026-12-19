@@ -43,3 +43,5 @@ that `Cart` gets through its constructor. No test reaches `src/helpers.php` yet.
       test of its own; `src/helpers.php` is not otherwise turned into classes.
 
 ## Results
+
+2026-12-19, on 80b68a1 with the tests' bootstrap file named and the PSR-4 directory apart from the classmap: pass, every line, every variant, as a walk-through.
