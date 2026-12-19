@@ -785,7 +785,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring-run/references/packs/php/phpcs.md": 110,
     "skills/continuous-refactoring-run/references/packs/php/phpmd.md": 3170,
     "skills/continuous-refactoring-run/references/packs/php/phpstan.md": 2480,
-    "skills/continuous-refactoring-run/references/packs/php/phpunit.md": 1805,
+    "skills/continuous-refactoring-run/references/packs/php/phpunit.md": 1760,
     "skills/continuous-refactoring-run/references/packs/php/pint.md": 100,
     "skills/continuous-refactoring-run/references/packs/php/psalm.md": 820,
     "skills/continuous-refactoring-run/references/packs/php/psr-4.md": 1110,

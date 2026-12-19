@@ -105,13 +105,13 @@ A characterization test, one that holds what the code does as it stands — a pi
 
 ### Size and scope
 
-The **test scope** is how much code a test checks, and is its folder (above). The **test size** is what it may use, after *Software Engineering at Google*, and is the attribute `#[Small]`, `#[Medium]` or `#[Large]` (`@small` and so on below PHPUnit 10, `->group('small')` on Pest):
+The **test scope** is its folder (above); the **test size** (`../../glossary.md`) is the attribute `#[Small]`, `#[Medium]` or `#[Large]` (`@small` and so on below PHPUnit 10, `->group('small')` on Pest):
 
 - **small:** one process, no I/O: no database, no network, no filesystem, no `sleep`;
 - **medium:** one machine, network to localhost only, a database or a browser there;
 - **large:** anything beyond.
 
-The two are apart: a test in `tests/Integration/` can be small, one in `tests/Unit/` that opens a file is medium. PHPUnit defines sizes only by time limits; this definition is the suite's, and `tests/README.md` holds it in one line, added with the first size a run sets. Sizes are set by `test-coverage-metadata-strict` and `test-coverage-small` (`code-coverage.md`); PHPUnit spares medium and large tests the check that every class a test runs is named.
+The two are apart: a test in `tests/Integration/` can be small, one in `tests/Unit/` that opens a file is medium. `tests/README.md` holds the sizes in one line, added with the first size a run sets. Sizes are set by `test-coverage-metadata-strict` and `test-coverage-small` (`code-coverage.md`).
 
 ## Creating or growing `tests/README.md`
 
