@@ -78,11 +78,11 @@ fallback.
 With the [`skills`](https://github.com/vercel-labs/skills) installer (Node.js 22.20 or newer), run in the target:
 
 ```bash
-npx skills@latest add https://github.com/Art4/continuous-refactoring/tree/0.14.0/skills --skill '*' -a <agent>
+npx skills@latest add https://github.com/Art4/continuous-refactoring/tree/0.14.0/skills --skill '*'
 ```
 
-`<agent>` is your agent, such as `opencode`, `claude-code` or `codex`; repeat `-a` for several, or leave it out
-to choose interactively. Add `-g` to install for your user instead of one project. Only the three skills are
+The installer asks which agents to install for; add `-a <agent>`, such as `-a opencode`, `-a claude-code` or
+`-a codex`, to name one instead, repeated for several. Add `-g` to install for your user instead of one project. Only the three skills are
 installed, nothing else of this repository, and the version in the URL is recorded in `skills-lock.json`.
 
 Always install all three: `continuous-refactoring` and `continuous-housekeeping` read files of
