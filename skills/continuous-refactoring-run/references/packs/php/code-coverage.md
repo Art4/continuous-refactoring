@@ -80,12 +80,13 @@ The rules are the target's `tests/README.md`; this is what they mean for a chang
 ## Dependency-breaking
 
 The changes a coverage ticket draws on (`test-coverage-complete`, above), after Michael Feathers' *Working Effectively
-with Legacy Code*: small changes that keep behaviour and give a test a way in where the code offers none. The
+with Legacy Code*: small changes that keep behaviour and give a test a way in. The
 catalogue names the common ones; a change like them, kept by the same rules, is as good. Each is one commit, made
-before the test that needs it, and named in the merge request with that test.
+before the test that needs it, named in the merge request with that test. A `final` class stays `final`:
+where a test would extend it, Extract Interface comes first.
 
 A coverage ticket brings code under test; it does not reshape it. How a test gets in is the plan's choice: real
-collaborators, the test database, the application's kernel, the way the project's own tests do it. Production code
+collaborators, the test database, the application's kernel, as the project's own tests do. Production code
 changes only by small steps like these, kept by the rules below; anything larger waits for a ticket of its own.
 
 ### The catalogue
@@ -94,7 +95,7 @@ changes only by small steps like these, kept by the rules below; anything larger
 | --- | --- | --- |
 | **Parameterize Constructor** | the class creates a collaborator with `new` | a new last parameter, nullable, defaulting to what the code created before: `?Mailer $mailer = null`, then `$this->mailer = $mailer ?? new Mailer()` |
 | **Parameterize Method** | one method creates or fetches what it works on | as above, on the method |
-| **Extract Interface** | a test needs a fake of a class it cannot build or that is `final` (`final` stays) | an interface with the methods the callers use; the class implements it; a parameter's type moves to it only where every caller already passes the class |
+| **Extract Interface** | a test needs a fake of a class it cannot build | an interface with the methods the callers use; the class implements it; a parameter's type moves to it only where every caller already passes the class |
 | **Extract and Override Call** | one call reaches out: the clock, the network, a static | the call moves into a `protected` method of its own; the test overrides it in a subclass |
 | **Subclass and Override Method** | a method does too much for the test to set up | the test subclass overrides it; a `private` method it needs becomes `protected` |
 | **Encapsulate Global References** | the code reads `global`, `$GLOBALS` or a superglobal | the reads move into one `protected` method that returns the value |

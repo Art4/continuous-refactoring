@@ -63,7 +63,7 @@ has it carry — is today or past; one that states no date is due. The first row
 | tickets that are not yet due | a decision point. Findings: each ticket with its date. Options: nothing to work (the recommendation), or work the one due next now. A human who chose Housekeeping at Track choice, or a call that says "now", has answered it |
 | none of these | nothing to work: say what each template waits for — its merge request, or a ticket left uncreated |
 
-Assign the ticket per **Claim**, where the target has that operation.
+Assign the ticket per **Claim**, where the target has that operation, with no decision point of its own.
 
 *Done when* one ticket is named, or there is nothing to work.
 

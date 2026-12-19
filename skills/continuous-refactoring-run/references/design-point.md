@@ -120,7 +120,7 @@ open question or the finding named.
 
 An **open question** is a comment that opens with the words `Open question` on a line of its own, then:
 the question, the default the plan took and why — on a ticket filed with its question
-(`filing-a-ticket.md`), the default the suite recommends —, and one sentence saying that a reply as a
+(`filing-a-ticket.md`), or where no plan is written, the default the suite recommends —, and one sentence saying that a reply as a
 comment on this ticket answers it.
 
 An **answer** is a comment newer than the open question that is no **suite comment**
