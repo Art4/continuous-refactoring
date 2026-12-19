@@ -31,8 +31,19 @@ The Tool for the Role Autoloading in the PHP Pack. Not a runnable tool: a `compo
 - **A file with side effects when included** — code that runs as it is read, a connection opened, a global set —
   breaks PSR-1 (2.3: a file declares symbols or causes side effects, not both). It does not go under
   `autoload.files`, where it would run wherever the autoloader loads. It stays, with its `require`, until a ticket
-  that touches it anyway turns it into classes (`../../principles.md`, *The shape of code*); the merge request
+  that touches it anyway turns it into classes (*The shape of code*, below); the merge request
   names it.
+
+## The shape of code
+
+For a slice that writes a new class, or turns code it touches anyway into classes. Procedural code is a step on
+the way to classes; a file of functions may stay as the exception, never turned into classes for its own sake.
+A new or reshaped class follows the target's scheme for naming and loading; with none, one class per file under
+the PSR-4 mapping, namespace and path matching. It gets what it needs through its constructor rather than
+building it, and holds no global state. A file declares symbols or causes side effects, not both (PSR-1, 2.3).
+
+*Source:* PHP-FIG, PSR-1 (https://www.php-fig.org/psr/psr-1/) and PSR-4 (https://www.php-fig.org/psr/psr-4/);
+PHP The Right Way, *Namespaces* and *Dependency Injection* (https://phptherightway.com/).
 
 ## Judging flagged entry points
 

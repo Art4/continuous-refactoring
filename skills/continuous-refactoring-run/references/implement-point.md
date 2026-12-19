@@ -72,9 +72,9 @@ merge request is its own matter. Then go to step 4.
   run them the same way. Then slice by slice, test-first at the plan's seam: write one failing test through the
   seam's public interface, watch it fail for the expected reason, write the code that makes it pass,
   commit. A slice that brings in a new type reachable from outside its file — a class, an interface, an
-  exported function, also one an extract or a move creates — gives it a test of its own through its public
-  interface, written first and red while the type does not exist yet, committed with it; the pin staying
-  green is no test of the new type. A type moved or renamed as it is keeps its tests. Tests go where the target's `tests/README.md` puts them, reaching the code as the target's tests do, never by a path in each test; where that file is missing, the
+  exported function, also one an extract or a move creates — shapes it as its language's Pack says (PHP:
+  `packs/php/psr-4.md`) and gives it a test of its own through its public
+  interface, written first and red while the type does not exist yet, committed with it. A type moved or renamed as it is keeps its tests. Tests go where the target's `tests/README.md` puts them, reaching the code as the target's tests do, never by a path in each test; where that file is missing, the
   target's language may have a layout among the Tools' `details` files (`tooling-parser.md` says where they are;
   PHP: `phpunit.md`, *Test layout*). Which tests are kept: `reviewing-a-change.md`, *Tests worth
   keeping*. After a rename or a move, search the whole repository for the old name — strings, docs,

@@ -799,7 +799,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring-run/references/planning-a-baseline-ticket.md": 1460,
     "skills/continuous-refactoring-run/references/prerequisites/git.md": 80,
     "skills/continuous-refactoring-run/references/prerequisites/onboarding-setup.md": 100,
-    "skills/continuous-refactoring-run/references/principles.md": 1085,
+    "skills/continuous-refactoring-run/references/principles.md": 1070,
     "skills/continuous-refactoring-run/references/reconcile.md": 590,
     "skills/continuous-refactoring-run/references/refactoring-operations.md": 1360,
     "skills/continuous-refactoring-run/references/rejection.md": 900,

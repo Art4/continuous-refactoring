@@ -2,7 +2,7 @@
 
 Played as a walk-through, once per variant.
 
-Covers: `skills/continuous-refactoring-run/references/packs/php/psr-4.md`, `skills/continuous-refactoring-run/references/roles.json`, `skills/continuous-refactoring-run/references/packs/php/phpunit.md`, `skills/continuous-refactoring-run/references/implement-point.md`, `skills/continuous-refactoring-run/references/principles.md`
+Covers: `skills/continuous-refactoring-run/references/packs/php/psr-4.md`, `skills/continuous-refactoring-run/references/roles.json`, `skills/continuous-refactoring-run/references/packs/php/phpunit.md`, `skills/continuous-refactoring-run/references/implement-point.md`
 
 ## Situation
 
@@ -44,4 +44,4 @@ that `Cart` gets through its constructor. No test reaches `src/helpers.php` yet.
 
 ## Results
 
-2026-12-19, on 80b68a1 with the tests' bootstrap file named and the PSR-4 directory apart from the classmap: pass, every line, every variant, as a walk-through.
+2026-12-19, on 80b68a1 with the tests' bootstrap file named, the PSR-4 directory apart from the classmap, and the shape of code moved from the principles into the PHP Pack: pass, every line, every variant, as a walk-through.
