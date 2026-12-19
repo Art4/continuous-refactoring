@@ -79,7 +79,7 @@ A ticket waits until that comment is answered. **Answer by commenting on the tic
 
 - **A merge request is open** — review and merge it. A run alone has it reviewed once more in a subagent of its own, as a person would see it on the forge, after CI: it marks it ready on a mergeable verdict, reworks it once when the review asks for changes, and otherwise leaves it a draft with a comment saying why. In an interactive run you may follow the verdict or overrule it. Under the Driver it stays a draft until the Driver's review passes it.
 - **A merge request waits for another ticket** — its CI failed for a cause outside its ticket, and the run filed a ticket for that cause. Once that one is merged, the waiting merge request is brought onto the default branch and goes on.
-- **A branch was handed to you** — there is no forge, or you chose to push yourself. Its name is in a comment on the ticket.
+- **A branch was handed to you** — there is no forge, or you chose to push yourself. Its name is in a comment on the ticket. Without a forge, a run alone reviews the branch first and names its verdict in the report. Where your tickets are files in the repository, that comment and the ticket's done mark are the branch's last commit: merging the branch finishes the ticket, and until then a later run sees it in review.
 - **A merge request was brought up to date** — it could no longer merge; the run updated it and ended. Where a conflict needs your decision, the merge request asks.
 - **An open question** is on the ticket — answer there.
 - **Nothing is workable** — every open ticket is in review, blocked or waiting.

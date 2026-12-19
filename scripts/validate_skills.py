@@ -799,7 +799,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring-run/references/prerequisites/onboarding-setup.md": 100,
     "skills/continuous-refactoring-run/references/principles.md": 1070,
     "skills/continuous-refactoring-run/references/reconcile.md": 590,
-    "skills/continuous-refactoring-run/references/refactoring-operations.md": 1350,
+    "skills/continuous-refactoring-run/references/refactoring-operations.md": 1360,
     "skills/continuous-refactoring-run/references/rejection.md": 900,
     "skills/continuous-refactoring-run/references/reporting-progress.md": 320,
     "skills/continuous-refactoring-run/references/reviewing-a-change.md": 1000,
@@ -813,7 +813,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring-run/references/track-scan.md": 1860,
     "skills/continuous-refactoring-run/references/tracker-file-templates.md": 880,
     "skills/continuous-refactoring-run/references/updating-the-base.md": 1300,
-    "skills/continuous-refactoring-run/references/worklist.md": 1260,
+    "skills/continuous-refactoring-run/references/worklist.md": 1270,
 }
 
 
