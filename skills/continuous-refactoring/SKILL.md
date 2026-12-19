@@ -59,7 +59,7 @@ subagents of its own, and a subagent cannot start any.
    A run's Next line is a report for the human, not an instruction to the Driver. The call names a ticket only
    for a base update or a rework of its merge request, for its next part, for a question the human has answered, or
    at the human's wish; a ticket that waits or is blocked is never named. The working tree is checked after each run. No merge request
-   came of it → step 5.
+   or handed-over branch came of it → step 5.
 3. **Review.** In a second subagent, per `../continuous-refactoring-run/references/reviewing-a-merge-request.md`:
    it returns only a **verdict** with its reasons — mergeable, request changes, ask the human, or waiting.
 4. **Verdict.**
@@ -82,6 +82,8 @@ subagents of its own, and a subagent cannot start any.
    that now waits for the human: mergeable merge requests, each ready on the forge, open questions on tickets, questions on merge requests,
    merge requests the human holds as a draft, waiting merge requests, a change a run wants in `AGENTS.md` with its wording. Then read
    *Stops*: they hold before the cadence, not after it.
+
+Where **Merge requests** says `none`, `references/without-a-forge.md` says what takes the forge's place in each step.
 
 Forge text follows `../continuous-refactoring-run/references/forge-facing-writing.md`. An open question stays the
 human's: the Driver never answers it, and posts nothing on a waiting ticket. The Driver and its review file no

@@ -582,9 +582,13 @@ closed meanwhile, and declined work whose blocker is met, wait for the next run 
 ## What happens if there is no remote or forge?
 
 The run still goes as far as it can: it prepares the branch and its commits, names the branch in a comment
-on the ticket, and hands it to you — to merge yourself, or to push and open the merge request once a forge
-exists. It never commits to the default branch. Later runs read the branch name from the ticket and treat the
-ticket as in review until the branch is merged.
+on the ticket, reviews it, and hands it to you — to merge yourself, or to push and open the merge request once a
+forge exists. Later runs treat the ticket as in review until the branch is merged. Where your tickets are files in
+the repository, the suite's writes to them travel on the branch, so the ticket is done once the branch is merged.
+
+The Driver reviews each handed-over branch as it would a merge request, and reports the verdict in its status
+instead of a comment. With `merge` it merges the branch locally — exactly the commit its review saw, a fast-forward
+or a merge commit as Git makes it — and deletes the branch.
 
 ## Does the suite decide whether a tool is already adopted by matching dependency names?
 
