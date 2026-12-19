@@ -457,3 +457,13 @@ browser note's slot in filing and Status; Node.js where CI installs any version;
 target has none; `/* exported */` as fix or disguised disable; a Stage that does not apply with its ticket still open
 (r9 B, #64); the README's `characterization` line missing from a coverage plan; "where the Role is open" for a
 declined Tool.
+
+**Clean-up after the December plays** (2026-12-19): the places named three times or more since the last clean-up,
+counted with rounds 1 and 2's records (tally of 42 places), settled with the maintainer: the bug text names the test
+by file and method (five times); a fake never extends a `final` class, Extract Interface instead, `final` stays (five);
+the Claim needs no decision point of its own, in `selection.md` (three); the sorting part writes no test, its branch
+`sort-by-size` (three); a blocker only waited for is marked `(waits for its decision)` and no longer blocks once
+declined (three); the seed's `runtime` is the manifest's floor, a coverage driver is chosen for the versions the
+local and CI run use (three); a ticket without a Stage takes its Tool's or signal's name in its title (three); a last
+tie-break by path (three); a pin that costs too much names its kind and reason in the question's comment (three).
+Scenario only: r19's and r20's Stages in place get closed tickets (four). The places named twice or once stay here.

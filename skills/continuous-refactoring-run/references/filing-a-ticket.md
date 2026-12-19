@@ -46,17 +46,17 @@ proposal without a Stage, with the words that name its subject. Keep every hit t
 
 In the order handed in, so that a ticket's blockers exist before it does:
 
-- **Title** — what gets done, with the Stage's Name in it: "Introduce PHPStan Level 0", "Raise to PHPStan
-  Level 3", "PHPStan Level 2: shrink the baseline", "PHP CS Fixer: take in the remaining rules".
-- **Text** — for a reader who does not know the skill suite: what the tool is and what the project gains
+- **Title** — what gets done, with the Stage's Name in it, or else its Tool's or signal's: "Introduce PHPStan Level 0", "PHP CS Fixer: take in
+  the remaining rules".
+- **Text** — for a reader new to the suite: what the tool is and what the project gains
   (the Role's Purpose), what the merge request will contain (its MR scope), and its `search` words
   written out. A proposal without a Stage gives Where, Problem and Signal instead (`investigation-track.md`,
   step 3). A coverage ticket's text gives the coverage measured, not the classes under 100 %, which each run
   reads afresh. A proposal through an Opener adds the Opener's line and the link to the comment that wrote it.
 - **Blockers** — the tickets of the Stages that block it, the way **Blocked by** says; without that
   operation as one sentence in the text, `Blocked by: <ticket>, <ticket>`. A blocking Stage that has no ticket is named in that sentence by its
-  Name, in both cases, so the ticket reads as blocked. A blocker out of a group of alternatives adds that
-  one of them is enough.
+  Name, in both cases. A blocker out of a group of alternatives adds that
+  one of them is enough. One the Stage only waits for is marked `(waits for its decision)`: declined, it no longer blocks.
 - **Marks** — the **Candidate** mark, whatever the ticket's kind: a Stage's, a blocker's, a goal's next step. A bug
   alone goes without it (below).
 
@@ -67,11 +67,11 @@ ticket filed with a question still open gets it as its first comment, an open qu
 
 ## A bug found on the way
 
-A test that holds what the code does, where that looks wrong, finds a bug: one a coverage ticket writes, or one a tooling Stage repairs (`implement-point.md`, step 3). A bug is
-the human's: fixing it changes behaviour. Search first as in step 1, by the words that name it; with no open hit, file
+A test that holds what the code does, where that looks wrong, finds a bug: one a coverage ticket writes, or one a tooling Stage repairs (`implement-point.md`, step 3). It is
+the human's. Search first as in step 1, by the words that name it; with no open hit, file
 it with no decision point, in an autonomous run too: a title that names the behaviour, a text with what the code does,
-what it seems meant to do, where (file and line) and the test that holds it. No **Candidate** mark, so that no run
-picks it up. The merge request and the closing report link it.
+what it seems meant to do, where (file and line) and the test that holds it, by file and method. No **Candidate**
+mark, so that no run picks it up. The merge request that brings the test and the closing report link it.
 
 Filing is done when every proposal has a ticket, continues on an existing one, or was declined or left
 unfiled by decision.

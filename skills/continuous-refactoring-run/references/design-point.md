@@ -182,7 +182,7 @@ judges it. Where the target has no usable input, the pin is of another kind.
    open ones of a round to the human in one message, numbered; autonomous: take the recommendation,
    unless the question meets the ADR bar (*Two findings*). An answer may open further questions: next round.
 3. **A pin that costs too much.** Where the behaviour cannot be held at the seam at a reasonable cost, no
-   plan is written for it: the pin's kind and the reason go under `Decisions`, and the question is an
+   plan is written for it: the comment that holds the question names the pin's kind and the reason, and the question is an
    open question (*Open questions*) — put to the human in an interactive run, left on the ticket in an
    autonomous one. The agent judges the cost; there is no fixed threshold.
 4. **Check against the goal.** With a `Refactoring goal`: the design moves the code towards it, or the

@@ -52,7 +52,8 @@ Close each fulfilled ticket per **Done** with its note — no merge request belo
 
 ## 4. Hand over
 
-- **A ticket to work** → assign it per **Claim**, where the target has that operation — chosen here or by the call
+- **A ticket to work** → assign it per **Claim**, where the target has that operation, with no decision point of its
+  own: it follows from the ticket's choice, made here or by the call
   (`../SKILL.md`, *Decision points*), and hand it to the
   design point with: the ticket, its Stage's slug and its Tool's `details` file, the Track, the run's mode and the
   call's restriction.

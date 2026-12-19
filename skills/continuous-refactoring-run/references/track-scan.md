@@ -32,7 +32,8 @@ recognized Tool's to say whether it fills a Role.
 - **The Packs.** Each Pack's *Applies when*, judged once per run against the target; the Packs it holds
   for go into the seed's `packs`. The generic Pack always applies.
 - **The runtime.** For each runtime a Tool of an applying Pack names in `min_runtime`, the lowest version
-  the target's manifest allows, as the seed's `runtime` (`tooling-parser.md`). Where it is unclear, none is
+  the target's manifest allows, as the seed's `runtime` (`tooling-parser.md`): the floor, not the version CI or the
+  local run uses. Where it is unclear, none is
   handed in and nothing is blocked.
 - **Every other Stage in scope** whose Pack applies — judged, below. A Stage whose own *Applies when* does
   not hold goes into `not_applicable`. A scan that is due because a Stage is not known searches each Stage's `search` words, as the
