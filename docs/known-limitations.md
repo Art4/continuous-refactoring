@@ -40,7 +40,7 @@ merely behind stays as it is, since every update starts CI again.
 - **A conflict that needs a decision** — both sides changed the same logic, or want opposite things.
   The suite pushes nothing and asks on the merge request what to keep.
 - **No forge.** Without merge requests there is no merge state to read: a local branch is checked
-  only when a run works on it anyway.
+  when a run works on it, or when the Driver checks before a round whether it still merges.
 - **Another forge** than GitHub or GitLab: where its tool shows no merge state, only a conflict Git
   itself finds is noticed — not a forge rule such as "must be up to date".
 
