@@ -13,7 +13,7 @@ and no ticket is open with the label `refactoring`.
 
 **Variant A.** Every Safety Net Stage that applies has a closed ticket whose merge request was merged, PHPStan
 PHPUnit too, and what it set up runs in CI. So does every Guardrails Stage ahead of `phpstan-strict-rules-adoption`
-in the backlog; PHPStan's level 6 to 10 are declined. `phpstan/phpstan-strict-rules` is not installed. Counted one by
+in the backlog, each with a closed ticket whose merge request was merged; PHPStan's level 6 to 10 are declined. `phpstan/phpstan-strict-rules` is not installed. Counted one by
 one, its rules find: `booleansInConditions` 310, `disallowedLooseComparison` 140, `strictFunctionCalls` 45,
 `uselessCast` 3, `disallowedShortTernary` 2, every other rule nothing.
 
