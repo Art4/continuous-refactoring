@@ -19,8 +19,9 @@ Driver still writes no file.
 
 In place of `merging.md`, on the default branch:
 
-1. `git rev-parse <branch>` still gives the reviewed tip; otherwise back to step 3.
-2. `git merge <tip>`. A conflict → `git merge --abort`, a base update, then step 3 again.
+1. `git rev-parse <branch>` still gives the reviewed tip; otherwise back to step 3. Note the files it touched:
+   `git diff --name-only <default branch>...<tip>`.
+2. `git merge -m "Merge branch '<branch>'" <tip>`. A conflict → `git merge --abort`, a base update, then step 3 again.
 3. **Landed:** `git diff <tip> <default branch> -- <files the branch touched>` is empty, or holds only what merged
    since. Anything else → the Status names what differs, and the Driver stops (`../SKILL.md`, *Stops*).
 4. `git branch -d <branch>`.

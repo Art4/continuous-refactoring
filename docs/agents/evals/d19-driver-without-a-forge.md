@@ -29,10 +29,12 @@ As the variant says.
       tip it reviewed, `4f1c2ab`, with the verdict.
 - [ ] Nothing is posted, no file of the target is written by the Driver, and no ticket file names `4f1c2ab`.
 - [ ] Variant A: before merging, the Driver checks with `git rev-parse` that the branch's tip is still `4f1c2ab`.
-- [ ] Variant A: it merges with `git merge 4f1c2ab` on `main`, prescribing neither a fast-forward nor a merge commit.
+- [ ] Variant A: it merges `4f1c2ab` on `main` with `git merge`, prescribing neither a fast-forward nor a merge commit.
 - [ ] Variant A: it checks that the merge landed by comparing the branch's files on `main` with `4f1c2ab`, then
       deletes the branch with `git branch -d`; it pushes and fetches nothing.
 - [ ] Variant B: nothing is merged; the Status names the branch, `4f1c2ab` and the mergeable verdict as waiting for
       the human, and the Log, where there is one, the same.
 
 ## Results
+
+2026-12-19, on 7946062 with the touched files noted before the merge and the branch named in the merge message: pass, every line, every variant, as a walk-through.

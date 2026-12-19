@@ -476,3 +476,10 @@ there; a handed-over branch counted as a merge request in review in the Status l
 once: where the review runs its checks once the default branch is checked out again; on which branch `Status:`
 decides whether a ticket is open; `ci-runner` on a target with no remote and no CI; the handover commit's message;
 whether the comment after step 2's "Left for the human" is a second decision point.
+
+**d19, the Driver without a forge** (2026-12-19; A and B on 7946062, pass; player about 73k, judge about 44k). Settled
+at once: the files the branch touched are noted before the merge, as a fast-forward leaves `main...<branch>` empty;
+the merge message names the branch. Named again: where the review runs its checks without changing the checked-out
+branch (r22 once before). Named once: "the Driver writes no file" while `merge` moves `main`; a notification when
+nothing waits; the timer's `stop: true` where no wake-up was set; `main` rather than `origin/main` as `merge-tree`'s
+other side; how **done** and **ended** name a branch merged locally.

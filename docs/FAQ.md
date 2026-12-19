@@ -588,7 +588,7 @@ the repository, the suite's writes to them travel on the branch, so the ticket i
 
 The Driver reviews each handed-over branch as it would a merge request, and reports the verdict in its status
 instead of a comment. With `merge` it merges the branch locally — exactly the commit its review saw, a fast-forward
-or a merge commit as Git makes it — and deletes the branch.
+or a merge commit as Git makes it, the commit naming the branch — and deletes the branch.
 
 ## Does the suite decide whether a tool is already adopted by matching dependency names?
 
