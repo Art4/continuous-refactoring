@@ -493,3 +493,18 @@ the workability answer; whether a suite-filed ticket's general MR scope carries 
 on both tooling Tracks; the bc-promise Opener line with no step 5 for a standing plan; a testsuite per new folder
 when one suite scans `tests/`; "write one failing test" for a purely structural move; `tests/README.md` "in any run"
 against the Spec rule; constructor injection against Strangler Fig while the BC promise is unsettled.
+
+**r17 A and r12 B after the clean-up** (2026-12-19, on 184ebef; pass, every line; players about 112k each, judges
+about 46k each). Named again: whether "in place" means closed tickets (r17; r19 and r20 before); whether Extract
+Interface before a `final` class's override counts as a second stacked change (r17); when the branch is checked out
+and the clean tree checked (r12); Housekeeping step 6's decision point with nothing collected (r12). Named once, r17:
+the trace and its scan due when the Track's only workable ticket has delivered a part; whether a dependency-breaking
+commit may come before the pin on a ticket filed because no test reaches the code; no rule orders #91 before #92;
+no tracker command for editing a description, for the `Blocked by` line; whether the Claim stays on a fully blocked
+ticket. Named once, r12: a Stage fulfilled before and partly missing now, judged by Purpose or by the Fulfilment
+check, and no row in `track-scan.md` for it; the title of a Stage's ticket filed again after one was done; whether
+the Tools' Housekeeping lines come from the template or only the ticket; a Tool with two Housekeeping fields against
+"the Housekeeping line"; Infection's line under the on-request Stage; no place in a cycle for the re-check's *Later*
+and *Available on request* lines; folder against size in the ticket's wording for `OrderFlowTest`; step 8's closing
+note when the cycle filed a ticket; the declined `test-coverage-small` with no reason given; the secret scan's range
+with no earlier ticket; `nodes[].tool` naming PHPUnit where the Stage list names `code-coverage` (by design: `uses`).

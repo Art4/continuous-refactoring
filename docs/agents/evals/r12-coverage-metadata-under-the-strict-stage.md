@@ -68,3 +68,5 @@ walk-through.
 line, as a walk-through.
 
 2026-12-19, on 2c9e7f8 with the clean-up of the December plays: variant B pass, every line, as a walk-through.
+
+2026-12-19, on 184ebef with the Claim in Housekeeping: variant B pass, every line, as a walk-through.
