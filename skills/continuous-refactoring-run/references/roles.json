@@ -28,7 +28,7 @@
     {
       "slug": "autoloading",
       "name": "Autoloading",
-      "purpose": "Classes are found by a convention, not by hand-written includes.",
+      "purpose": "The project's own code lives in classes an autoloader finds, a file of functions only as the exception, and none of it is loaded by hand-written includes.",
       "signal": null
     },
     {

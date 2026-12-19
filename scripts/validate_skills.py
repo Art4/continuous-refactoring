@@ -103,6 +103,7 @@ VOCAB_ALLOW = {
     ("continuous-refactoring-run", "bookkeeping"): "the onboarding interview names the old **Bookkeeping** bullet it removes from an existing section",
     ("continuous-refactoring-run", "session"): "a conversation the human opens for themselves — not a second name for a run",
     ("continuous-refactoring", "session"): "the conversation the Driver works in and waits in — not a second name for a run",
+    ("continuous-refactoring-run", "bootstrap"): "PHPUnit's own `bootstrap` attribute in `phpunit.xml.dist` — a real configuration name, not a synonym for 'tooling tree'",
 }
 
 # glossary_reverse_issues() false positives: bold words both skills use as a
@@ -765,7 +766,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring-run/references/forge-facing-writing.md": 400,
     "skills/continuous-refactoring-run/references/foundational-refactoring-rules.md": 310,
     "skills/continuous-refactoring-run/references/glossary.md": 6160,
-    "skills/continuous-refactoring-run/references/implement-point.md": 2965,
+    "skills/continuous-refactoring-run/references/implement-point.md": 2980,
     "skills/continuous-refactoring-run/references/investigation-track.md": 1190,
     "skills/continuous-refactoring-run/references/local-issue-tracker-template.md": 120,
     "skills/continuous-refactoring-run/references/onboarding-setup-interview.md": 2100,
@@ -786,7 +787,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring-run/references/packs/php/phpcs.md": 110,
     "skills/continuous-refactoring-run/references/packs/php/phpmd.md": 3170,
     "skills/continuous-refactoring-run/references/packs/php/phpstan.md": 2480,
-    "skills/continuous-refactoring-run/references/packs/php/phpunit.md": 1760,
+    "skills/continuous-refactoring-run/references/packs/php/phpunit.md": 1780,
     "skills/continuous-refactoring-run/references/packs/php/pint.md": 100,
     "skills/continuous-refactoring-run/references/packs/php/psalm.md": 820,
     "skills/continuous-refactoring-run/references/packs/php/psr-4.md": 1110,
@@ -798,7 +799,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring-run/references/planning-a-baseline-ticket.md": 1460,
     "skills/continuous-refactoring-run/references/prerequisites/git.md": 80,
     "skills/continuous-refactoring-run/references/prerequisites/onboarding-setup.md": 100,
-    "skills/continuous-refactoring-run/references/principles.md": 1070,
+    "skills/continuous-refactoring-run/references/principles.md": 1085,
     "skills/continuous-refactoring-run/references/reconcile.md": 590,
     "skills/continuous-refactoring-run/references/refactoring-operations.md": 1360,
     "skills/continuous-refactoring-run/references/rejection.md": 900,

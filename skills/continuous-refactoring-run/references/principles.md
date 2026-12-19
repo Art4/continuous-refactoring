@@ -80,6 +80,19 @@ reshape on the simpler base, then do the follow-up. After the pin, the commits r
 
 *Fails when* a new layer is built around dead code that would have been cheaper to delete.
 
+## The shape of code
+
+**Applies when** a slice writes a new class, or turns code it touches anyway into classes.
+
+Procedural code is a step on the way to classes; a file of functions may stay as the exception, never turned
+into classes for its own sake. A new or reshaped type
+follows the target's scheme for naming and loading; with none, one class per file under PSR-4. It gets what
+it needs through its constructor rather than building it, and holds no global state. A file declares
+symbols or causes side effects, never both.
+
+*Source:* PHP-FIG, PSR-1 (https://www.php-fig.org/psr/psr-1/), section 2.3; PHP The Right Way,
+*Dependency Injection* (https://phptherightway.com/#dependency_injection).
+
 ## Technique vocabulary
 
 **Applies when** a plan is broken into slices.
