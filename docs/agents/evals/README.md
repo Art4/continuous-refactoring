@@ -60,6 +60,7 @@ has the line and that each path exists; which files belong on it is the author's
 | `r20-phpstan-extensions-taken-in` | a run | walk-through |
 | `r21-small-tests-for-every-class` | a run | walk-through |
 | `r22-a-branch-handed-over-without-a-forge` | a run | walk-through |
+| `r23-autoloading-for-legacy-code` | a run | walk-through |
 
 ## Playing one
 

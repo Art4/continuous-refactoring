@@ -21,7 +21,7 @@ What a tool is for (Roles), which tools can play them, and the Packs the tools c
 | Continuous Integration (`continuous-integration`) | A pipeline that runs the quality jobs on every change. | – | CI Runner (recommended, generic) |
 | Compatibility Policy (`compatibility-policy`) | The project's promise to code outside it is written down and recorded, so a run knows what it may change. | – | BC promise (on-request, generic) |
 | Package Management (`package-management`) | Dependencies are declared and installed by a package manager. | – | Composer (recommended, php) |
-| Autoloading (`autoloading`) | Classes are found by a convention, not by hand-written includes. | – | PSR-4 Autoloading (recommended, php) |
+| Autoloading (`autoloading`) | The project's own code lives in classes an autoloader finds, a file of functions only as the exception, and none of it is loaded by hand-written includes. | – | PSR-4 Autoloading (recommended, php) |
 | Code Style (`code-style`) | An automatic fixer keeps the code in one style, so later automated rewrites land styled. | – | PHP CS Fixer (recommended, php); Laravel Pint (recognized, php); Easy Coding Standard (recognized, php); PHP_CodeSniffer (recognized, php); Twig-CS-Fixer (recommended, twig-php) |
 | Testing (`testing`) | A test suite that runs locally and catches regressions. | – | PHPUnit (recommended, php) |
 | Test Coverage (`test-coverage`) | The share of the code the tests reach is measured and may not fall. | Untested / hard-to-test | Code Coverage (recommended, php) |

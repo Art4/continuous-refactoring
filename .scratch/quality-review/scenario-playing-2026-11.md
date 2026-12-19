@@ -483,3 +483,13 @@ the merge message names the branch. Named again: where the review runs its check
 branch (r22 once before). Named once: "the Driver writes no file" while `merge` moves `main`; a notification when
 nothing waits; the timer's `stop: true` where no wake-up was set; `main` rather than `origin/main` as `merge-tree`'s
 other side; how **done** and **ended** name a branch merged locally.
+
+**r23, autoloading for legacy code** (2026-12-19; A, B and C on 80b68a1, pass; player about 134k, judge about 62k).
+Settled at once: the PSR-4 Stage's merge request drops the `require` lines in the tests' bootstrap file too, and maps
+PSR-4 onto a directory holding no classmap file, its namespace from `composer.json`'s `name`. Named once: the
+Composition root "among the Entry points" while no Entry point is required by another; whether a classmap of single
+files plus `AGENTS.md` naming `src/` counts as a place for new classes; the pick-up seed withholding `psr-4` read as
+the workability answer; whether a suite-filed ticket's general MR scope carries a plan; #40 reached only with a trace
+on both tooling Tracks; the bc-promise Opener line with no step 5 for a standing plan; a testsuite per new folder
+when one suite scans `tests/`; "write one failing test" for a purely structural move; `tests/README.md` "in any run"
+against the Spec rule; constructor injection against Strangler Fig while the BC promise is unsettled.

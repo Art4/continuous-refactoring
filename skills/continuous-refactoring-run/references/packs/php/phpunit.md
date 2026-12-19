@@ -97,9 +97,12 @@ The convention `tests/README.md` documents. A human may adapt it for the target 
 | `tests/Fakes/` | Test doubles (fakes, stubs, mocks): support code, not test cases themselves |
 | `tests/Fixtures/` | Static test data (sample files, seed data): support code, not test cases themselves |
 
-`Fakes/` and `Fixtures/` never get their own `phpunit.xml.dist` testsuite: nothing in them is a test case, so PHPUnit has nothing to run there.
+`Fakes/` and `Fixtures/` never get their own `phpunit.xml.dist` testsuite: nothing in them is a test case.
 
 A characterization test, one that holds what the code does as it stands — a pin, or a test a coverage ticket writes — carries `#[Group('characterization')]` (`@group characterization` below PHPUnit 10, `->group('characterization')` on Pest). It holds what the code does, not what it should do, and the group lets a later change find it and replace it with a test of what the code should do. It carries no size: the test that replaces it gets one. `tests/README.md` says so in one line. Two more groups mark exceptions (`code-coverage.md`, `test-coverage-small`): `adapter` on a medium or large test of an adapter, `intent-unclear` on a characterization test whose class's intent is not on record. `tests/README.md` explains each in one line, added with the first test that carries it.
+
+A test reaches the code through the autoloader; a file still `require`d by path is loaded once, in the file
+`phpunit.xml.dist`'s `bootstrap` names, never in a test.
 
 `autoload-dev` in `composer.json`, one entry per folder actually in use: PSR-4 for `tests/Unit/`, `psr-0` for `tests/Psr0/`, `classmap` for `tests/Legacy/` (it is not autoload-mappable by definition, which is why it is not in `Unit/`). The namespace prefix of `tests/Unit/`: when the Stage `psr-4` (`psr-4.md`) is fulfilled, derive it from the app-source root namespace it declares (root namespace `Acme\Shop\` gives `Acme\Shop\Tests\Unit\`), so the target's namespace has one source. When `psr-4` is not fulfilled yet, derive the prefix from `composer.json`'s own `name` field (`acme/shop` gives `Acme\Shop\Tests\Unit\`).
 

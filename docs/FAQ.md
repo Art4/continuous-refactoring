@@ -370,6 +370,20 @@ Declining the Rector set releases the level; it is then taken in without the rew
 does not touch what the levels check and is a Guardrails Stage: it rewrites only test code, and a conflict
 with structural work is resolved by running Rector again.
 
+## Does the suite force PSR-4 on my project, or turn all my functions into classes?
+
+No. What it wants is that your own code lives in classes an autoloader finds, with nothing loaded by
+hand-written `require` lines. How your classes are loaded is your choice: a classmap or a naming scheme of
+your own serves just as well, and the suite extends what you have instead of adding PSR-4 beside it. Only
+where you have none does it recommend PSR-4, for the new classes, which are easier to test that way. It moves
+no existing file to get there: classes stay where they are and are found through the classmap.
+
+A file of functions may stay, as the exception; the autoloader loads it too. A file that runs code as it is
+included breaks PSR-1, and stays, with its `require`, until a change that touches it anyway turns it into
+classes. Nothing turns code into classes for its own sake. Tests the suite writes load your code through the
+autoloader, or once in PHPUnit's bootstrap file, never by a path in each test, so moving a file later breaks
+no test.
+
 ## Why does Rector stop at the PHP version my project declares?
 
 Because rewriting the code for a newer PHP is the same promise as raising the minimum in `composer.json`:
