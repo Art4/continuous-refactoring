@@ -22,7 +22,9 @@ a reply in a review thread, a review's body — opens with the line `<!-- contin
 request's description and a ticket's own text excepted. A forge hides it; a tracker that shows HTML as text shows
 it. Such a text is a **suite comment**, and so is one that opens with `Plan` or `Open question` without the mark,
 as older ones do; any other is a person's, whatever account wrote it. "Opens with" in the suite's texts means the
-first line after the mark. The form is `continuous-refactoring:<kind>`; `comment` is the only kind so far.
+first line after the mark. The form is `continuous-refactoring:<kind>`. Beside `comment`, Housekeeping marks its merge requests'
+descriptions with `housekeeping`, its ticket's text with `housekeeping-ticket`, and the line about the scanned
+history with `secret-scan-full` (`../../continuous-housekeeping/references/housekeeping-track.md`).
 
 **Before posting,** read the draft as that stranger: a sentence that leans on a path or a term only the
 suite knows is rewritten from the rule or finding it stands for.

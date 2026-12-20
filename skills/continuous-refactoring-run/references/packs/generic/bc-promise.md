@@ -30,7 +30,7 @@ back while it is open: until it is settled, whatever code outside the repository
   - **one document found**, in the repository or on the project's website → the bullet only, with its path or
     URL; the description names which of the questions below the document leaves open. Where the website keeps
     one page per release line, the URL of the line the default branch is on, and the Housekeeping line below
-    goes into the target's Housekeeping template (`../../implement-point.md`, *Slices every kind of ticket can
+    goes into the target's Housekeeping list (`../../implement-point.md`, *Slices every kind of ticket can
     have*);
   - **several, each for its own part** of the code or surface → the bullet as a list, one part each with its
     scope;

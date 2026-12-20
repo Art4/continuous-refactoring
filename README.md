@@ -30,7 +30,7 @@ the one it recommends. A run called alone asks you each time, unless the call sa
 Driver's runs always do: they take their own recommendation at every point.
 
 The suite keeps **no state of its own**. Your open tickets are the worklist; merge requests,
-declined work and the standing Housekeeping ticket are found by searching your tracker and your
+declined work and the Housekeeping ticket are found by searching your tracker and your
 forge on every run. What you change there by hand is simply what the next run finds.
 
 The core is [language-neutral](skills/continuous-refactoring-run/references/tooling-model.md), with tools delivered in **Packs**. A [generic Pack](docs/tooling/packs/generic.md) applies to every project; the first language Pack is a **[general PHP project](docs/tooling/packs/php.md)** (code style, Rector, PHPStan, PHPMD and more, with the diagram of what comes after what), grounded in over 20 years of PHP experience and kept up to date with current best practice; a [Twig Pack](docs/tooling/packs/twig-php.md) adds the templates of a PHP project that uses Twig, and a [JavaScript Pack](docs/tooling/packs/js.md) lints a project's own JavaScript with ESLint, beside its PHP. Tools you already run — Psalm instead of PHPStan, Laravel Pint instead of PHP CS Fixer — are recognised and not replaced, and a tool the suite does not know joins through a [Pack of your own](docs/playbooks/own-tool.md). The [tooling overview](docs/tooling/README.md) lists every Role, Tool and Pack.
@@ -44,11 +44,11 @@ recommends the first one, in this fixed order, that has something to work on:
 |---|---|---|
 | **Safety Net** | Sets up the deterministic checks (test runner, coding standards, static analysis, CI, and a backward-compatibility check where your project promises SemVer) that catch a regression before an agent's own judgement has to | one of its tickets can be worked, or none can and one of its tools was never dealt with |
 | **Guardrails** | Adds further quality and security tooling once the Safety Net is in place (a stricter test runner, coverage floor, tests up to full coverage and a small test for every class, mess detection, stricter static analysis, …) — a few tools, such as security scanners, only when you ask for them — and takes in a large rule set — a code style, PHPMD, PHPStan's strict rules — rule by rule, in merge requests a person can review | the same, once Safety Net is fulfilled |
-| **Housekeeping** | Recurring maintenance — dependency currency, tooling-deprecation cleanup, a secret scan over the Git history — plus the small refactoring ideas left as comments on its ticket | its open ticket is due, or it is not set up yet |
+| **Housekeeping** | Recurring maintenance from a list in your repository — security fixes, dependency updates, major upgrades, a secret scan — one merge request at a time, plus the small refactoring ideas left as comments on its ticket | a check of its list finds work, or it is not set up yet |
 | **Investigation** | Structural refactoring: works the tickets that ask for one, or explores the code for hot spots and deepening opportunities and proposes tickets | nothing above has work |
 
 Each of the two tooling Tracks is scanned once. From then on its tickets are the record: a tool without an open ticket
-counts as done, and a recurring Housekeeping task re-checks whether a tool went missing. Before a
+counts as done, and a recurring Housekeeping entry re-checks whether a tool went missing. Before a
 ticket is worked the suite checks again whether the work is still needed — a tool you set up by hand
 closes its ticket instead of being set up twice.
 
@@ -112,7 +112,7 @@ skills folder (e.g. `~/.config/opencode/skills/`) the same way.
 3. **Let it work.** The next call starts the Driver: by itself it works up to five rounds, 30 minutes apart, reviews each merge request and merges none of them. Say otherwise in the call ("merge", "ten rounds", "no pause"). For one run alone, `/continuous-refactoring-run` asks at every decision; `/continuous-refactoring-run do it yourself` takes one ticket from selection to an opened merge request.
 4. **Steer it in the call, in your own words:** a Track ("work on Guardrails"), a restriction ("only the Rector tools"), or, for one run alone, a ticket ("ticket 42") or a [Pack of your own](docs/playbooks/own-tool.md) for a tool the suite does not know ("a Pack of its own for Deptrac").
 5. **Review and merge** what the suite opens. The Driver stops once more than three of its merge requests are open; a run alone has no such limit. A merge request that conflicts after another one merged is brought up to date by the suite itself. A merge request is a draft while the suite still works on it; make one a draft yourself and the suite leaves it alone.
-6. **Housekeeping:** `/continuous-housekeeping` sets its mechanism up on the first call and works the due ticket afterwards. The suite schedules nothing itself — point your own scheduler (`/schedule`, `/loop`, cron) at any of the commands.
+6. **Housekeeping:** `/continuous-housekeeping` sets its mechanism up on the first call and afterwards works one unit of its list per call, so it can run daily. The suite schedules nothing itself — point your own scheduler (`/schedule`, `/loop`, cron) at any of the commands.
 
 ## Upgrading
 
@@ -130,7 +130,7 @@ Everything is in your project, your tracker and your forge — nothing in the co
 - **Work to do:** open tickets on your tracker
 - **Work in review:** open merge requests on your forge, found from their tickets
 - **Declined work:** a closed ticket or a file with the reason, in the place your tracker section names under **Rejected**
-- **Recurring maintenance:** the Housekeeping template, a file in your repository, and the one open Housekeeping ticket made from it
+- **Recurring maintenance:** the Housekeeping list, a file in your repository, the merge requests it opened, and the open Housekeeping ticket for ideas
 - **How the tracker is reached:** the `## Refactoring operations` section of your tracker file, with the **Candidate** mark every ticket of the suite carries, and the optional bullets — **Ready after plan**, **Rejected**
 - **Tools of your own:** a Pack in your repository, named under **Tooling Pack** in that section
 - **Focus areas and refactoring goal:** two lines you add to `AGENTS.md` (or `CLAUDE.md`), any time
@@ -144,7 +144,7 @@ Everything is in your project, your tracker and your forge — nothing in the co
 | [Run playbook](docs/playbooks/run.md) | Steering a run as a human — the call, the decision points, how a run ends |
 | [Track playbook](docs/playbooks/tracks.md) | How the four Tracks are chosen, scanned and worked |
 | [Own-tool playbook](docs/playbooks/own-tool.md) | Adding a tool the suite does not know, as a Pack of your own |
-| [Housekeeping playbook](docs/playbooks/housekeeping.md) | The maintenance Track — template, standing ticket, rhythm |
+| [Housekeeping playbook](docs/playbooks/housekeeping.md) | The maintenance Track — the list, one merge request per unit, the ideas ticket |
 | [Tooling](docs/tooling/README.md) | Every Role, Tool and Pack the suite knows, with a diagram per Pack |
 | [Architecture](docs/architecture.md) | The three skills, their references, the tooling tree |
 | [FAQ](docs/FAQ.md) | Why the suite is designed the way it is |

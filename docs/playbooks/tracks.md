@@ -10,7 +10,7 @@ A **Track** is one of four kinds of work a run can spend itself on. Each run wor
 |---|---|---|
 | **Safety Net** | Set up the deterministic tooling (test runner, coding standards, static analysis, CI, a backward-compatibility check under a SemVer promise; the BC promise itself on request) that catches a regression *before* structural work starts | one per tool still to set up |
 | **Guardrails** | Set up further quality and security tooling once the Safety Net is in place (a stricter test runner, coverage floor, tests up to full coverage and a small test for every class, mess detection, stricter static analysis, …) | one per tool still to set up |
-| **Housekeeping** | Recurring maintenance, and the small refactoring ideas noted along the way ([playbook](housekeeping.md)) | one standing ticket per template |
+| **Housekeeping** | Recurring maintenance, and the small refactoring ideas noted along the way ([playbook](housekeeping.md)) | a list in your repository, and one ticket for ideas |
 | **Investigation** | Structural refactoring — a hot spot, a module worth deepening | the tickets the suite filed after exploring, and tickets you wrote |
 
 Safety Net and Guardrails walk the [tooling tree](../../skills/continuous-refactoring-run/references/tooling-model.md): each adoption step is a *Stage* — one tool, up to a stated degree; each PHPStan level is a Stage of its own. A tool plays a *Role* (static analysis, code style, testing, …), and tools come in *Packs* that apply to a project: every project, a project with PHP code, a PHP project that uses Twig, a project with JavaScript of its own (ESLint, in Guardrails only, so it never holds the Safety Net back), and a [Pack of your own](own-tool.md).
@@ -32,7 +32,7 @@ Otherwise Track choice is a decision point. The recommendation is the first Trac
 | Track | It has something when |
 |---|---|
 | Safety Net, Guardrails | one of its tickets is workable — or a tool of it was never looked at, which makes its scan due |
-| Housekeeping | its open ticket states a due date that is reached and is not in review — or its mechanism is not set up yet |
+| Housekeeping | a check of its list finds work that has no merge request open and was not turned down — or its mechanism is not set up yet |
 | Investigation | always: with open tickets it works them, without it explores |
 
 **Safety Net comes first while it is unfinished.** When Safety Net has nothing workable, the suite reads whether it is *fulfilled*. That answer is computed from the tree, not judged: every tool that structural work depends on is in place or declined.
@@ -59,7 +59,7 @@ After that, the tickets are the record:
 
 - A tool without an open ticket counts as done. Nothing is judged again on an ordinary run — except a tool the suite learned about since, which makes the next run scan the Track for it.
 - A proposal you neither filed nor declined is stored nowhere. Its tool counts as done until a later scan offers it again.
-- A scan runs again when you ask for one in the call, and as a recurring Housekeeping task that re-checks both tooling Tracks — that is how a tool that went missing, or a tool the tree gained, is noticed.
+- A scan runs again when you ask for one in the call, and as a recurring Housekeeping entry that re-checks both tooling Tracks — that is how a tool that went missing, or a tool the tree gained, is noticed.
 
 A few tools are proposed **only when you ask** for them: worth having on some projects and noise on others. Semgrep and Psalm's taint analysis are two: they find much in old code that grew without guardrails and little in a young project under them. A minimum mutation score with Infection is another: it runs your whole test suite hundreds of times. Infection itself is proposed without asking, once the coverage work is about to begin: the tests written towards full coverage are checked with it, one class at a time, with no score. A project that already runs Pest's own mutation testing has it in place, and Infection is not offered. Their tools make no scan due and are named at the end of each scan report as "available on request". Name one in the call ("set up Semgrep") and the run scans that tool and proposes it like any other; or ask for a scan "including the tools on request". Once one has a ticket, it is worked like every other.
 

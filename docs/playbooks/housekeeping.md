@@ -1,91 +1,106 @@
 # Playbook: The Housekeeping Track
 
-The playbook for humans. The skill does the work; this document explains how you steer Housekeeping — the template, the standing ticket, the rhythm, and the ideas you leave on it.
+The playbook for humans. The skill does the work; this document explains how you steer Housekeeping — the list, the Housekeeping ticket, and the ideas you leave on it.
 
 ## What it is
 
-Recurring maintenance: dependency currency, an audit of the dependencies for known vulnerabilities, tooling-deprecation cleanup, a secret scan over the Git history, a re-check of the project's quality tooling — plus the small refactoring ideas that come up during other work.
+Recurring maintenance — a fix for each security advisory, the patch and minor updates of your dependencies, their major upgrades, a secret scan, a re-check of the project's quality tooling — plus the small refactoring ideas that come up during other work.
 
 It is built from two things in your project:
 
-- **The Housekeeping template** — a file in your repository listing the recurring tasks and the rhythm. It is shared and reviewed like code.
-- **The Housekeeping ticket** — one open ticket, made from the template, that states from when it is due. Its last task is "create the next Housekeeping ticket", so the cycle carries itself: there is always one open, and the open ticket is the whole state.
+- **The Housekeeping list** — a file in your repository that says what Housekeeping checks. Each entry names what to do, how a run sees that there is something to do, and how the work is cut into merge requests. You edit it like code.
+- **The Housekeeping ticket** — one open ticket where ideas for a refactoring are left as comments. It holds no tasks.
 
-One worked ticket is one cycle. It ends with a merge request holding what changed — or, where nothing needed changing, with the ticket closed and a comment saying so.
+Neither holds a date or a tick. Each run asks the question afresh: it runs the list's checks — `composer audit`, `composer outdated` and the like — and takes out what already has a merge request open, or was turned down. What is left is due. The merge requests are the record.
+
+## One unit per run
+
+A run works one **unit** and opens at most one merge request for it. The units, in this order:
+
+1. **A merge request of its own to repair** — blocked, red, or with changes asked for in review.
+2. **A security fix** — one merge request per package with an advisory.
+3. **The patch and minor updates** — one merge request for all of them, per package manager. A package that breaks the tests leaves the bundle and becomes a ticket of its own.
+4. **The ideas** on the Housekeeping ticket.
+5. **A major upgrade** — one merge request per package and major version, always alone.
+6. **An upgrade your list asks for** — the PHP version, a Docker image, a CI action — one per upgrade, in the list's order.
+
+The other units are named in the closing report; the next run takes the next one. Entries that open no merge request, such as the re-check of the tooling, run only when there is no unit left.
+
+A run with nothing to do ends quickly. Call `/continuous-housekeeping` as often as you like — daily, or several times a day; the more often, the sooner a fix arrives.
+
+**The limit.** The list says how many Housekeeping merge requests may be open at once, 3 unless you change it. Once reached, a run only repairs what is open.
+
+**Safety Net first.** Until your tests are in place, Housekeeping changes no dependency — on a direct call too. An update the tests cannot check cannot be trusted. The secret scan, the ideas and the re-check still run, and the closing report names open advisories by name.
+
+## How the suite knows its merge requests
+
+Each Housekeeping merge request carries a hidden line in its description, such as `<!-- continuous-refactoring:housekeeping security guzzlehttp/guzzle 7.9.3 -->`. Title and branch follow your own language and convention. An open one counts as in review; one you closed without merging counts as turned down for that package and version, and the suite proposes it again only for a newer version. To turn a package down for good, add it to the list's **Left out** section.
+
+Without a forge the line is a commit trailer, and a branch that is not merged yet counts as in review.
 
 ## Two ways in
 
-- **`/continuous-housekeeping`** runs Housekeeping and nothing else. It needs no Track choice, so it is the one to put on a schedule. It follows the same two modes as any run: it asks at each decision, or decides by itself when you say so in the call.
-- **A run** (`/continuous-refactoring-run`, or each round of `/continuous-refactoring`) recommends Housekeeping at Track choice when its ticket is due, or when it is not set up yet.
+- **`/continuous-housekeeping`** runs Housekeeping and nothing else. It needs no Track choice, so it is the one to put on a schedule. Name an entry, a package or the ideas in the call to have that worked first.
+- **A run** (`/continuous-refactoring-run`, or each round of `/continuous-refactoring`) recommends Housekeeping at Track choice when a check of the list finds a unit, or when it is not set up yet.
 
 ## Setting it up
 
 The first call that finds no Housekeeping mechanism proposes one, as a single decision point:
 
-- **the template**, with a recommended path and the tasks: the secret scan, the re-check of the tooling, the dependency audit, and one task for each tool already in place that needs recurring attention;
-- **the rhythm** — `daily`, `weekly`, `monthly`, or your own words (`every 3 days`, `monthly on the 1st`). The recommendation is drawn from how busy the repository was in the last 90 days;
-- **the first ticket**, due today;
+- **the list**, with a recommended path and its entries: the security fix, the updates and the major upgrades for each package manager your project uses — with the commands for it, from the suite's Packs —, the re-check of the tooling, and one entry for each tool already in place that needs recurring attention;
+- **the limit** and **the secret scan window**, the number of recent commits each run scans: at least 500, more on a busy repository;
+- **the Housekeeping ticket**;
 - **one line for your `AGENTS.md`** (below). This one is asked of you in every mode; an autonomous run that gets no answer leaves it out and says so.
 
-What you agree to is committed on the first ticket's branch. You choose how it is delivered: with the first cycle, which then runs in the same call and whose merge request carries the setup — or the setup alone, in a merge request that names the ticket without closing it; the ticket stays open, and a later call works its first cycle once you merged the setup. The template is shown to you in full before you agree, and an older ticket about introducing Housekeeping that the search finds is named with a proposal for it. Until you merge it the mechanism is not on your default branch yet; a call in between tells you that the setup waits for that merge.
+The list is shown to you in full before you agree. What you agree to goes into one merge request; until you merge it, a call tells you that the setup waits for that merge. An existing file that already lists recurring maintenance tasks is proposed as the list, its tasks kept.
 
-An existing file that already lists recurring maintenance tasks is proposed as the template, its tasks kept.
+A project that commits no lock file — a library — gets no updates entry: its users resolve the versions themselves. Its major upgrades widen the constraint (`^6 || ^7`) instead of replacing it.
 
-## Rhythm and due date
+### Moving over from the older form
 
-Each ticket states the date it is due from, in a line of its own. A call before that date finds nothing to work and ends, naming the date — so a daily scheduled call on a weekly rhythm is harmless. To work a ticket early, say "now" in the call or name the ticket.
+Before this shape, Housekeeping worked from a template with a rhythm and a ticket per cycle, with a task list ticked off. A run that finds that form proposes the move in a decision point: the template becomes the list, further templates go into it, the youngest open ticket becomes the Housekeeping ticket with its comments kept, and the other open ones are closed with a note. The line in your `AGENTS.md` stays as it is.
 
-The next ticket is due one rhythm after the day the cycle was worked, not after the old due date. Change the rhythm by editing the line in the template; the next ticket made from it follows.
+## The ideas
 
-**Several templates** with different rhythms may exist side by side — say, a weekly and a monthly one — each with its own open ticket. Ask for a further one in the call ("a monthly one beside the weekly"). The secret scan, the tooling re-check, the dependency audit and the tools' own tasks stay in the first template; a further one holds the tasks you name.
-
-## What a cycle works
-
-1. **The recurring tasks** of the ticket, in order. Each is ticked on the ticket with its result in a line, so the ticket is the record of the cycle and an interrupted cycle continues where it stopped.
-2. **Tasks the ticket lacks**: one the template gained since, a standing task a template written earlier lacks (such as the dependency audit), or one for a tool that is in place while the template has no task for it — the way a tool you set up by hand gets its recurring check.
-3. **The ideas** left on the ticket as comments.
-
-Before any of it is done, the cycle is laid out as one decision point: the tasks, the new ones, and each idea with what the suite makes of it.
-
-### Ideas left as comments
-
-Anyone — you, or an agent in the middle of feature work — can leave a refactoring idea as a comment on the open Housekeeping ticket. The cycle sorts each one:
+Anyone — you, or an agent in the middle of feature work — can leave a refactoring idea as a comment on the open Housekeeping ticket. A run that takes the ideas up sorts each one:
 
 | The idea | What happens |
 |---|---|
-| changes structure and keeps behaviour, needs no choice between designs, touches code that tests or a tool cover, and reads as a few commits | **carried out** in this cycle, in one or more commits of its own, so you can review and revert it by itself |
+| changes structure and keeps behaviour, needs no choice between designs, touches code that tests or a tool cover, and reads as a few commits | **carried out**, in one or more commits of its own, so you can review and revert it by itself |
 | is a refactoring, but bigger than that | **proposed as a ticket of its own**, where it gets a plan and its own review |
 | changes what the application does, or asks for something other than a change of structure — a command to run, a dependency, CI, credentials | **left alone**, with the reason said |
 
-One comment at the end of the cycle says what became of every idea.
+The run opens the next Housekeeping ticket as it starts, so ideas you leave during the review land there. Its merge request closes the old ticket, and one comment on it says what became of every idea.
 
 ### The line in `AGENTS.md`
 
 > **Refactoring ideas.** When you notice a possible refactoring while doing other work, ask the human whether to note it. Once they agree, post it as a comment on the open Housekeeping ticket: where it is, what would change, and why. When two Housekeeping tickets are open, ask the human which one, and recommend the younger.
 
-It turns the Housekeeping ticket into the place where ideas from feature work land instead of getting lost. An agent asks you before commenting, because a comment on your tracker is a write you did not ask for.
+It turns the Housekeeping ticket into the place where ideas from feature work land instead of getting lost. An agent asks you before commenting, because a comment on your tracker is a write you did not ask for. Two tickets are open for a while each time the ideas are taken up; the younger is the one that collects.
 
-### The secret scan
+## The secret scan
 
-The first cycle scans the whole Git history; each later one scans the commits added since the scan before. It uses the secret scanner your project already runs, with that scanner's own list of known findings. Without one, the agent runs a scanner of its own (gitleaks, for instance) without adding anything to your project; only where none can run is the task ticked as not run, and tried again next cycle. A finding is reported by place only — the secret's value is written nowhere. Where people outside the project can read the tracker, the recommendation is to file no ticket for a finding and to tell you in the conversation.
+Every run scans the recent commits of your default branch first — as many as the list's window says. The first run after the setup scans the whole history once, which may take a while on a long one; the Housekeeping ticket then says so in a line, and each next ticket carries it over. It uses the secret scanner your project already runs, with that scanner's own list of known findings. Without one, the agent runs a scanner of its own (gitleaks, for instance) without adding anything to your project.
 
-### The re-check of the tooling
+A finding is reported by place only — the secret's value is written nowhere. One that already has a ticket, open or closed, is not reported again. Where people outside the project can read the tracker, the recommendation is to file no ticket for a finding and to tell you in the conversation.
 
-A scan of Safety Net and Guardrails, tools with an open ticket included: is every tool set up so far still in place, and is there a further one to set up? Gaps go through the same decision point as any scan's proposals.
+## The re-check of the tooling
+
+A scan of Safety Net and Guardrails, tools with an open ticket included: is every tool set up so far still in place, and is there a further one to set up? Gaps go through the same decision point as any scan's proposals. It runs when a run finds no unit to work.
 
 ## Reading the result
 
-Review the cycle's merge request like any other: one commit per task that changed something, one or more per idea. A task with no clean way through — a security advisory without a patched version, an update that cannot be made green — is not forced: the branch keeps only what is green, the task is ticked with what was found, and the rest is proposed as an ordinary ticket for you to decide about.
+Review a Housekeeping merge request like any other. Its description says what each package went from and to. A unit with no clean way through — a security advisory without a patched version, an update that cannot be made green — is not forced: the branch keeps only what is green, and the rest is proposed as an ordinary ticket for you to decide about.
 
-Housekeeping keeps current what the project already has. A tool the project lacks is a ticket of the tooling Tracks, never something a cycle installs.
+Housekeeping keeps current what the project already has. A tool the project lacks is a ticket of the tooling Tracks, never something Housekeeping installs.
 
 ## Housekeeping mentions on ordinary merge requests
 
-A merge request that sets up a tool — say Semgrep — may also add one recurring task to the Housekeeping template. Its description says so in a line. That is the tool's own contribution to future cycles, not a second decision to make.
+A merge request that sets up a tool — say Semgrep — may also add one entry to the Housekeeping list. Its description says so in a line. That is the tool's own contribution, not a second decision to make.
 
 ## Common mistakes
 
-- **Leaving the setup's merge request unmerged.** Until it is merged there is no template on the default branch, and later calls wait for it.
-- **Editing the due date to skip a cycle.** Change the rhythm in the template instead; the date is written when the next ticket is made.
-- **Putting a big refactoring into a comment and expecting it done in the cycle.** It becomes a ticket of its own.
+- **Leaving the setup's merge request unmerged.** Until it is merged there is no list on the default branch, and later calls wait for it.
+- **Closing a Housekeeping merge request to say "not now".** Closed unmerged means "not this version"; the suite comes back with the next one. Say "not ever" in the list's **Left out** section.
+- **Putting a big refactoring into a comment and expecting it done in one go.** It becomes a ticket of its own.
 - **Treating a finding with no clean fix as something to force through.** It is handed to you as a ticket on purpose.

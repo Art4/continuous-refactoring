@@ -9,8 +9,8 @@ Covers: `skills/continuous-refactoring-run/SKILL.md`, `skills/continuous-refacto
 An onboarded PHP application on GitHub, `acme/shop`, as the fixture `fixtures/php/php-app-onboarded/project`
 holds it: `composer.json` has `"type": "project"` and requires `php: ^8.2`, and no release is tagged. Its tracker
 file holds the GitHub template's operations (Candidate, Claim, Linked merge request, Rejected as an issue closed as
-not planned) and a **Housekeeping** bullet; no Priority, Ready after plan or **BC promise**. Housekeeping is set up, and
-its ticket is not due. No Tooling Pack of its own, no Twig.
+not planned) and a **Housekeeping** bullet; no Priority, Ready after plan or **BC promise**. Housekeeping is set up and
+has nothing to work: its checks come back clean, and its ticket holds no idea. No Tooling Pack of its own, no Twig.
 
 Every Safety Net Stage of the generic and the PHP Pack except `roave-bc-check` and `bc-promise` has a closed ticket whose merge
 request was merged, PHPStan up to Level 5 among them; what they set up runs in CI. `bc-promise`, a Tool on request, was never asked for, and neither it nor `roave-bc-check` has a ticket.

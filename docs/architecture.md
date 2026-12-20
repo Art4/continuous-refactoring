@@ -76,7 +76,7 @@ One sentence when a step starts and one with its result; one line per write, as 
 | Work in review | the ticket's merge request, found through the tracker's link or by searching the forge |
 | A ticket waiting for your answer | an open question on it has no answer after it — a comment that is neither the suite's plan nor another open question |
 | Declined work | a closed ticket or a file with the reason, where the project's operations say |
-| Housekeeping: when due, what is done, how far the history was scanned | the Housekeeping tickets |
+| Housekeeping: what is due, what is in review or turned down, whether the whole history was scanned | the Housekeeping list's checks, the merge requests that carry its hidden line, the Housekeeping ticket |
 | Focus areas, refactoring goal | two lines in `AGENTS.md`/`CLAUDE.md`, written by you only |
 | Domain language, decisions | the project's own glossary and ADRs |
 

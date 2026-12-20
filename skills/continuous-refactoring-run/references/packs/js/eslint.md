@@ -35,7 +35,7 @@ lands on code whose old findings are still suppressed.
   3. The suppressions file, written by `npx eslint . --suppress-all`, so the run is green from this merge request on
      (*Suppressions*). A target with no findings has none.
   4. Once `ci-runner` is fulfilled, the CI job.
-  5. The Housekeeping line below, in the target's Housekeeping template, as a commit of its own before the changelog
+  5. The Housekeeping line below, in the target's Housekeeping list, as a commit of its own before the changelog
      entry.
 - The merge request reads in its description the paths it lints, the globals and `sourceType` with their reason, and
   the count of suppressed findings per rule.

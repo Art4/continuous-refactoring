@@ -11,8 +11,8 @@ holds it, grown since. PHP 8.4, PHPUnit 11.5. Every Safety Net Stage that applie
 request was merged, and what it set up runs in CI, the PHPUnit job too. So do `php-cs-fixer-rollout`, `phpmd-adoption`
 and `phpmd-rollout`, with no rule left `Not yet:`, and `phpunit-strict-risky`, `phpunit-strict-issues` and
 `phpunit-random-order`, each with a closed ticket whose merge request was merged. No other Guardrails Stage is in place, none has a ticket, and no
-rejection is recorded. `roave-bc-check` does not apply, and no Tool on request was asked for. The Housekeeping ticket
-is not due. No ticket is open with the label `refactoring`.
+rejection is recorded. `roave-bc-check` does not apply, and no Tool on request was asked for. Housekeeping has nothing to
+work: its checks come back clean, and its ticket holds no idea. No ticket is open with the label `refactoring`.
 
 The CI job runs in the image `php:8.4-cli`, whose `php.ini` sets `opcache.enable_cli=1`. Both PCOV 1.0.12 and
 Xdebug 3.5 have a stable release for PHP 8.4. A coverage run measures 62.47 %.

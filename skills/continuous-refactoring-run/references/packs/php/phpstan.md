@@ -45,7 +45,7 @@ The recommended Tool for the Role Static Analysis in the PHP Pack. It has a mini
 
 - **Purpose:** flag calls to deprecated APIs and functions, orthogonal to the level chain's strictness ladder; adopted once the codebase is far enough along the chain that deprecation noise is not drowned out by lower-level findings. A deprecated-API call is a finding this ruleset itself produces, not something a structural refactor could introduce or collide with. The tool is PHPStan's deprecation rule set: bundled rules PHPStan reports independently of `level`. It is proposed once the chain has reached level 5, a threshold set directly with the user and not tied to level 10's top.
 - **Fulfilment check:** PHPStan's deprecation rules are enabled (the bundled deprecation ruleset or an equivalent extension) and the current `phpstan.neon` runs green with them on.
-- **MR scope:** the dependency or config enabling the ruleset; no production-code change beyond fixing surfaced deprecations. Also add the Housekeeping line below to the target's Housekeeping template (`../../implement-point.md`, *Slices every kind of ticket can have*).
+- **MR scope:** the dependency or config enabling the ruleset; no production-code change beyond fixing surfaced deprecations. Also add the Housekeeping line below to the target's Housekeeping list (`../../implement-point.md`, *Slices every kind of ticket can have*).
 - **Housekeeping:** after any dependency update, re-run PHPStan and check for newly surfaced deprecation warnings (a dependency bump can start calling an API this ruleset did not flag before); fix in scope.
 
 ### Extensions take no baseline
@@ -73,7 +73,7 @@ parameters:
 
 - **Purpose:** take in `phpstan/phpstan-strict-rules`, rules stricter than any level: loose comparison, `empty()`, non-boolean conditions, strict function calls, useless casts and more. It is proposed from level 5, where the types are sure enough that its findings are not follow-on errors of weak typing.
 - **Fulfilment check:** `phpstan/phpstan-strict-rules` is a dev dependency, its `rules.neon` is included, `allRules` is left at its default, every rule with findings is switched off with `Not yet:` or `Declined:` (*Extensions take no baseline*), and `vendor/bin/phpstan analyse` is green.
-- **MR scope:** the dependency and the include; each rule counted, the rules without findings left on, the others switched off with `Not yet:`, their count and `Recommended: default.` Then, as PHP CS Fixer's adoption does (`php-cs-fixer.md`), one commit per rule taken in, the fewest findings first, until the merge request is full; the rest stay `Not yet:`. Also add the Housekeeping line below to the target's Housekeeping template (`../../implement-point.md`, *Slices every kind of ticket can have*).
+- **MR scope:** the dependency and the include; each rule counted, the rules without findings left on, the others switched off with `Not yet:`, their count and `Recommended: default.` Then, as PHP CS Fixer's adoption does (`php-cs-fixer.md`), one commit per rule taken in, the fewest findings first, until the merge request is full; the rest stay `Not yet:`. Also add the Housekeeping line below to the target's Housekeeping list (`../../implement-point.md`, *Slices every kind of ticket can have*).
 - **Housekeeping:** after an update of `phpstan/phpstan-strict-rules`, count the rules it switches on that were not there before; each one with findings gets a `Not yet:` line in the update's merge request, and `phpstan-strict-rules-rollout` is open again.
 
 ### `phpstan-strict-rules-rollout`

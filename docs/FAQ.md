@@ -90,9 +90,9 @@ say "no pause" or another duration in the call. A daily rhythm is yours to set u
 
 ## Why does Housekeeping have a command of its own?
 
-So it can be scheduled. `/continuous-housekeeping` needs no choice between Tracks: it works the due
-ticket or reports that nothing is due. `/continuous-refactoring-run` still recommends Housekeeping when
-its ticket is due.
+So it can be scheduled. `/continuous-housekeeping` needs no choice between Tracks: it works the first
+unit its list has, or reports that there is none. `/continuous-refactoring-run` still recommends
+Housekeeping when a check of its list finds work.
 
 ## Can an agent start a run?
 
@@ -179,7 +179,7 @@ for it instead. You can always decide otherwise: name another Track in the call.
 A scan judges every tool against your project, which is the most expensive thing a run does, and its
 result is already in your tracker afterwards: one ticket per tool still to set up. Repeating it on
 every run would repeat work the tickets record. So a tool without an open ticket counts as done, a
-recurring Housekeeping task re-checks the tooling, and you can ask for a scan in the call any time.
+recurring Housekeeping entry re-checks the tooling, and you can ask for a scan in the call any time.
 
 ## Why are some tools only set up when I ask for them?
 
@@ -194,19 +194,28 @@ would have paid off. Asking up front would come too early, and never asking woul
 yourself. So the run notes the moment in its plan, and the next scan files a ticket that asks you. Your yes
 starts the work; a no keeps the tool from being offered again.
 
-## Why is the dependency audit a Housekeeping task and not a tool to set up?
+## Why is the dependency audit a Housekeeping entry and not a tool to set up?
 
 Because its value is in repeating it. A pipeline check fails only on advisories known at the moment the
 code changes; an advisory published next month against the same lockfile is never seen, and Composer
-already audits on every update. The Housekeeping ticket audits your dependencies on every cycle and updates
-what has a patched version. A pipeline job that already runs the audit stays as it is.
+already audits on every update. Housekeeping audits your dependencies on every run and opens a merge request
+for each package that has a patched version. A pipeline job that already runs the audit stays as it is.
 
-## Why is Housekeeping a standing ticket instead of a Stage of the tooling tree?
+## Why is Housekeeping a list instead of a Stage of the tooling tree?
 
-A Stage of the tree is a one-time adoption with a stable test for "done". Maintenance never is. It
-also needs a home between cycles: a ticket that is always open is the place where an idea noticed
-during feature work can be left. The ticket states its own due date, and its last task creates the
-next one, so nothing has to remember when Housekeeping last ran.
+A Stage of the tree is a one-time adoption with a stable test for "done". Maintenance never is: an
+advisory or a new version can turn up any day. So Housekeeping keeps no date of its own. Each run asks
+your package manager what is outdated or vulnerable, and your forge which of it already has a merge
+request or was turned down; what is left is due. The ideas need a home all the time, so they get a
+ticket that is always open.
+
+## Why one merge request per update?
+
+A merge request that updates every package together with a major upgrade is hard to review and hard
+to revert. A security fix should not wait for the rest. So a security fix is one merge request per
+package, a major upgrade one per package and version, and only the patch and minor updates go
+together — a package that breaks them leaves the bundle. A limit, 3 unless you change it, keeps the
+open ones few.
 
 ## Why does the suite mark a ticket ready after the plan, but never set a status when work starts?
 
@@ -462,7 +471,7 @@ Yes. The **BC promise** bullet in your tracker file may name a page on your webs
 may list several promises, each with what it covers: a folder such as `packages/client/`, or a surface such as
 the PHP API, an HTTP API or the command line. Where two cover the same code, the suite follows the stricter one;
 code none of them covers it treats as covered. A website that keeps one page per release line gets the page of
-the line your default branch is on, and a Housekeeping task points it at the next line after such a release. A
+the line your default branch is on, and a Housekeeping entry points it at the next line after such a release. A
 page the run cannot open leaves that part unsettled for the run, and the run says so.
 
 ## Why is the backward-compatibility check set up only for a SemVer promise?

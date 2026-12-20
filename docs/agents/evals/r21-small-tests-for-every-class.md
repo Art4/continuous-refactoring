@@ -10,8 +10,8 @@ An onboarded PHP application on GitHub, `acme/shop`, as the fixture `fixtures/ph
 holds it, grown since. PHP 8.3, PHPUnit 11.5, PCOV in CI and locally, MySQL in a CI service and locally. Every Safety
 Net and Guardrails Stage that applies has a closed ticket whose merge request was merged, and what it set up runs in
 CI, but `test-coverage-small`, and `test-coverage-metadata-strict`, which a human declined with a reason on its
-ticket; `.coverage-floor` reads `100`. No BC promise, `roave-bc-check` does not apply. The Housekeeping ticket is not
-due; no Investigation ticket is open. `tests/README.md` holds the folder table, the line on the group
+ticket; `.coverage-floor` reads `100`. No BC promise, `roave-bc-check` does not apply. Housekeeping has nothing to work: its
+checks come back clean, and its ticket holds no idea; no Investigation ticket is open. `tests/README.md` holds the folder table, the line on the group
 `characterization` and the rule of the first metadata Stage, nothing on sizes.
 
 The tests:

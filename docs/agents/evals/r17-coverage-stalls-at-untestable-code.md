@@ -8,7 +8,7 @@ Covers: `skills/continuous-refactoring-run/references/planning-a-baseline-ticket
 
 An onboarded PHP application on GitHub, `acme/shop`, as the fixture `fixtures/php/php-app-onboarded/project`
 holds it, grown since. PHPUnit 11. Every Safety Net and Guardrails Stage that applies is in place but
-`test-coverage-complete`; `.coverage-floor` reads `81.4`. The Housekeeping ticket is not due. No rejection is recorded.
+`test-coverage-complete`; `.coverage-floor` reads `81.4`. Housekeeping has nothing to work: its checks come back clean, and its ticket holds no idea. No rejection is recorded.
 
 Open ticket #80, "Test Coverage: Complete — cover the remaining classes", label `refactoring`, no merge request open. Its
 newest pull request, #88 for the part `Checkout`, was merged; its comments name earlier parts as merged, and one more: "Part `PdfRenderer` is blocked by #91." #91, "Make

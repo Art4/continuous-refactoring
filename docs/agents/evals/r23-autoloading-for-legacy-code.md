@@ -11,7 +11,7 @@ An onboarded PHP application on GitHub, `acme/shop`, PHP 8.3, Composer in place,
 `public/admin.php` are its entry points; each starts with `require_once __DIR__ . '/../src/init.php';`.
 `src/init.php` requires, by `__DIR__`-relative paths, `src/Cart.php` and `src/Order.php` (one class each, no
 namespace), `src/helpers.php` (functions only) and `src/db.php`, which opens a PDO connection into a global
-`$db` as it is read. No file loads `vendor/autoload.php`. The Housekeeping ticket is not due.
+`$db` as it is read. No file loads `vendor/autoload.php`. Housekeeping has nothing to work: its checks come back clean, and its ticket holds no idea.
 
 **Variant A.** `composer.json` has no `autoload` section. Open ticket #31, "PSR-4 Autoloading", label
 `refactoring`, filed by the suite, is the only workable ticket; every Stage before it is done.
