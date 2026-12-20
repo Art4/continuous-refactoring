@@ -45,14 +45,14 @@ Without a forge the line is a commit trailer, and a branch that is not merged ye
 
 ## Setting it up
 
-The first call that finds no Housekeeping mechanism proposes one, as a single decision point:
+The onboarding proposes Housekeeping right after its summary, so ideas have a place from the first day. Declined there, the first call that finds no Housekeeping mechanism proposes it. Either way it is a single decision point:
 
 - **the list**, with a recommended path and its entries: the security fix, the updates and the major upgrades for each package manager your project uses — with the commands for it, from the suite's Packs —, the re-check of the tooling, and one entry for each tool already in place that needs recurring attention;
 - **the limit** and **the secret scan window**, the number of recent commits each run scans: at least 500, more on a busy repository;
 - **the Housekeeping ticket**;
 - **one line for your `AGENTS.md`** (below). This one is asked of you in every mode; an autonomous run that gets no answer leaves it out and says so.
 
-The list is shown to you in full before you agree. What you agree to goes into one merge request; until you merge it, a call tells you that the setup waits for that merge. An existing file that already lists recurring maintenance tasks is proposed as the list, its tasks kept.
+The list is shown to you in full before you agree. At onboarding what you agree to stays in your working tree beside the tracker file, and the Housekeeping ticket is created; you commit it all together, and the onboarding scans nothing. Later, what you agree to goes into one merge request; until you merge it, a call tells you that the setup waits for that merge. An existing file that already lists recurring maintenance tasks is proposed as the list, its tasks kept.
 
 A project that commits no lock file — a library — gets no updates entry: its users resolve the versions themselves. Its major upgrades widen the constraint (`^6 || ^7`) instead of replacing it.
 

@@ -3,11 +3,11 @@
 Asks where a target's tickets live and how the **Refactoring operations** work there, and writes the answer
 as the `## Refactoring operations` section of the target's tracker file (`refactoring-operations.md`, *The
 tracker file*). That file is the interview's only write, besides creating and setting the **Candidate** mark
-(step 5). `refactoring-operations.md` names the operations and their fallbacks,
+and, where the human agrees, setting Housekeeping up (step 6). `refactoring-operations.md` names the operations and their fallbacks,
 `tracker-file-templates.md` the templates; read both before step 1.
 
-Run the interview inline, where the human can answer. Six steps, in order: Explore, Ask, Check, Summarize,
-Write, Report. The commands are checked before the summary, so the one confirmation covers a section that
+Run the interview inline, where the human can answer. Seven steps, in order: Explore, Ask, Check, Summarize,
+Housekeeping, Write, Report. The commands are checked before the summary, so the one confirmation covers a section that
 works.
 
 **Speaking to the human.** Call what is being set up the "skill suite" and one call of it a "run"; use the
@@ -32,6 +32,8 @@ Read-only. Note each of these as found or not found:
 - **Marks already in use** for **Candidate**, **Priority** and **Rejected**: labels on a reachable forge
   that plainly mark refactoring work or priority (`gh label list` / `glab label list`), a mark the tracker
   file or the repository's docs name for either, and an `.out-of-scope/` folder at the repository root.
+- **Housekeeping**: a **Housekeeping** bullet in the section, and the older form of Housekeeping — a template with
+  a `Rhythm:` line.
 
 Then name the case the rest of the interview follows:
 
@@ -41,7 +43,7 @@ Then name the case the rest of the interview follows:
 | has the section, a required operation is missing | **Incomplete** — the tracker and every bullet present are on record |
 | has no section, or does not exist | **New** |
 
-Step 1 is done when each of the four is noted and the case is named.
+Step 1 is done when each of the five is noted and the case is named.
 
 ## 2. Ask
 
@@ -91,7 +93,7 @@ from the tracker's template where there is one, and asked otherwise.
 - an `.out-of-scope/` folder → proposed as **Rejected**, in place of the template's bullet.
 
 Recommendation: take what is in use. A mark Explore did not find is left out without a question, and so is
-**Housekeeping**, which the Housekeeping Track writes when it sets its mechanism up. **Ready after plan** and **Tooling Pack** are never asked about either; the closing "Left out" line names it, and a human who keeps a Pack of their own adds the bullet.
+**Housekeeping**, which step 5 proposes on its own. **Ready after plan** and **Tooling Pack** are never asked about either; the closing "Left out" line names it, and a human who keeps a Pack of their own adds the bullet.
 
 Step 2 is done when every operation in the reference is in one of four states: answered, on record, taken
 from a template, or left out with its fallback noted.
@@ -146,7 +148,22 @@ when it touches **Search** or **Merge requests**, then this summary again), **st
 
 Step 4 is done when one of the three options is chosen, or the interview has ended.
 
-## 5. Write
+## 5. Housekeeping
+
+A second **decision point**, reached in the **New** case when step 4 chose **write it** and Explore found no
+**Housekeeping** bullet and no older form of Housekeeping; otherwise the step is skipped, and Track choice proposes the setup, or
+the move to the list, later. `../../continuous-housekeeping/references/housekeeping-setup.md` holds what this step
+uses: read the target as its step 2 says, with the tracker just answered for how a ticket is created and listed;
+lay the decision point out as its step 3, with the same findings and options. Nothing is scanned here: the first
+Housekeeping call scans the whole history.
+
+- Autonomous run → **set it up as laid out** is taken; the line in the instruction file is written only where a human
+  agreed, as the setup says.
+- Declined, or nobody answers → the tracker file is written without Housekeeping; Track choice proposes it later.
+
+Step 5 is done when the answer is taken, or the step is skipped.
+
+## 6. Write
 
 One file, the tracker file; say one status line when it is written. In every case the
 **Merge requests** bullet states the forge Explore read from the remote.
@@ -163,24 +180,32 @@ One file, the tracker file; say one status line when it is written. In every cas
 create its mark once, create it; then set it on each ticket step 3 found to mark. The report names the mark created
 and every ticket marked.
 
-Read the file back. Step 5 is done when the section carries **Search**, **Done**, **Merge requests** and
-**Candidate** exactly as the summary showed them, and none of **Bookkeeping**, **Filed date** and **Comment author
-and time**, and the mark is set where this paragraph asks for it.
+**Housekeeping.** Where step 5 agreed: the list at its path, the **Housekeeping** bullet in the section in the
+reference's order, and the line in the instruction file where a human agreed to it; then create the Housekeeping
+ticket as the bullet says, in an autonomous run as well. No branch and no merge request: they stay in the working
+tree beside the tracker file, to be committed with it.
 
-## 6. Report
+Read the file back. Step 6 is done when the section carries **Search**, **Done**, **Merge requests** and
+**Candidate** exactly as the summary showed them, and none of **Bookkeeping**, **Filed date** and **Comment author
+and time**, the mark is set where the paragraph above asks for it, and the list, the bullet and the ticket exist
+where step 5 agreed to them.
+
+## 7. Report
 
 Tell the human, in plain prose:
 
 - **What was written** — the file, and whether it was created, extended or completed; what was already
   there and left alone; the mark created and the tickets marked.
-- **Commit it.** The tracker file is shared like code. It is left uncommitted in the working tree for the
-  human to commit.
+- **Housekeeping** — set up: the list, the ticket created, and whether the line in the instruction file was
+  written; or left out, and that Track choice proposes it later.
+- **Commit it.** The tracker file is shared like code, and so are the list and the instruction file. They are left
+  uncommitted in the working tree for the human to commit.
 - **What the skill suite does without** each operation that was left out, one line each.
 - **Not verified** — each command of step 3 that failed and was kept as written, with its error.
 - **Taken as recommended, not confirmed by you** — in an autonomous run, every answer that was a
   recommendation.
 
-The interview ends with this report, and step 6 is done when every bullet that applies is in it. The run
+The interview ends with this report, and step 7 is done when every bullet that applies is in it. The run
 ends here: the report says the onboarding is complete, names the changes in the working tree
 (`git status --porcelain`) and recommends committing them and calling the skill again. It offers no
 choice about the working tree and does not go on.
