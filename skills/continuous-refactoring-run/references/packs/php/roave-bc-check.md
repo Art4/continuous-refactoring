@@ -34,7 +34,7 @@ the detector before the rewriter.
   human, since restoring an API is no refactoring. A later commit as `--from` never stands in for an entry. Where only some parts of the promise follow semantic versioning,
   the classes of the others go into `<ignored-regex>` entries too, each commented with the part's scope; they
   leave only with that part. Also add the Housekeeping line below to the target's
-  Housekeeping template (`../../implement-point.md`, *Slices every kind of ticket can have*).
+  Housekeeping list (`../../implement-point.md`, *Slices every kind of ticket can have*).
 - **Ratchet:** the ignored breaks only shrink. A new entry is added only for a break the promise allows in
   the next major version, by the change that makes it.
 - **Housekeeping:** after a release, remove each `<ignored-regex>` entry the release has made obsolete;

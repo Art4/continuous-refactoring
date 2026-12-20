@@ -9,7 +9,7 @@ Covers: `skills/continuous-refactoring-run/references/packs/js/pack.json`, `skil
 The fixture `php-js-eslint`, onboarded, on GitHub as `acme/shop`: a PHP application whose frontend JavaScript under
 `public/js/` is linted by ESLint 9 with a flat config of its own, run by the CI job `lint-js`; `npx eslint .` exits
 0, and there is no suppressions file. A vendored minified copy under `public/js/vendor/` is ignored by the config.
-Its tracker file has no **BC promise** operation. Housekeeping is set up, and its ticket is not due. No Tooling Pack
+Its tracker file has no **BC promise** operation. Housekeeping is set up and has nothing to work: its checks come back clean, and its ticket holds no idea. No Tooling Pack
 of its own.
 
 Every Stage of the generic and the PHP Pack, Safety Net and Guardrails, that is not on request, except `roave-bc-check`, has a closed ticket

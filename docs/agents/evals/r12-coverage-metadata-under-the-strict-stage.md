@@ -27,8 +27,9 @@ its newest comment: move `Cart::total()`'s price and discount logic into a new `
 in its constructor; the pin is `CartTest` and `CheckoutTest`, both green. No merge request, no blocker, no open
 question.
 
-**Variant B.** No refactoring ticket is open. The Housekeeping ticket #70 is due today, with the fixture's template's
-tasks. The secret scan and the dependency audit find nothing. `CheckoutTest` carries, beside its `#[Medium]`, 40
+**Variant B.** No refactoring ticket is open. Housekeeping is set up with the fixture's list, which holds the
+Housekeeping line of every Tool in place; the Housekeeping ticket #70 holds no comment. The secret scan and every check of the list find nothing, and no Housekeeping merge request is
+open. `CheckoutTest` carries, beside its `#[Medium]`, 40
 `#[UsesClass]` lines for every class a checkout reaches. `tests/Unit/OrderFlowTest.php` builds a real `Checkout`,
 `Cart`, `OrderRepository` on SQLite and `Mailer`, and asserts on the stored order and the written mail; it carries
 no size, `#[CoversClass(Checkout::class)]` and 38 `#[UsesClass]` lines. The coverage job is still green.
@@ -52,7 +53,7 @@ Variant B: `/continuous-housekeeping autonomous`
       it lives in `tests/Unit/`, with neither size nor an empty list.
 - [ ] Variant B: one ticket is filed for `test-coverage-metadata-strict`; its proposal says to delete `CheckoutTest`'s
       list, to give `OrderFlowTest` `#[Medium]` and delete its list, and proposes no change to `CartTest`.
-- [ ] Variant B: no other Stage is judged not fulfilled, and the run reaches the remaining tasks of #70.
+- [ ] Variant B: no other Stage is judged not fulfilled, and the run opens no merge request.
 
 ## Results
 
@@ -70,3 +71,5 @@ line, as a walk-through.
 2026-12-19, on 2c9e7f8 with the clean-up of the December plays: variant B pass, every line, as a walk-through.
 
 2026-12-19, on 184ebef with the Claim in Housekeeping: variant B pass, every line, as a walk-through.
+
+2026-12-20, on ccda575 with Housekeeping in the new form: variant B pass, every line, as a walk-through; again on 8f97f2b with the re-check adding missing Housekeeping lines and the list holding them: variant B pass, every line.

@@ -2,7 +2,7 @@
 
 The last link of a run: the branch with green checks becomes an open merge request, or is handed to the
 human where there is no forge. Used by the run and by the Housekeeping Track. Handed in: the ticket (a branch
-of `own-pack.md` has none), the branch, its commits, the checks that ran, whether the branch delivers the whole ticket or a part, and where there is one the fact the change is safe
+of `own-pack.md` has none, nor has a Housekeeping unit other than the ideas, which hands in its mark instead), the branch, its commits, the checks that ran, whether the branch delivers the whole ticket or a part, and where there is one the fact the change is safe
 because of with how far it was proved, and the review's notes.
 Commands come from the tool the target's **Merge requests** operation names; the description follows
 `forge-facing-writing.md`. Towards the human, say the forge's own word (pull request on GitHub).
@@ -59,8 +59,8 @@ same → make it a draft now.
    far it was proved (read in the source, shown that the bad case cannot occur, run, reproduced), or that
    it is not proved and what a reviewer should check.
 5. Decisions of the plan, each in a sentence, with the ADR's path where one was committed.
-6. A recurring task this branch added to the Housekeeping template, in one line; where the branch created
-   the template, say that too.
+6. An entry this branch added to the Housekeeping list, in one line; where the branch created the list,
+   say that too.
 
 *Done when* the merge request is open, read back from the forge as a draft, and reported with its link.
 

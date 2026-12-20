@@ -1,9 +1,9 @@
 # Reference: setting Housekeeping up
 
-Reached from `housekeeping-track.md`, step 1, when the mechanism is missing. It proposes the three parts
-of the mechanism — the **Housekeeping template**, the **Housekeeping** operation, the first **Housekeeping
-ticket** — and with them the line in the target's instruction file, and writes what a decision point
-agreed to. A file named without a path lives in `../../continuous-refactoring-run/references/`.
+Reached from `housekeeping-track.md`, step 1. It proposes the three parts of the mechanism — the **Housekeeping
+list**, the **Housekeeping** operation, the **Housekeeping ticket** — and with them the line in the target's
+instruction file, and writes what a decision point agreed to. A file named without a path lives in
+`../../continuous-refactoring-run/references/`.
 
 Decision points here are laid out as `../../continuous-refactoring-run/SKILL.md`, *Decision points*, says.
 
@@ -12,95 +12,98 @@ Decision points here are laid out as `../../continuous-refactoring-run/SKILL.md`
 Run **Search** over the open tickets with the word `Housekeeping`, and look at each hit's merge request
 or branch (`worklist.md`, *A ticket's merge request*):
 
-- **It is open and adds a Housekeeping template** → the mechanism waits for that merge: name the ticket
-  and its merge request; there is nothing to work (`housekeeping-track.md`).
-- **It was closed without a merge, or the ticket has none, and the ticket lists recurring tasks to work**
-  → that ticket is the first ticket of step 4.
-- **The hit is something else** — a ticket about introducing Housekeeping, say → it is no first ticket.
-  Name it among the findings of step 3 with a proposal for it: close it with a note pointing to this
-  setup (the recommendation where the setup covers what it asks for), or leave it as it is.
+- **It is open and adds a Housekeeping list** → the mechanism waits for that merge: name the ticket and its merge
+  request; there is nothing to work (`housekeeping-track.md`).
+- **The hit is something else** — a ticket about introducing Housekeeping, say → name it among the findings of
+  step 3 with a proposal for it: close it with a note pointing to this setup (the recommendation where the setup
+  covers what it asks for), or leave it as it is.
 
-*Done when* the search is read: a setup waits, a first ticket exists, or neither.
+*Done when* the search is read: a setup waits, or it does not.
 
 ## 2. Read the target
 
-- **A template that exists** — a file of the target that already lists recurring maintenance tasks. It is
-  proposed as the template, its tasks kept, the parts of *The template* it lacks added.
-- **The rhythm to recommend** — count the commits the default branch gained in the last 90 days: more
-  than 300 → `daily`; 30 to 300 → `weekly`; fewer → `monthly`.
-- **The Housekeeping lines** of the fulfilled tooling-tree Tools, as `housekeeping-track.md`, step 4,
-  finds and words them.
+- **A file that exists** — one of the target's that already lists recurring maintenance tasks. Its tasks are
+  proposed as entries of the list, each with a check and a cut.
+- **The package managers** — told by their files: `composer.json`, `package.json`, and the lock files beside them.
+  For each, its entries come from the **Housekeeping** field of its Tool (`tooling-parser.md` says where the
+  `details` file is; PHP: Composer). One no Pack knows gets entries built from its own audit and outdated
+  commands, laid out for the human to confirm. Where the target commits no lock file, the package manager gets no
+  updates entry, and its major entry widens the constraint instead of replacing it.
+- **The Housekeeping lines** of the fulfilled tooling-tree Tools: each Tool's **Housekeeping** field, reworded for the
+  list's reader, as an entry.
+- **The secret scan window** — count the commits the default branch gained in the last 30 days; the window is that
+  number, and 500 where it is fewer.
 - **The instruction file** — `AGENTS.md`; where the target has only `CLAUDE.md`, that file.
 - **How a ticket is created and listed**, from the tracker file (`refactoring-operations.md`, *The tracker
   file*).
 
-*Done when* all five are known.
+*Done when* all six are known.
 
 ## 3. The decision point
 
-- **Findings:** the template in full, word for word as it will be written, with its path; the
-  **Housekeeping** bullet; the first ticket, due today; the line for the instruction file; a ticket
-  step 1 found that is no first ticket, with the proposal for it. Shortened, the human would agree to a
-  text they have not read.
-- **Options:** set it up as laid out and work the first cycle in this run (the recommendation); set it
-  up and deliver the setup alone, the first cycle left for a later run; change the path, a task, or the rhythm —
-  `daily`, `weekly`, `monthly`, or the human's own words (`every 3 days`, `monthly on the 1st`) —, then
-  this decision point again; set it up without the line in the instruction file; not now.
-- **The line in the instruction file** changes `AGENTS.md`, so a human is asked in every mode.
-  Unanswered or declined, it is left out and the closing report says so.
+- **Findings:** the list in full, word for word as it will be written, with its path; the **Housekeeping**
+  bullet; the Housekeeping ticket; the line for the instruction file; a ticket step 1 found, with the proposal for
+  it. Shortened, the human would agree to a text they have not read.
+- **Options:** set it up as laid out (the recommendation); change the path, an entry, the limit or the window,
+  then this decision point again; set it up without the line in the instruction file; not now.
+- **The line in the instruction file** changes `AGENTS.md`, so a human is asked in every mode. Unanswered or
+  declined, it is left out and the closing report says so.
 - **Not now** → nothing is written, and there is nothing to work (`housekeeping-track.md`).
 
 *Done when* the answer is taken.
 
 ## 4. Write
 
-1. Create the first ticket as the agreed bullet says, due today, unless step 1 found it. Report it,
-   and assign it per **Claim**, where the target has that operation.
-2. Check out its branch per `implement-point.md`, step 2.
-3. Commit the template together with the **Housekeeping** bullet in the tracker file's
-   `## Refactoring operations` section.
+1. Create the Housekeeping ticket as the agreed bullet says. Report it.
+2. Check out a branch per `implement-point.md`, step 2.
+3. Commit the list together with the **Housekeeping** bullet in the tracker file's `## Refactoring operations`
+   section.
 4. Where a human agreed to it, commit the line in the instruction file by itself.
+5. Follow `opening-a-merge-request.md`, handing in the branch and that it delivers a **part** of the Housekeeping
+   ticket: the merge request names it without a closing reference.
 
-Then, as decided in step 3:
+The run ends there. A later run works the list once the setup is merged.
 
-- **With the first cycle** → go on at `housekeeping-track.md`, step 4, with this ticket: its cycle runs in
-  this run, and its merge request carries the setup.
-- **The setup alone** → follow `opening-a-merge-request.md`, handing in this ticket, the branch and that
-  it delivers a **part**: the merge request names the ticket without a closing reference and says that
-  the first cycle is still to be worked. The run ends there; the ticket stays open, and a later run
-  works its cycle once the setup is merged.
+*Done when* the ticket exists and the merge request is open, or the branch is handed to the human.
 
-*Done when* the ticket exists and the branch holds the agreed commits.
+## The list
 
-## The template
-
-Recommended path: `docs/refactoring/housekeeping-template.md`. Its tasks are copied into tickets, so each
-is worded as `forge-facing-writing.md` asks.
+Recommended path: `docs/refactoring/housekeeping.md`. Its entries are read by later runs and by the target's
+humans, so each is worded as `forge-facing-writing.md` asks.
 
 ```markdown
 # Housekeeping
 
-Rhythm: <daily | weekly | monthly | the human's own words>
+Recurring maintenance for this project. Each run of the suite's Housekeeping checks every entry and works the
+first one that has something to do, in one merge request. Ideas for a refactoring go on the open Housekeeping
+ticket as comments.
 
-Recurring maintenance for this project. One Housekeeping ticket is always open, made from the tasks
-below. Ideas for a refactoring are left on it as comments. A new task goes above the last one.
+Limit: 3 open Housekeeping merge requests
+Secret scan window: the last <N> commits of the default branch
 
-## Tasks
+## Entries
 
-- Scan the Git history for committed secrets: the whole history the first time, afterwards the commits
-  added since the previous Housekeeping ticket's scan. Note the commit scanned up to.
-- Re-check the project's quality tooling: is every tool set up so far still in place and running, and is
-  there a further one to set up? File a ticket for each gap.
-- Audit the third-party dependencies for known vulnerabilities with the package manager's own audit
-  (`composer audit`, `npm audit`, …) and update each one with an advisory to a patched version.
-- <one task per tool: what its Housekeeping line asks, in the template reader's words>
-- Create the next Housekeeping ticket from this file, due one rhythm from today.
+- Security: <the audit command>. Check: it reports an advisory. Cut: one merge request per package.
+- Updates: <the outdated command for patch and minor updates>. Check: it lists a package. Cut: one merge
+  request for all of them.
+- Major upgrades: <the outdated command for major updates>. Check: it lists a package. Cut: one merge request per
+  package and major version.
+- Re-check the project's quality tooling: is every tool set up so far still in place and running, and is there a
+  further one to set up? File a ticket for each gap. Check: none, on every run with nothing else to do.
+- <one entry per tool: what its Housekeeping line asks, its check, and its cut>
+
+## Left out
+
+- <a package or a version not to propose, and why>
 ```
+
+An entry names what to do, its check — a command or a condition that shows there is something to do, or none —
+and its cut. One with no check runs on every run.
 
 ## The Housekeeping bullet
 
 ```markdown
-- **Housekeeping**: the template is `<path>`. The next ticket is made with `<the tracker's command to create a ticket>`: a title that names Housekeeping and the date the ticket is due from, a line in the text with that date, a line naming the template `<path>`, and the template's tasks as a checklist. The open ones are listed with `<Search for the title's Housekeeping term, narrowed to the open tickets>`.
+- **Housekeeping**: the list is `<path>`. The Housekeeping ticket is made with `<the tracker's command to create a ticket>`: a title that names Housekeeping and the date it was opened, a text that says the ticket collects refactoring ideas as comments, and the line `<!-- continuous-refactoring:housekeeping-ticket -->`. The open one is listed with `<Search for the title's Housekeeping term, narrowed to the open tickets>`.
 ```
 
 ## The line in the instruction file
@@ -111,21 +114,36 @@ With the target's tracker file in place of `<the tracker file>`:
 **Refactoring ideas.** When you notice a possible refactoring while doing other work, ask the human whether to note it. Once they agree, post it as a comment on the open Housekeeping ticket (`<the tracker file>`, **Housekeeping**): where it is, what would change, and why. When two Housekeeping tickets are open, ask the human which one, and recommend the younger.
 ```
 
-A call that asks for the line after the setup gets it in that call's cycle: laid out among the findings
-of `housekeeping-track.md`, step 4, and committed by itself.
+A call that asks for the line after the setup gets it in that call's unit, committed by itself.
 
-## A template without an open ticket
+## A list without a ticket
 
-One decision point: create the ticket from that template, due today (the recommendation), or leave
-the template without one. Created → report it.
+One decision point: create the Housekeeping ticket as the bullet says (the recommendation), or leave the list
+without one, which leaves ideas nowhere to go. Created → report it.
 
-## A further template
+## Moving over
 
-A human who asks for a second rhythm ("a monthly one beside the weekly") gets steps 2 to 4 for it:
+The target has the older form: a template with a `Rhythm:` line and a checklist of tasks, perhaps several
+templates, and open Housekeeping tickets each with a task list. Step 1 first: a merge request that moves it over
+and is open means the mechanism waits for it. Otherwise one decision point, laid out as step 3, whose
+findings show the list as it will be written and what happens to each open ticket:
 
-- **The template** — a path of its own, its rhythm, the tasks the human names, and the last task. The
-  secret scan, the re-check, the dependency audit and the tools' Housekeeping lines stay in the first
-  template alone.
-- **The bullet** — extended: it names each template's path, the first one first, and each title carries
-  its template's rhythm, as in the title of a monthly one: Housekeeping, monthly, the date.
-- **The line in the instruction file** stays as it is.
+- **The list** — the first template's file becomes the list, read as step 2 reads the target: it gains the
+  entries of each package manager, the Housekeeping lines of the fulfilled Tools, the limit and the secret scan
+  window. Each old task becomes an entry with a check and a cut, unless step 2 already gives one for it: the
+  dependency audit and a dependency update are the package manager's entries; the secret scan and "create the
+  next Housekeeping ticket" go, being no entries any more; the re-check and the tools' tasks stay. The tasks of
+  further templates join it, and those files are deleted.
+- **The bullet** — rewritten as *The Housekeeping bullet* says.
+- **The open tickets** — the open ticket of the first template, the youngest where it has several, becomes the
+  Housekeeping ticket: its task list goes from its description, which gains the text and the line of the bullet,
+  and its comments stay. An unticked task the list lacks becomes an entry. Each other open Housekeeping ticket is
+  closed with a note saying that Housekeeping now works from the list, and pointing to the Housekeeping ticket; a
+  comment on it that proposes a change to the code is quoted, with its author, in a comment on the Housekeeping
+  ticket first.
+- **The secret scan** — where an earlier ticket's scan task names a commit it scanned up to, the older form had
+  scanned the whole history once: the Housekeeping ticket gains the line of `housekeeping-track.md`, *The whole
+  history*.
+
+The ticket edits and closings follow the answer at once; the list and the bullet go into one merge request, as
+step 4 writes them. The instruction file's line stays as it is.

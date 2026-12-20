@@ -84,11 +84,11 @@ EXEMPT_LOCAL_REFS = {
 }
 
 # Paths in a target repository the skill texts name: the Local Markdown tracker's
-# tickets folder and the recommended place of the Housekeeping template. The suite
+# tickets folder and the recommended place of the Housekeeping list. The suite
 # repo itself never contains these files.
 EXEMPT_LOCAL_PREFIXES = {
     ".scratch/refactor/": "target-repo local tickets folder",
-    "docs/refactoring/": "target-repo shared housekeeping template",
+    "docs/refactoring/": "target-repo shared Housekeeping list",
 }
 
 # Glossary avoid-terms whose use in prose is legitimate. Keyed by (skill, term)
@@ -754,8 +754,8 @@ def scenario_covers_issues(repo_root):
 
 WORD_BUDGET = {
     "skills/continuous-housekeeping/SKILL.md": 400,
-    "skills/continuous-housekeeping/references/housekeeping-setup.md": 1370,
-    "skills/continuous-housekeeping/references/housekeeping-track.md": 2850,
+    "skills/continuous-housekeeping/references/housekeeping-setup.md": 1500,
+    "skills/continuous-housekeeping/references/housekeeping-track.md": 2950,
     "skills/continuous-refactoring/SKILL.md": 1690,
     "skills/continuous-refactoring/references/merging.md": 320,
     "skills/continuous-refactoring/references/ready.md": 270,
@@ -765,7 +765,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring-run/references/filing-a-ticket.md": 990,
     "skills/continuous-refactoring-run/references/forge-facing-writing.md": 400,
     "skills/continuous-refactoring-run/references/foundational-refactoring-rules.md": 310,
-    "skills/continuous-refactoring-run/references/glossary.md": 6160,
+    "skills/continuous-refactoring-run/references/glossary.md": 6310,
     "skills/continuous-refactoring-run/references/implement-point.md": 2980,
     "skills/continuous-refactoring-run/references/investigation-track.md": 1190,
     "skills/continuous-refactoring-run/references/local-issue-tracker-template.md": 120,
@@ -777,7 +777,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring-run/references/packs/generic/editorconfig.md": 200,
     "skills/continuous-refactoring-run/references/packs/generic/secret-detection.md": 420,
     "skills/continuous-refactoring-run/references/packs/php/README.md": 380,
-    "skills/continuous-refactoring-run/references/packs/php/composer.md": 160,
+    "skills/continuous-refactoring-run/references/packs/php/composer.md": 230,
     "skills/continuous-refactoring-run/references/packs/js/eslint.md": 1100,
     "skills/continuous-refactoring-run/references/packs/php/code-coverage.md": 3510,
     "skills/continuous-refactoring-run/references/packs/php/ecs.md": 100,

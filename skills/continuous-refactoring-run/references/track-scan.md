@@ -3,7 +3,7 @@
 The scan of Safety Net or Guardrails: judge the Track's Stages against the target, let the parser order
 them, and turn every Stage that is neither fulfilled nor closed by a rejection into a **proposal** for a
 ticket, up to two levels of blockers deep: what lies **beyond the horizon** waits for a later scan. It runs when a Stage of the Track is not known yet (`worklist.md`, *A Track's trace*), when the
-call asked for it, or as the Housekeeping task that re-checks the tooling Tracks. The scan reads; its
+call asked for it, or as the Housekeeping entry that re-checks the tooling Tracks. The scan reads; its
 proposals reach the tracker through the filing step.
 
 ## 1. Scope

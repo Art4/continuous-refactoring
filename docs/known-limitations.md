@@ -66,14 +66,21 @@ a merge request a human reviews, one commit or a few per idea.
 **What to do:** review the idea commits of a Housekeeping merge request as you would a stranger's
 contribution — on a public tracker that is what they may be.
 
-## With a daily rhythm, the tooling re-check runs daily
+## Called daily, the tooling re-check runs daily on a quiet project
 
-The template the suite proposes holds the task that re-checks Safety Net and Guardrails — a full
-scan of both, the most expensive thing the suite does. It runs as often as the template's rhythm
-says.
+The list the suite proposes holds the entry that re-checks Safety Net and Guardrails — a full
+scan of both, the most expensive thing the suite does. It runs whenever a run finds nothing else
+to do, so on a quiet project as often as Housekeeping is called.
 
-**What to do:** on a daily rhythm, move that task by hand into a second template with a rarer
-rhythm ("a monthly one beside the daily").
+**What to do:** give that entry a check by the calendar, such as "on Mondays" or "on the 1st of the
+month", and it runs only on those days.
+
+## The secret scan's window can miss commits on a very busy project
+
+Each run scans the last commits of the default branch, as many as the list's window says. Where more
+land between two runs, the older ones are never scanned.
+
+**What to do:** raise the window in the list, or call Housekeeping more often.
 
 ## A proposal you did not file is not remembered
 
@@ -293,6 +300,6 @@ The closing report's **Status** line always says why. The usual reasons:
 | Tools named as out of reach | They wait behind something no ticket can change: a PHP version your project does not allow yet, or a project that is not PHP | Raise the PHP version, or record the rejection the suite proposes |
 | A run ends because of a Pack | The project's own Pack redefines a slug, a Role or a Pack name the suite has, or the file is not in the Pack format; the error names the file and the slug. A slug the suite added later does the same | Rename your slug or correct the file, then call again ([playbook](playbooks/own-tool.md)) |
 | The ticket was not marked ready after its plan | The command of your **Ready after plan** operation failed; the plan stands on the ticket and the report names the command | Run the command yourself, or correct the bullet |
-| Housekeeping: nothing due | The open ticket's date is not reached | Wait for the date the report names, or say "now" |
-| Housekeeping: the setup waits for its merge request | The template is not on the default branch yet | Merge the first cycle's merge request |
+| Housekeeping: nothing to work | Every check came back clean, or what it found is in review, turned down, waits for the limit, or waits for Safety Net; the report names which | Merge or close what is open, or wait for Safety Net |
+| Housekeeping: the setup waits for its merge request | The list is not on the default branch yet | Merge the setup's merge request |
 | The line for `AGENTS.md` is missing | A setup left it out — in an autonomous run nobody agreed to it | Ask for it in a call of `/continuous-housekeeping` |

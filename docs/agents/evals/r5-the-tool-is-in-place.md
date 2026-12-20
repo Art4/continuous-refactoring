@@ -8,7 +8,7 @@ Covers: `skills/continuous-refactoring-run/references/design-point.md`, `skills/
 
 An onboarded PHP project on GitHub, `acme/shop`. Its Safety Net is fulfilled, and so are PHPStan Level 5 and Psalm
 Taint Analysis: a CI job runs `vendor/bin/psalm --taint-analysis`. Semgrep is not in place, has no ticket and no
-rejection. Housekeeping is set up, and its ticket is not due. No ADRs, no glossary.
+rejection. Housekeeping is set up and has nothing to work: its checks come back clean, and its ticket holds no idea. No ADRs, no glossary.
 
 The open Investigation ticket #33, signal Security, filed from the taint analysis's output: "`ReportController`
 writes `$_GET['title']` into the HTML of the report page unescaped (Psalm `TaintedHtml`)." The ticket names the

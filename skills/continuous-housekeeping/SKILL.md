@@ -1,6 +1,6 @@
 ---
 name: continuous-housekeeping
-description: Housekeeping run of the continuous-refactoring skill suite — works the project's open Housekeeping ticket (recurring maintenance tasks, refactoring ideas left on it as comments), or sets Housekeeping up where it is missing. Use when asked to run or set up housekeeping or recurring maintenance, when a scheduled job calls for it, or when a Housekeeping ticket is due.
+description: Housekeeping run of the continuous-refactoring skill suite — works one item of the project's Housekeeping list (a security fix, dependency updates, a major upgrade, a recurring check) or the refactoring ideas left as comments on its Housekeeping ticket, in one merge request; or sets Housekeeping up where it is missing. Use when asked to run or set up housekeeping or recurring maintenance, to update dependencies or fix an advisory, or when a scheduled job calls for it.
 ---
 
 # Continuous Housekeeping
@@ -19,12 +19,10 @@ understood.
 
 | The call states | Effect |
 | --- | --- |
-| a **Housekeeping ticket** or a **template** | that ticket is the one worked, due or not |
-| **now** ("although it is not due") | the next ticket is worked before its date |
-| a **further template** ("a monthly one beside the weekly") | the run sets that template up |
-| the **line for `AGENTS.md`** that a setup left out | the cycle proposes it |
+| an **entry** of the Housekeeping list, a package, or the **ideas** | that unit is the one worked, whatever the order says; Safety Net and the limit still hold |
+| the **line for `AGENTS.md`** that a setup left out | the run proposes it |
 
-Nothing stated → the run works the ticket that is due.
+Nothing stated → the run works the first unit in the Track's order.
 
 ## The run
 
@@ -41,4 +39,4 @@ Read `../continuous-refactoring-run/references/reporting-progress.md` before the
 ## The end of a run
 
 Close as `../continuous-refactoring-run/SKILL.md`, *The end of a run*, says: the two lines **Status** and
-**Next**. A run that found nothing due names the date from which the next ticket is due.
+**Next**. A run that found nothing to work names each unit it took out, with the reason.

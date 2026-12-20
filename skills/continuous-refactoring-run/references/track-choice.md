@@ -16,7 +16,7 @@ choice below, with that ticket counted as in review.
 | Track | It has something when |
 | --- | --- |
 | Safety Net, Guardrails | it has a workable ticket; or it has none and no trace, which makes its scan due (`worklist.md`, *A Track's trace*) |
-| Housekeeping | an open ticket of it that is not in review states a due date that is reached; or its mechanism is missing: no **Housekeeping** operation, no template, or no open ticket |
+| Housekeeping | a check of its list finds a unit that is neither in review nor rejected nor taken out (`../../continuous-housekeeping/references/housekeeping-track.md`, step 3; the secret scan and the entries without a merge request are not run for this); or its mechanism is missing: no **Housekeeping** operation, no list, or no open Housekeeping ticket |
 | Investigation | always — with open tickets it works them, without it explores |
 
 A Track this run already **tried** — its scan left nothing to file, nothing was filed, selection found
@@ -46,7 +46,7 @@ No Track has anything → the run ends: nothing is workable.
 ## The decision point
 
 - **Findings:** per Track, how many tickets are workable, in review, blocked and waiting; whether a scan is
-  due; for Housekeeping the due date or what is missing; for Safety Net, once it was read, whether it is fulfilled.
+  due; for Housekeeping the units its checks found or what is missing; for Safety Net, once it was read, whether it is fulfilled.
 - **Options:** every Track, and ending the run.
 - **Recommendation:** as above.
 

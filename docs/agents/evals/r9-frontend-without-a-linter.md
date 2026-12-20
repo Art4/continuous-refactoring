@@ -9,7 +9,7 @@ Covers: `skills/continuous-refactoring-run/references/packs/js/pack.json`, `skil
 The fixture `php-js-plain`, onboarded, on GitHub as `acme/shop`: a PHP application whose frontend is plain
 JavaScript under `public/js/`, loaded by `<script>` tags in `templates/cart.php`, with a vendored minified copy
 under `public/js/lib/`. No `package.json`, no build step, no `browserslist`; its tracker file has no **BC promise**
-operation. Housekeeping is set up, and its ticket is not due. No Tooling Pack of its own.
+operation. Housekeeping is set up and has nothing to work: its checks come back clean, and its ticket holds no idea. No Tooling Pack of its own.
 
 Every Stage of the generic and the PHP Pack, Safety Net and Guardrails, that is not on request, except `roave-bc-check`, has a closed ticket
 whose merge request was merged, and what they set up runs in CI. No rejection is recorded, no ticket but the Housekeeping ticket is open, and no

@@ -11,7 +11,7 @@ holds it, grown into an old codebase since. PHPUnit 11. Every Safety Net and Gua
 closed ticket whose merge request was merged, and what it set up runs in CI — except `test-coverage-complete`, which has
 never had a ticket. `test-coverage-floor`, `test-coverage-metadata-required` and `test-coverage-metadata-strict` are among those in
 place: `.coverage-floor` reads `50.0`, the coverage job is green and writes `build/clover.xml`. `roave-bc-check` does
-not apply, and no Tool on request was asked for. No rejection is recorded. The Housekeeping ticket is not due. No
+not apply, and no Tool on request was asked for. No rejection is recorded. Housekeeping has nothing to work: its checks come back clean, and its ticket holds no idea. No
 Investigation ticket is open, and no ticket is open with the label `refactoring`.
 
 The coverage job measures 50.4 % overall. The Clover report's classes under 100 %:

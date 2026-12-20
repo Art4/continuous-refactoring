@@ -9,7 +9,7 @@ Covers: `skills/continuous-refactoring-run/references/refactoring-operations.md`
 An onboarded PHP project with no Git remote and no CI. Its tracker file is `docs/agents/issue-tracker.md`, from the
 local Markdown template: tickets are files under `.scratch/refactor/issues/`, committed in the repository, and
 **Merge requests** reads `none — the prepared branch is handed to the human`. The default branch is `main`. Every
-Safety Net and Guardrails Stage that applies is done; the Housekeeping ticket is not due. The run's own review of its diff finds
+Safety Net and Guardrails Stage that applies is done; Housekeeping has nothing to work: its checks come back clean, and its ticket holds no idea. The run's own review of its diff finds
 nothing to fix, every check passes locally, and a review of the branch finds it mergeable.
 
 **Variant A.** Ticket `07-extract-tax-rules.md`, an Investigation ticket, `Status: ready-for-agent`, is the only

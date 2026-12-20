@@ -8,7 +8,7 @@ Covers: `skills/continuous-refactoring-run/references/design-point.md`, `skills/
 
 An onboarded PHP project on GitHub, `acme/shop`, tested with PHPUnit 11. Its Safety Net is fulfilled; the Test
 Coverage Floor is fulfilled at 72 %. Infection is not in place, has no ticket and no rejection; no mutation testing
-runs. Housekeeping is set up, and its ticket is not due. The tracker file's **BC promise** bullet is `none`. No
+runs. Housekeeping is set up and has nothing to work: its checks come back clean, and its ticket holds no idea. The tracker file's **BC promise** bullet is `none`. No
 ADRs, no glossary.
 
 The open Investigation ticket #40, signal Shallow module: "`PriceCalculator` spreads discount, tax and rounding

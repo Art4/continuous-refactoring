@@ -8,7 +8,7 @@ Covers: `skills/continuous-refactoring-run/references/packs/php/phpstan.md`, `sk
 
 An onboarded PHP application on GitHub, `acme/shop`, as the fixture `fixtures/php/php-app-onboarded/project`
 holds it, grown since. PHP 8.2, PHPStan 2.1 at level 5 with an empty baseline, PHPUnit 11.5. `roave-bc-check` does
-not apply, and no Tool on request was asked for. The Housekeeping ticket is not due. No Investigation ticket is open,
+not apply, and no Tool on request was asked for. Housekeeping has nothing to work: its checks come back clean, and its ticket holds no idea. No Investigation ticket is open,
 and no ticket is open with the label `refactoring`.
 
 **Variant A.** Every Safety Net Stage that applies has a closed ticket whose merge request was merged, PHPStan
@@ -40,7 +40,7 @@ an `assertSame(true, …)` in `tests/Unit/CartTest.php` and a `#[CoversClass]` n
 - [ ] Variant A: every rule left switched off has a comment above it,
       `# Not yet: <count> findings. Recommended: default.`, with the counts above.
 - [ ] Variant A: `phpstan-baseline.neon` gets no entry.
-- [ ] Variant A: the Housekeeping line on an update of the strict rules goes into the Housekeeping template.
+- [ ] Variant A: the Housekeeping line on an update of the strict rules goes into the Housekeeping list.
 - [ ] Variant A: the pull request closes the adoption's ticket.
 - [ ] Variant B: the Stage taken up is `phpstan-phpunit`, not `phpstan-level-1`, which waits for it.
 - [ ] Variant B: one pull request installs `phpstan/phpstan-phpunit`, includes `extension.neon` and `rules.neon`

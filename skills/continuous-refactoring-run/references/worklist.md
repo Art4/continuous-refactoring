@@ -82,7 +82,7 @@ levels (`track-scan.md`, *4. Proposals*).
 - **A Stage is not known, within the horizon** → the Track's scan is due, and it judges the Stages that are not known.
 - **Every Stage is known or beyond the horizon** → the Track is not scanned again by itself. A Stage of it without an open
   ticket counts as done; a tool that went missing since is found by a scan the call asks for or by the
-  Housekeeping task that re-checks the tooling Tracks.
+  Housekeeping entry that re-checks the tooling Tracks.
 
 ## Dropped Stages
 
@@ -92,7 +92,7 @@ closing it says what took its place, in the target's words:
 | Name | Note |
 | --- | --- |
 | PHP Version Floor | Not needed any more: the automated PHP rewrites now stop at the PHP version the project declares, so the declared version never falls behind the code. Raising it stays the project's own decision. |
-| Composer Audit | Taken over by the recurring Housekeeping ticket, which audits the dependencies on every cycle and attempts a fix for each advisory with a patched version. A CI job that already runs `composer audit` stays as it is. |
+| Composer Audit | Taken over by Housekeeping, which audits the dependencies on every run and opens a fix for each advisory with a patched version. A CI job that already runs `composer audit` stays as it is. |
 
 ## A ticket's merge request
 

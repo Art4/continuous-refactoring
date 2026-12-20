@@ -143,7 +143,7 @@ at a decision point nobody answered.
 Close with two lines, each claim confirmed during this run:
 
 - **Status:** opens with how many things wait for the human, or that none does: each merge request in review and
-  each unanswered question of the suite this run saw, its own among them; a Housekeeping ticket not due is none, nor is a bug filed on the way, named under Next.
+  each unanswered question of the suite this run saw, its own among them; the Housekeeping ticket waiting for ideas is none, nor is a bug filed on the way, named under Next.
   Then what the run did and where it ended. A run that reviewed a branch also names what the review dismissed, each with its reason.
 - **Next:** what the human can do now — review and merge, answer the open question, or call again. Each
   thing that waits gets its recommendation and what happens if nobody answers.
