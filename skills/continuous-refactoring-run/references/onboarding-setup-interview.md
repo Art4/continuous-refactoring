@@ -3,7 +3,7 @@
 Asks where a target's tickets live and how the **Refactoring operations** work there, and writes the answer
 as the `## Refactoring operations` section of the target's tracker file (`refactoring-operations.md`, *The
 tracker file*). That file is the interview's only write, besides creating and setting the **Candidate** mark
-and, where the human agrees, setting Housekeeping up (step 6). `refactoring-operations.md` names the operations and their fallbacks,
+and, where the human agrees, setting Housekeeping up (steps 5 and 6). `refactoring-operations.md` names the operations and their fallbacks,
 `tracker-file-templates.md` the templates; read both before step 1.
 
 Run the interview inline, where the human can answer. Seven steps, in order: Explore, Ask, Check, Summarize,
@@ -154,8 +154,9 @@ A second **decision point**, reached in the **New** case when step 4 chose **wri
 **Housekeeping** bullet and no older form of Housekeeping; otherwise the step is skipped, and Track choice proposes the setup, or
 the move to the list, later. `../../continuous-housekeeping/references/housekeeping-setup.md` holds what this step
 uses: read the target as its step 2 says, with the tracker just answered for how a ticket is created and listed;
-lay the decision point out as its step 3, with the same findings and options. Nothing is scanned here: the first
-Housekeeping call scans the whole history.
+lay the decision point out as its step 3, with the same findings and options. Its fulfilled Tools are judged from
+the target's files, as `track-scan.md`, *Judge by Purpose*, says, and none is proposed or filed. No secret scan runs
+here: the first Housekeeping call scans the whole history.
 
 - Autonomous run → **set it up as laid out** is taken; the line in the instruction file is written only where a human
   agreed, as the setup says.
@@ -165,7 +166,7 @@ Step 5 is done when the answer is taken, or the step is skipped.
 
 ## 6. Write
 
-One file, the tracker file; say one status line when it is written. In every case the
+The tracker file, and Housekeeping's parts where step 5 agreed to them; say one status line for each file written. In every case the
 **Merge requests** bullet states the forge Explore read from the remote.
 
 | Situation | What is written |
