@@ -168,7 +168,8 @@ take its commits off the branch and class it anew.
 ## 6. Tickets of their own
 
 Collected so far: the ideas classed too big, what a unit left with no clean way through, a package taken out of an
-updates unit, the findings of the secret scan. For each, search first as `filing-a-ticket.md`, step 1, does. Then
+updates unit, the findings of the secret scan, after a whole-history scan its line (*The whole history*).
+Nothing collected → step 7. For each, search first as `filing-a-ticket.md`, step 1, does. Then
 one decision point:
 
 - **Findings:** each with where it is and what the problem is, and its hits from the search.

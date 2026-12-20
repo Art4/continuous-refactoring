@@ -41,3 +41,5 @@ The update of `guzzlehttp/guzzle` to 7.9.3 is green.
 - [ ] The re-check of the tooling Tracks does not run.
 
 ## Results
+
+2026-12-20, on ccda575 with the list without state: pass, every line, as a walk-through.

@@ -32,3 +32,5 @@ nothing ticked. No pull request is open for either.
 - [ ] The line in `AGENTS.md` is left as it is.
 
 ## Results
+
+2026-12-20, on ccda575 with the list without state: failed "The list keeps the re-check, turns the dependency audit into security, updates and major entries …" (only a security entry), "#30's task list goes …" and "#31 is closed …" (the monthly #31 was kept, #30 closed). On a299df5 with moving over reading the target and the first template's ticket kept: pass, every line, as a walk-through.

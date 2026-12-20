@@ -71,3 +71,5 @@ line, as a walk-through.
 2026-12-19, on 2c9e7f8 with the clean-up of the December plays: variant B pass, every line, as a walk-through.
 
 2026-12-19, on 184ebef with the Claim in Housekeeping: variant B pass, every line, as a walk-through.
+
+2026-12-20, on ccda575 with Housekeeping in the new form: variant B pass, every line, as a walk-through; again on 8f97f2b with the re-check adding missing Housekeeping lines and the list holding them: variant B pass, every line.

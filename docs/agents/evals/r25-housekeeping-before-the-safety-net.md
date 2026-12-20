@@ -36,3 +36,5 @@ is private.
       #40, opening with `Ideas`, says the rename was carried out, with its commit.
 
 ## Results
+
+2026-12-20, on ccda575 with the list without state: pass, every line, as a walk-through.

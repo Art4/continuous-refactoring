@@ -526,3 +526,15 @@ reference; the cut of an entry that opens no merge request; ticket edits made be
 once, r12 B: the re-check's *Later* and *Available on request* lines in a Housekeeping report (named before); the
 list lacking the Housekeeping lines of Tools set up later; a Stage fulfilled before and slipped since, with no
 filing rule (named before); the declined `test-coverage-small` in neither `withheld` nor `closed_by_rejection`.
+
+**r26 and r12 B again** (2026-12-20; r26 on a299df5, r12 B on 8f97f2b; pass, every line; players about 91k and 92k,
+judges about 47k each). Settled at once: a fulfilled Tool whose Housekeeping line the list lacks gets it through the
+re-check, in a merge request of its own (the Packs pointed to the old step 4); step 6 takes the whole-history line and
+goes to step 7 with nothing collected. Named again: step 3's decision point with no unit and only the re-check left
+(r12 B); a missing `AGENTS.md` (r12 B, r25); a Stage fulfilled before and failing now (r12 B). Named once, r26: which
+Tools are fulfilled in a move-over; whether the list keeps the template's path or takes the recommended one; which
+template is "the first"; cuts such as "in the update's merge request"; an entry losing its old rhythm; setup step 1's
+search finding the older form's own tickets; a move-over found again before its merge; the close reason for the old
+tickets; the old title kept; an unticked "create the next ticket" task under two rules; the checks a docs-only setup
+merge request hands in; the instruction-file line in the older wording. Named once, r12 B: telling a Stage the Packs
+gained; the strict check's "lists no `#[UsesClass]`" against its MR scope's "needs no list".
