@@ -127,7 +127,7 @@ What one Housekeeping run works, in one merge request: a merge request of its ow
 _Avoid_: maintenance item
 
 **Housekeeping line**:
-The entry a **tooling tree** Tool contributes to the **Housekeeping list**: its **Housekeeping** field, reworded for the list's reader. It arrives through the Stage's own merge request; for a tool set up by hand, the setup or a later call adds it.
+The entry a **tooling tree** Tool contributes to the **Housekeeping list**: its **Housekeeping** field, reworded for the list's reader. It arrives through the Stage's own merge request; for a tool set up by hand, the setup or Housekeeping's re-check adds it.
 _Avoid_: checklist line
 
 **Baseline ticket**:

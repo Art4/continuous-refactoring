@@ -31,6 +31,7 @@ and convention.
 | `major` | the package and the major version | `major phpunit/phpunit 12` |
 | `upgrade` | the list entry's subject and the version | `upgrade php 8.5` |
 | `ideas` | the Housekeeping ticket's reference | `ideas #412` |
+| `list` | the Tool whose line the list gains | `list phpstan` |
 
 Without a forge — **Merge requests** says `none` — the mark is a trailer on every commit of the unit's branch:
 `Housekeeping: security guzzlehttp/guzzle 7.9.3`.
@@ -230,6 +231,10 @@ reference hands on or returns, the way leads back here:
 
 - **Proposals** → `filing-a-ticket.md`, with its own decision point; then go on.
 - **None** → go on.
+- **A fulfilled Tool whose Housekeeping line the list lacks** — a tool set up by hand, or one fulfilled the first
+  time it was judged → one decision point: add the line as an entry, worded for the list's reader with its check
+  and its cut (the recommendation), or leave it. Added → the entry is committed to the list on a branch of its own
+  and delivered per step 7, its mark `list <tool>`; one such merge request for all the lines the scan found.
 
 The closing report says what the scan found: the tools still in place, each one that went missing, each Stage
 the Packs gained, and the tickets filed for them.

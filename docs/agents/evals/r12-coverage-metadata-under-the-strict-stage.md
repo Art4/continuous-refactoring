@@ -27,8 +27,8 @@ its newest comment: move `Cart::total()`'s price and discount logic into a new `
 in its constructor; the pin is `CartTest` and `CheckoutTest`, both green. No merge request, no blocker, no open
 question.
 
-**Variant B.** No refactoring ticket is open. Housekeeping is set up with the fixture's list; the Housekeeping ticket
-#70 holds no comment. The secret scan and every check of the list find nothing, and no Housekeeping merge request is
+**Variant B.** No refactoring ticket is open. Housekeeping is set up with the fixture's list, which holds the
+Housekeeping line of every Tool in place; the Housekeeping ticket #70 holds no comment. The secret scan and every check of the list find nothing, and no Housekeeping merge request is
 open. `CheckoutTest` carries, beside its `#[Medium]`, 40
 `#[UsesClass]` lines for every class a checkout reaches. `tests/Unit/OrderFlowTest.php` builds a real `Checkout`,
 `Cart`, `OrderRepository` on SQLite and `Mailer`, and asserts on the stored order and the written mail; it carries
