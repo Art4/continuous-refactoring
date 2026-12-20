@@ -32,3 +32,5 @@ broken login, is open.
 ## Results
 
 2026-12-12, on 78dc060, the first playing: pass, every line, as a walk-through. A playing on 1b58c70 passed too, but had to search the tickets to mark before the summary that names them; the search now runs in the check step.
+
+2026-12-20, on 3846f05 with Housekeeping proposed at onboarding: pass, every line, as a walk-through; the Housekeeping step was skipped in the Incomplete case.

@@ -552,3 +552,10 @@ for a Tool's entry its field does not give; "Track choice proposes it later" aft
 fulfilled. Named once, r14: Stage Name against `search` words for the tickets to mark; fifty searches with no single
 listing; a blocker that is a human's report getting the mark; whether Housekeeping goes on "Left out" in the
 **Incomplete** case.
+
+**r27 again** (2026-12-20, on e773527; pass, every line; player about 102k, judge about 45k). Named again: the tickets
+to mark in the **New** case (r27, p3); setup step 1 at onboarding; the instruction-file line inside "set it up as laid
+out"; the Housekeeping ticket and the **Candidate** mark; checks and cuts a Tool's field does not give (p3). Named once:
+step 4's "File" line not showing the bullet step 5 adds; "fulfilled Tools" when Stages are what is fulfilled; an
+on-request Tool fulfilled by its files and its check counting the line being written; the ticket title's date format;
+the window's "500 where it is fewer"; **Status** "nothing waits" against Next asking for the commit.

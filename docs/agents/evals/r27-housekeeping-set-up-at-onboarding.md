@@ -29,3 +29,5 @@ branch gained 120 commits in the last 30 days. A human is there and takes every 
       then calling again; the run ends there.
 
 ## Results
+
+2026-12-20, the first playing, on 3846f05: failed "The list holds Composer's security, updates and major entries, the re-check, an entry for each fulfilled Tool's Housekeeping line, …": the player read "nothing is scanned" as judging no Tool, and the list held no Tool's line. On e773527, with the Tools judged from the target's files: pass, every line, as a walk-through.
