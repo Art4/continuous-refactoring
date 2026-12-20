@@ -1,6 +1,7 @@
 # Reference: setting Housekeeping up
 
-Reached from `housekeeping-track.md`, step 1. It proposes the three parts of the mechanism — the **Housekeeping
+Reached from `housekeeping-track.md`, step 1, and for steps 2 and 3 from the onboarding interview
+(`onboarding-setup-interview.md`, step 5). It proposes the three parts of the mechanism — the **Housekeeping
 list**, the **Housekeeping** operation, the **Housekeeping ticket** — and with them the line in the target's
 instruction file, and writes what a decision point agreed to. A file named without a path lives in
 `../../continuous-refactoring-run/references/`.

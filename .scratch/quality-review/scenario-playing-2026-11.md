@@ -538,3 +538,24 @@ search finding the older form's own tickets; a move-over found again before its 
 tickets; the old title kept; an unticked "create the next ticket" task under two rules; the checks a docs-only setup
 merge request hands in; the instruction-file line in the older wording. Named once, r12 B: telling a Stage the Packs
 gained; the strict check's "lists no `#[UsesClass]`" against its MR scope's "needs no list".
+
+**r27, p3 and r14, Housekeeping set up at onboarding** (2026-12-20, on 3846f05; p3 and r14 pass, r27 failed one line:
+the list held no Tool's Housekeeping line; players 70k to 89k, judges about 42k to 45k each). Settled at once: the
+onboarding judges the fulfilled Tools from the target's files, as the scan judges them, and files nothing; "nothing is
+scanned" now names the secret scan only; the introduction's step number and step 6's "one file". Named again: a
+missing `AGENTS.md` (r27, p3; r12 B, r25 before). Named once, r27 and p3: whether the parser and the per-Stage searches
+for the tickets to mark run in the **New** case; setup step 3's "a ticket step 1 found" when step 1 is not run; the
+line for the instruction file inside "set it up as laid out" against "asked in every mode"; the order of the writes
+against setup step 4; whether the Housekeeping ticket carries the **Candidate** mark. Named once, p3: the bullet's
+create command on Local Markdown; a Local Markdown ticket's first `Status:`; an empty `## Left out` section; checks
+for a Tool's entry its field does not give; "Track choice proposes it later" after a Pack call; PHPStan Level 0 as
+fulfilled. Named once, r14: Stage Name against `search` words for the tickets to mark; fifty searches with no single
+listing; a blocker that is a human's report getting the mark; whether Housekeeping goes on "Left out" in the
+**Incomplete** case.
+
+**r27 again** (2026-12-20, on e773527; pass, every line; player about 102k, judge about 45k). Named again: the tickets
+to mark in the **New** case (r27, p3); setup step 1 at onboarding; the instruction-file line inside "set it up as laid
+out"; the Housekeeping ticket and the **Candidate** mark; checks and cuts a Tool's field does not give (p3). Named once:
+step 4's "File" line not showing the bullet step 5 adds; "fulfilled Tools" when Stages are what is fulfilled; an
+on-request Tool fulfilled by its files and its check counting the line being written; the ticket title's date format;
+the window's "500 where it is fewer"; **Status** "nothing waits" against Next asking for the commit.
