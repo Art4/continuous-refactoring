@@ -1,5 +1,10 @@
 # Housekeeping is one standing ticket, made from a template in the target
 
+> Superseded in part by [ADR-0106](0106-housekeeping-is-an-ideas-ticket-and-a-list-without-state.md): the ticket
+> collects ideas alone, the template becomes a list without rhythm or dates, and Housekeeping is due by what its
+> checks find. The template as a file of the target, the ideas as comments, the line in the instruction file and the
+> setup when the mechanism is missing stand.
+
 > Supersedes in part [ADR-0037](0037-continuous-housekeeping-skill-and-node-housekeeping-contributions.md)
 > (the cadence field, the one-question setup, one issue per due cycle and where the template lives; a
 > node's `Housekeeping` field and its contribution through the node's own merge request stand),

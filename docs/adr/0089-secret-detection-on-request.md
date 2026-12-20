@@ -1,5 +1,8 @@
 # Secret Detection on request, the history scan on its own
 
+> Amended by [ADR-0106](0106-housekeeping-is-an-ideas-ticket-and-a-list-without-state.md): the history scan covers
+> a window of recent commits on every call, the whole history once.
+
 > Amends [ADR-0086](0086-tools-on-request.md), which left Secret Detection open.
 
 > Amends [ADR-0043](0043-secret-history-scan-as-process-step.md): the history scan no longer needs the target's
