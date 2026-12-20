@@ -38,8 +38,9 @@ Without a forge — **Merge requests** says `none` — the mark is a trailer on 
 - *In review* — an open merge request carries the unit's mark; for `updates`, one with the same package
   manager. Without a forge: a branch carrying the trailer that the default branch has not merged.
 - *Rejected* — a merge request with the same mark was closed unmerged; for `updates`, the packages its closing
-  comments name, at those versions. Or the list leaves the package or the version out, which holds with a forge
-  and without.
+  comments name, at those versions. Where the closing comments reach further — "we stay on PHPUnit 10" — that
+  holds too, for every version they reach. Or the list leaves the package or the version out, which holds with a
+  forge and without.
 - *Finding them* — read the open merge requests in full. Look for a closed one by the package and the version,
   which stand visibly in its text, with the tool **Merge requests** names, and take it only where its
   description carries the mark.
@@ -56,6 +57,7 @@ applies:
 | the older form: a template with a `Rhythm:` line, or several templates, or an open Housekeeping ticket with a task list | `housekeeping-setup.md`, *Moving over* |
 | no open Housekeeping ticket | `housekeeping-setup.md`, *A list without a ticket*, then step 2 |
 | the list and one open ticket | step 2 |
+| the list and two open tickets — the older one's ideas in review | step 2; the younger collects the ideas, the older belongs to that merge request |
 
 *Done when* one row is taken.
 
@@ -71,15 +73,14 @@ Run each check of the list, read the forge for the merge requests that carry the
 ticket's comments. Sort what was found into units, in this order:
 
 1. *To repair* — a merge request carrying the mark that is open and blocked (`updating-the-base.md`, *A blocked
-   merge request*), red, or asks for changes; or was closed with what was wrong named in its comments: *A merge
-   request that comes back from review*, below.
+   merge request*), red, or asks for changes: *A merge request that comes back from review*, below. One closed
+   unmerged is rejected, never to repair.
 2. *Security* — per package the audit reports with an advisory: one unit, to the lowest version that has every
    advisory fixed. A fix that needs a new major version is still this unit, not a major one.
 3. *Updates* — per package manager the list has an updates entry for: one unit holding every package its check
    reports with a patch or minor update. A package with an open ticket on its update to that version stays out.
 4. *Ideas* — the Housekeeping ticket, where a comment on it proposes a change to the code.
-5. *Major* — per package and major version the check reports: one unit. The oldest major version first where
-   one package has several.
+5. *Major* — per package and major version the check reports: one unit.
 6. *Upgrades* — per entry of the list that opens a merge request: one unit for each version its check reports,
    in the list's order.
 
@@ -205,8 +206,7 @@ human, or there was nothing to deliver.
 
 ## A merge request that comes back from review
 
-Unit 1: a merge request carrying the mark is blocked, red, asks for changes, or was closed with what was wrong
-named.
+Unit 1: an open merge request carrying the mark is blocked, red, or asks for changes.
 
 1. *Blocked* → a base update per `updating-the-base.md`; reached from Track choice, that choice took it already.
    The run ends where that reference ends.
@@ -215,12 +215,13 @@ named.
    recommendation); end the run.
 3. Make each change in a commit of its own. A comment that asks for more than the unit is weighed as an idea and
    goes to step 6.
-4. Step 7. A closed merge request gets a new one from the same branch.
+4. Step 7.
 
 ## Entries without a merge request
 
-Where step 3 left no unit, run the list's entries that open no merge request, each in the list's order. What they
-find goes to step 6.
+Where step 3 left no unit, run the list's entries that open no merge request, each in the list's order, with no
+decision point of their own: they read. The re-check files through `filing-a-ticket.md`, below; what another entry
+finds goes to step 6. Then step 7.
 
 ### The re-check of the tooling Tracks
 

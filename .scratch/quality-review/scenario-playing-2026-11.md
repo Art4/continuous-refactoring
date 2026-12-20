@@ -508,3 +508,21 @@ the Tools' Housekeeping lines come from the template or only the ticket; a Tool 
 and *Available on request* lines; folder against size in the ticket's wording for `OrderFlowTest`; step 8's closing
 note when the cycle filed a ticket; the declined `test-coverage-small` with no reason given; the secret scan's range
 with no earlier ticket; `nodes[].tool` naming PHPUnit where the Stage list names `code-coverage` (by design: `uses`).
+
+**r24, r25, r26 and r12 B, Housekeeping as a list without state** (2026-12-20, on ccda575; r24, r25 and r12 B pass,
+r26 failed three lines; players 80k to 102k, judges about 46k each). Settled at once: moving over now reads the target
+as the setup does and gains the package manager's entries; the first template's ticket becomes the Housekeeping
+ticket, ideas on the tickets closed are quoted onto it; two open Housekeeping tickets while the ideas are in review;
+a closed unmerged merge request is rejected, never to repair; a rejection reaches as far as its closing comments
+say; the re-check runs with no decision point of its own and its proposals go through filing. Named once, r24: the
+branch name for a unit without a ticket; the security unit's version, lowest fixed or the one reached; step 7's "the
+commands the list names"; a scanner pulled and run with no decision point; brief and fixture disagree on the
+packages. Named once, r25: how a run alone judges Safety Net; whether the line for the instruction file creates an
+`AGENTS.md` (r12 B too); which commit the whole-history line names when every branch was scanned; how "covered by
+existing tests" is shown for an idea; the `Ideas` comment posted before the merge request exists; whether a secret
+ticket counts in **Status**; brief and fixture disagree on CI and `Cart`. Named once, r26: whether the Housekeeping
+ticket is retitled; deleting further templates in the same commit; a move-over merge request found without a closing
+reference; the cut of an entry that opens no merge request; ticket edits made before the move-over is merged. Named
+once, r12 B: the re-check's *Later* and *Available on request* lines in a Housekeeping report (named before); the
+list lacking the Housekeeping lines of Tools set up later; a Stage fulfilled before and slipped since, with no
+filing rule (named before); the declined `test-coverage-small` in neither `withheld` nor `closed_by_rejection`.

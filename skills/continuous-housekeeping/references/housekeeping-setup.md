@@ -128,16 +128,19 @@ templates, and open Housekeeping tickets each with a task list. Step 1 first: a 
 and is open means the mechanism waits for it. Otherwise one decision point, laid out as step 3, whose
 findings show the list as it will be written and what happens to each open ticket:
 
-- **The list** — the first template's file becomes the list. Each task becomes an entry with a check and a cut:
-  the dependency audit becomes the security entry; a dependency update becomes the updates and major entries of
-  its package manager (step 2); the secret scan and "create the next Housekeeping ticket" go, being no entries any
-  more; the re-check and the tools' tasks stay. The tasks of further templates join it, and those files are
-  deleted.
+- **The list** — the first template's file becomes the list, read as step 2 reads the target: it gains the
+  entries of each package manager, the Housekeeping lines of the fulfilled Tools, the limit and the secret scan
+  window. Each old task becomes an entry with a check and a cut, unless step 2 already gives one for it: the
+  dependency audit and a dependency update are the package manager's entries; the secret scan and "create the
+  next Housekeeping ticket" go, being no entries any more; the re-check and the tools' tasks stay. The tasks of
+  further templates join it, and those files are deleted.
 - **The bullet** — rewritten as *The Housekeeping bullet* says.
-- **The open tickets** — the youngest open Housekeeping ticket becomes the Housekeeping ticket: its task list goes
-  from its description, which gains the text and the line of the bullet, and its comments stay. An unticked task
-  the list lacks becomes an entry. Each other open Housekeeping ticket is closed with a note saying that
-  Housekeeping now works from the list, and pointing to the Housekeeping ticket.
+- **The open tickets** — the open ticket of the first template, the youngest where it has several, becomes the
+  Housekeeping ticket: its task list goes from its description, which gains the text and the line of the bullet,
+  and its comments stay. An unticked task the list lacks becomes an entry. Each other open Housekeeping ticket is
+  closed with a note saying that Housekeeping now works from the list, and pointing to the Housekeeping ticket; a
+  comment on it that proposes a change to the code is quoted, with its author, in a comment on the Housekeeping
+  ticket first.
 - **The secret scan** — where an earlier ticket's scan task names a commit it scanned up to, the older form had
   scanned the whole history once: the Housekeeping ticket gains the line of `housekeeping-track.md`, *The whole
   history*.
