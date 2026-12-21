@@ -75,6 +75,22 @@ to do, so on a quiet project as often as Housekeeping is called.
 **What to do:** give that entry a check by the calendar, such as "on Mondays" or "on the 1st of the
 month", and it runs only on those days.
 
+## Only Renovate and Dependabot are recognised as update bots
+
+Housekeeping reads their configuration files to see which package managers they cover. Another
+bot's pull requests are not recognised, and the suite proposes the same updates beside it. A
+Renovate configuration that takes its package managers from a shared preset is read as covering
+every package manager the project uses.
+
+**What to do:** remove the updates and major entries of that bot's package managers from the list.
+
+## A bot's pull request stays open after the suite replaced it
+
+Neither bot documents that it closes its own pull request once the update reached the default branch
+another way. The closing report names each one still open after its replacement was merged.
+
+**What to do:** close it yourself.
+
 ## The secret scan's window can miss commits on a very busy project
 
 Each run scans the last commits of the default branch, as many as the list's window says. Where more

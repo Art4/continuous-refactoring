@@ -1,6 +1,6 @@
 ---
 name: continuous-housekeeping
-description: Housekeeping run of the continuous-refactoring skill suite — works one item of the project's Housekeeping list (a security fix, dependency updates, a major upgrade, a recurring check) or the refactoring ideas left as comments on its Housekeeping ticket, in one merge request; or sets Housekeeping up where it is missing. Use when asked to run or set up housekeeping or recurring maintenance, to update dependencies or fix an advisory, or when a scheduled job calls for it.
+description: Housekeeping run of the continuous-refactoring skill suite — works one item of the project's Housekeeping list (a security fix, dependency updates, a major upgrade, a recurring check, a red pull request of Renovate or Dependabot replaced) or the refactoring ideas left as comments on its Housekeeping ticket, in one merge request; or sets Housekeeping up where it is missing. Use when asked to run or set up housekeeping or recurring maintenance, to update dependencies or fix an advisory, or when a scheduled job calls for it.
 ---
 
 # Continuous Housekeeping
@@ -19,7 +19,7 @@ understood.
 
 | The call states | Effect |
 | --- | --- |
-| an **entry** of the Housekeeping list, a package, or the **ideas** | that unit is the one worked, whatever the order says; Safety Net and the limit still hold |
+| an **entry** of the Housekeeping list, a package, a bot's pull request, or the **ideas** | that unit is the one worked, whatever the order says; Safety Net and the limit still hold |
 | the **line for `AGENTS.md`** that a setup left out | the run proposes it |
 
 Nothing stated → the run works the first unit in the Track's order.

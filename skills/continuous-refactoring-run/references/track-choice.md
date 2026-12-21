@@ -16,7 +16,7 @@ choice below, with that ticket counted as in review.
 | Track | It has something when |
 | --- | --- |
 | Safety Net, Guardrails | it has a workable ticket; or it has none and no trace, which makes its scan due (`worklist.md`, *A Track's trace*) |
-| Housekeeping | a check of its list finds a unit that is neither in review nor rejected nor taken out (`../../continuous-housekeeping/references/housekeeping-track.md`, step 3; the secret scan and the entries without a merge request are not run for this); or its mechanism is missing: no **Housekeeping** operation, no list, or no open Housekeeping ticket |
+| Housekeeping | a check of its list, or a red pull request of an update bot, finds a unit that is neither in review nor rejected nor taken out (`../../continuous-housekeeping/references/housekeeping-track.md`, step 3; the secret scan and the entries without a merge request are not run for this); or its mechanism is missing: no **Housekeeping** operation, no list, or no open Housekeeping ticket |
 | Investigation | always — with open tickets it works them, without it explores |
 
 A Track this run already **tried** — its scan left nothing to file, nothing was filed, selection found

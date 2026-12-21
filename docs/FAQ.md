@@ -217,6 +217,14 @@ package, a major upgrade one per package and version, and only the patch and min
 together — a package that breaks them leaves the bundle. A limit, 3 unless you change it, keeps the
 open ones few.
 
+## Why does the suite open its own merge request instead of fixing the bot's pull request?
+
+Because touching the bot's pull request breaks the bot. Renovate stops updating a branch someone else
+pushed to, and both Renovate and Dependabot treat a pull request closed without merging as "skip this
+version". So the suite makes the same update on a branch of its own, makes the code fit, and says in
+its merge request which bot pull request it replaces. The bot's pull request is left as it is, for you
+to close once the replacement is merged.
+
 ## Why does the suite mark a ticket ready after the plan, but never set a status when work starts?
 
 Which status a ticket gets when work starts is your workflow, and the suite neither sets nor asks for it. The moment

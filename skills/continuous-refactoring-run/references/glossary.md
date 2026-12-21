@@ -123,7 +123,7 @@ The file in the target that says what Housekeeping checks: each entry what to do
 _Avoid_: Housekeeping list (its earlier shape, with a rhythm and a ticket per cycle), checklist file
 
 **Housekeeping unit**:
-What one Housekeeping run works, in one merge request: a merge request of its own to repair, a security fix of one package, the patch and minor updates of one package manager, the ideas of the Housekeeping ticket, a major upgrade of one package, or an upgrade an entry of the list asks for — in that order. Its merge request carries the line `<!-- continuous-refactoring:housekeeping <kind> <subject> -->`, without a forge a commit trailer; an open one is in review, one closed unmerged is rejected for that subject.
+What one Housekeeping run works, in one merge request: a merge request of its own to repair, a red pull request of an update bot to replace, a security fix of one package, the patch and minor updates of one package manager, the ideas of the Housekeeping ticket, a major upgrade of one package, or an upgrade an entry of the list asks for — in that order. Its merge request carries the line `<!-- continuous-refactoring:housekeeping <kind> <subject> -->`, without a forge a commit trailer; an open one is in review, one closed unmerged is rejected for that subject.
 _Avoid_: maintenance item
 
 **Housekeeping line**:
