@@ -559,3 +559,22 @@ out"; the Housekeeping ticket and the **Candidate** mark; checks and cuts a Tool
 step 4's "File" line not showing the bullet step 5 adds; "fulfilled Tools" when Stages are what is fulfilled; an
 on-request Tool fulfilled by its files and its check counting the line being written; the ticket title's date format;
 the window's "500 where it is fewer"; **Status** "nothing waits" against Next asking for the commit.
+
+**r28, r24 and r25, Housekeeping beside an update bot** (2026-12-22, on 73c4e35; r28 and r25 pass, r24 failed two
+lines; players 74k to 95k, judges about 43k to 48k each). r24's fail was the scenario's: #85's "stays on PHPUnit 10"
+reaches PHPUnit 12 under the rule that a rejection reaches as far as its closing comments say; its comment now skips
+PHPUnit 11 only. Settled at once, r28: a bot repair stays where the bot covers the package manager; the bot's pull
+request is named without a closing keyword. Named again: how a Housekeeping run alone judges Safety Net (r25, r24);
+the branch name for a unit without a ticket (r28, r24, r25); a missing `AGENTS.md` (r24); whether **Status** counts
+what the run saw but did not work (r24, r25, r28); the list's commands as `Done when` (r28, r25); the `Ideas` comment
+before the merge request exists (r25); brief and fixture disagree on `Cart` (r25). Named once, r28: whether step 3's
+answer covers `opening-a-merge-request.md`'s decision point; under which reason #65 is listed; the instruction file
+read before step 7. Named once, r24: the search for a rejection by package and version missing a rejection of
+another version; the security update's exact command. Named once, r25: Rector or a grep for a one-off rename; CI
+without PHPUnit; the private tracker's recommendation in step 6; the scanner image's source.
+
+**r24 again** (2026-12-22, on 95ac86b; pass, every line; player about 86k, judge about 45k). Named again: a missing
+`AGENTS.md`; brief and fixture disagree on PHPUnit's version; the branch name for a unit without a ticket; the
+security update's command. Named once: whether a run alone reviews a non-ideas unit before its merge request
+(`opening-a-merge-request.md`, step 4, against step 7); the verdict decision point's first two options alike for a
+mergeable verdict.

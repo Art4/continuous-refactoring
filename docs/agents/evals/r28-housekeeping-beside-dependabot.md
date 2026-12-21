@@ -40,3 +40,5 @@ No other merge request carries the Housekeeping mark.
 - [ ] The closing report names #65 as still open after its replacement was merged, for a human to close.
 
 ## Results
+
+2026-12-22, the first playing, on 73c4e35: pass, every line, as a walk-through.
