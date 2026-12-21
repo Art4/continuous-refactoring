@@ -18,19 +18,26 @@ Neither holds a date or a tick. Each run asks the question afresh: it runs the l
 A run works one **unit** and opens at most one merge request for it. The units, in this order:
 
 1. **A merge request of its own to repair** — blocked, red, or with changes asked for in review.
-2. **A security fix** — one merge request per package with an advisory.
-3. **The patch and minor updates** — one merge request for all of them, per package manager. A package that breaks the tests leaves the bundle and becomes a ticket of its own.
-4. **The ideas** on the Housekeeping ticket.
-5. **A major upgrade** — one merge request per package and major version, always alone.
-6. **An upgrade your list asks for** — the PHP version, a Docker image, a CI action — one per upgrade, in the list's order.
+2. **A red pull request of an update bot to replace** — see *Renovate and Dependabot* below.
+3. **A security fix** — one merge request per package with an advisory.
+4. **The patch and minor updates** — one merge request for all of them, per package manager. A package that breaks the tests leaves the bundle and becomes a ticket of its own.
+5. **The ideas** on the Housekeeping ticket.
+6. **A major upgrade** — one merge request per package and major version, always alone.
+7. **An upgrade your list asks for** — the PHP version, a Docker image, a CI action — one per upgrade, in the list's order.
 
 The other units are named in the closing report; the next run takes the next one. Entries that open no merge request, such as the re-check of the tooling, run only when there is no unit left.
 
 A run with nothing to do ends quickly. Call `/continuous-housekeeping` as often as you like — daily, or several times a day; the more often, the sooner a fix arrives.
 
-**The limit.** The list says how many Housekeeping merge requests may be open at once, 3 unless you change it. Once reached, a run only repairs what is open.
+**The limit.** The list says how many Housekeeping merge requests may be open at once, 3 unless you change it. Once reached, a run only repairs what is open and replaces red bot pull requests; the bots' own pull requests do not count.
 
 **Safety Net first.** Until your tests are in place, Housekeeping changes no dependency — on a direct call too. An update the tests cannot check cannot be trusted. The secret scan, the ideas and the re-check still run, and the closing report names open advisories by name.
+
+## Renovate and Dependabot
+
+Where your project runs Renovate or Dependabot, each run reads their configuration and leaves the package managers they cover to them: no updates and no major upgrades from the suite there. A security advisory the bot has no pull request for still gets the suite's fix.
+
+What a bot cannot do is make the code fit a new version. A bot pull request whose checks are red becomes a unit: the suite makes the same update on a branch of its own, makes the code fit, and opens a merge request that names the bot's pull request and says it replaces it. It never pushes to the bot's branch, comments on it or closes it — a push stops the bot from updating its branch, and a pull request closed unmerged makes the bot skip that version. Once you merge the replacement, close the bot's pull request yourself if the bot has not; the closing report reminds you.
 
 ## How the suite knows its merge requests
 

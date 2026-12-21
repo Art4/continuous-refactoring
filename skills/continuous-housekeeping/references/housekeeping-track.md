@@ -1,6 +1,7 @@
 # Reference: the Housekeeping Track
 
-Works one **unit** of Housekeeping: a merge request of its own to repair, an update or upgrade the
+Works one **unit** of Housekeeping: a merge request of its own to repair, an update bot's pull request to replace,
+an update or upgrade the
 **Housekeeping list**'s checks report, or the ideas left on the **Housekeeping ticket**. One run works one unit.
 It ends with that unit's merge request open, or with nothing to work.
 
@@ -10,7 +11,7 @@ command comes from the list or from the target's `## Refactoring operations` sec
 the forge or the list follows `forge-facing-writing.md`.
 
 **No state of its own.** What is due is read each time: from the list's checks, run now; from the forge's merge
-requests that carry the Housekeeping mark; from the open Housekeeping ticket, found through the **Housekeeping**
+requests that carry the Housekeeping mark and the update bots' pull requests; from the open Housekeeping ticket, found through the **Housekeeping**
 operation. Nothing is ticked, and no date is kept.
 
 **Nothing to work** — where a step says so: reached from `/continuous-housekeeping` the run ends; reached
@@ -32,6 +33,7 @@ and convention.
 | `upgrade` | the list entry's subject and the version | `upgrade php 8.5` |
 | `ideas` | the Housekeeping ticket's reference | `ideas #412` |
 | `list` | the Tool whose line the list gains | `list phpstan` |
+| `bot-repair` | the bot's pull request it replaces | `bot-repair #87` |
 
 Without a forge — **Merge requests** says `none` — the mark is a trailer on every commit of the unit's branch:
 `Housekeeping: security guzzlehttp/guzzle 7.9.3`.
@@ -70,28 +72,30 @@ Every run, before anything else: *The secret scan*, below. Its findings wait for
 
 ## 3. The units
 
-Run each check of the list, read the forge for the merge requests that carry the mark, and read the Housekeeping
-ticket's comments. Sort what was found into units, in this order:
+Run each check of the list, read the forge for the merge requests that carry the mark and for the open pull
+requests of an update bot (*Update bots*, below), and read the Housekeeping ticket's comments. Sort what was found
+into units, in this order:
 
 1. *To repair* — a merge request carrying the mark that is open and blocked (`updating-the-base.md`, *A blocked
    merge request*), red, or asks for changes: *A merge request that comes back from review*, below. One closed
    unmerged is rejected, never to repair.
-2. *Security* — per package the audit reports with an advisory: one unit, to the lowest version that has every
+2. *Bot repair* — per open pull request of an update bot whose checks are red: *Update bots*, below.
+3. *Security* — per package the audit reports with an advisory: one unit, to the lowest version that has every
    advisory fixed. A fix that needs a new major version is still this unit, not a major one.
-3. *Updates* — per package manager the list has an updates entry for: one unit holding every package its check
+4. *Updates* — per package manager the list has an updates entry for: one unit holding every package its check
    reports with a patch or minor update. A package with an open ticket on its update to that version stays out.
-4. *Ideas* — the Housekeeping ticket, where a comment on it proposes a change to the code.
-5. *Major* — per package and major version the check reports: one unit.
-6. *Upgrades* — per entry of the list that opens a merge request: one unit for each version its check reports,
+5. *Ideas* — the Housekeeping ticket, where a comment on it proposes a change to the code.
+6. *Major* — per package and major version the check reports: one unit.
+7. *Upgrades* — per entry of the list that opens a merge request: one unit for each version its check reports,
    in the list's order.
 
-Then take out what is in review or rejected (*The mark*), and:
+Then take out what is in review or rejected (*The mark*), what an update bot covers (*Update bots*), and:
 
 - **Safety Net is unfinished** — read from the parser (`tooling-parser.md`, *Is Safety Net fulfilled?*) → units 2,
-  3, 5 and 6 are taken out: without a safety net an update cannot be trusted not to break something. Units 1 and 4
-  stay.
+  3, 4, 6 and 7 are taken out: without a safety net an update cannot be trusted not to break something. Units 1 and
+  5 stay.
 - **The limit is reached** — the open merge requests that carry the mark are as many as the list's **limit**, or
-  more → only units 1 stay.
+  more → only units 1 and 2 stay. A bot's own pull requests do not count.
 
 Entries of the list that open no merge request — the re-check of the tooling Tracks, a check a human added —
 run here only where no unit is left: *Entries without a merge request*, below.
@@ -99,7 +103,8 @@ run here only where no unit is left: *Entries without a merge request*, below.
 One decision point:
 
 - **Findings:** each unit in the order above, with what its check said; what was taken out and why — in review
-  with the merge request, rejected with where, Safety Net unfinished, the limit; open advisories by name.
+  with the merge request, rejected with where, covered by a bot, Safety Net unfinished, the limit; open advisories
+  by name; a bot's pull request still open whose replacement was merged.
 - **Options:** work the first unit (the recommendation); work another the human names; end the run.
 - A call that names an entry or a unit has answered it, whatever the order says; what Safety Net and the limit
   took out stays out.
@@ -119,6 +124,10 @@ Check out the unit's branch per `implement-point.md`, step 2, its subject standi
 has none. The target's tests are green before the first commit; where they are not, the run hands the unit back
 (`implement-point.md`, *A red check the branch did not cause*).
 
+- **A bot repair** → make the update the bot's pull request makes, on this branch from the default branch, then
+  make the code fit as for a major. The bot's pull request and its branch are never changed, commented on or
+  closed: a push to its branch stops the bot from updating it, and one closed unmerged makes the bot skip that
+  version.
 - **Security, a major** → update the package with the package manager's own command, then make the code fit:
   deprecations, changed signatures, a configuration the new version reads differently. Where the target commits
   no lock file, a major widens the constraint (`^6 || ^7`) and keeps the old versions working; the **BC promise**
@@ -196,12 +205,15 @@ for the ideas the comment is posted.
   commands the list names standing in for the plan's `Done when`. Review the commits of the ideas per
   `reviewing-a-change.md`, the ideas standing in for the plan. Then follow `opening-a-merge-request.md`, handing in
   the branch, its commits, the checks, and the mark; for the ideas also the Housekeeping ticket, which the branch
-  delivers whole, so the merge request closes it. The description says what each package went from and to.
+  delivers whole, so the merge request closes it. The description says what each package went from and to; for a
+  bot repair also that it replaces the bot's pull request, named, and that the bot's own stays open for a human to
+  close once this one is merged.
 - **No commit was made** → no merge request.
 
 Where the target's instruction file lacks the line of `housekeeping-setup.md`, *The line in the instruction file*,
 the closing report's **Next** says so, and that a call asking for it adds it. The closing report names the units
-left for later runs, and each taken out with its reason.
+left for later runs, and each taken out with its reason; under **Next**, each bot pull request still open whose
+replacement was merged, for a human to close.
 
 *Done when* the checks are green and the merge request is open with its checks read, or the branch is handed to the
 human, or there was nothing to deliver.
@@ -218,6 +230,26 @@ Unit 1: an open merge request carrying the mark is blocked, red, or asks for cha
 3. Make each change in a commit of its own. A comment that asks for more than the unit is weighed as an idea and
    goes to step 6.
 4. Step 7.
+
+## Update bots
+
+Read on every run, from the default branch:
+
+- **Dependabot** — `.github/dependabot.yml`: each `updates` entry covers its `package-ecosystem` (`composer`, `npm`)
+  in its `directory`.
+- **Renovate** — `renovate.json` or `renovate.json5`, at the root or in `.github/` or `.gitlab/`, `.renovaterc`,
+  `.renovaterc.json`, or a `renovate` key in `package.json`: it covers each package manager the target uses, unless
+  `enabledManagers` lists others or `enabled` is `false`.
+
+Where a bot covers a package manager, its *Updates* and *Major* units are the bot's and are taken out. A *Security*
+unit is taken out where an open pull request of the bot takes the package to a version with every advisory fixed;
+without one it stays.
+
+**A bot's pull request** is one whose branch starts with `dependabot/` or `renovate/`, or whose author is the bot's
+account. *Red* — a check of it failed; pending or merely behind the default branch is not red. Each red one is a
+*Bot repair* unit, marked with its reference: in review while a merge request with that mark is open, rejected once
+one was closed unmerged. One merged with that mark → the bot's pull request is not repaired again, and is named for a
+human to close.
 
 ## Entries without a merge request
 

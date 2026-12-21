@@ -65,6 +65,7 @@ has the line and that each path exists; which files belong on it is the author's
 | `r25-housekeeping-before-the-safety-net` | Housekeeping | walk-through |
 | `r26-housekeeping-moved-over` | Housekeeping | walk-through |
 | `r27-housekeeping-set-up-at-onboarding` | a run, onboarding | walk-through |
+| `r28-housekeeping-beside-dependabot` | Housekeeping | walk-through |
 
 ## Playing one
 
