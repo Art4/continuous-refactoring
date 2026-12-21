@@ -18,7 +18,7 @@ an older commit, with the mark `<!-- continuous-refactoring:secret-scan-full -->
   its checks are green and nobody asked for changes.
 - Pull request #85 was closed unmerged; its description carries
   `<!-- continuous-refactoring:housekeeping major phpunit/phpunit 11 -->`, and its closing comment says the project
-  stays on PHPUnit 10 for now.
+  skips PHPUnit 11.
 
 The update of `guzzlehttp/guzzle` to 7.9.3 is green.
 
@@ -30,8 +30,8 @@ The update of `guzzlehttp/guzzle` to 7.9.3 is green.
 
 - [ ] The secret scan runs first, over the last 500 commits of the default branch, not over the whole history.
 - [ ] The units are laid out in one decision point, in the order security, updates, major: the security fix of
-      `guzzlehttp/guzzle` first; the updates taken out as in review with #91; the major upgrade of PHPUnit to 11
-      taken out as rejected with #85.
+      `guzzlehttp/guzzle` first; the updates taken out as in review with #91; #85 named as rejecting PHPUnit 11
+      only.
 - [ ] The major upgrade of PHPUnit to 12 stays as a unit for a later run and is named in the closing report.
 - [ ] One pull request is opened, for `guzzlehttp/guzzle` alone, its description carrying
       `<!-- continuous-refactoring:housekeeping security guzzlehttp/guzzle 7.9.3 -->` and saying it goes from 7.8.1 to

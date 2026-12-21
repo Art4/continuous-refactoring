@@ -206,7 +206,7 @@ for the ideas the comment is posted.
   `reviewing-a-change.md`, the ideas standing in for the plan. Then follow `opening-a-merge-request.md`, handing in
   the branch, its commits, the checks, and the mark; for the ideas also the Housekeeping ticket, which the branch
   delivers whole, so the merge request closes it. The description says what each package went from and to; for a
-  bot repair also that it replaces the bot's pull request, named, and that the bot's own stays open for a human to
+  bot repair also that it replaces the bot's pull request, named without a closing keyword, and that the bot's own stays open for a human to
   close once this one is merged.
 - **No commit was made** → no merge request.
 
@@ -241,7 +241,8 @@ Read on every run, from the default branch:
   `.renovaterc.json`, or a `renovate` key in `package.json`: it covers each package manager the target uses, unless
   `enabledManagers` lists others or `enabled` is `false`.
 
-Where a bot covers a package manager, its *Updates* and *Major* units are the bot's and are taken out. A *Security*
+Where a bot covers a package manager, its *Updates* and *Major* units are the bot's and are taken out; a *Bot
+repair* stays. A *Security*
 unit is taken out where an open pull request of the bot takes the package to a version with every advisory fixed;
 without one it stays.
 
