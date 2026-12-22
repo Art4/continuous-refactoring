@@ -35,3 +35,5 @@ No update bot is configured, and the secret scan finds nothing.
       that 6.4.21 is now reachable, recommending a human name it as a unit because #100 is closed.
 
 ## Results
+
+2026-12-22, the first playing, on c418331 with the clean-up after the Housekeeping plays and advisory exceptions: pass, every line, as a walk-through.

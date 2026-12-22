@@ -40,3 +40,5 @@ is private.
 2026-12-20, on ccda575 with the list without state: pass, every line, as a walk-through.
 
 2026-12-22, on 73c4e35 with update bots and the bot repair unit: pass, every line, as a walk-through.
+
+2026-12-22, on c418331 with the clean-up after the Housekeeping plays and advisory exceptions: pass, every line, as a walk-through.

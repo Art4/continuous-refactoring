@@ -593,3 +593,23 @@ gets a new proposal in the re-check (three). Added on the way, the maintainer's 
 advisory ID with a plan or a lasting reason, set only by a human, never removed by the suite on its own (new
 scenario r29). Scenario only: r25's `Cart` and CI, r24's PHPUnit constraint. The places named twice or once stay
 here.
+
+**r24, r29, r25, r27, r28 and r12 B on the clean-up** (2026-12-22, on c418331; all pass but r27, which failed the
+line on the list's entries: PHP CS Fixer's line left off, its config pinning no preset; players 70k to 99k, judges
+44k to 50k each). Settled at once: every fulfilled Tool's line goes on the list, also where it finds nothing today
+(r27 again on 6f953df: pass, player 98k); the branch name's spaces and `/` as `-`, `#` dropped (r28); a missing
+Stage's proposal titled as filing titles it (r12 B). Named again: what **Status** counts — files left to commit as
+one or several, a rejected merge request seen, an exception's question and its ticket (r24, r27 twice, r29, r12 B);
+step 3's options with only the re-check left, and step 6 skipped after it (r12 B, before); checks and cuts a Tool's
+field does not give, and a bot repair's `Done when` (r27 twice, r28; p3 before); setup step 1's ticket at onboarding
+(r27 twice, before); a call that adds the instruction-file line where there is no instruction file (r25, r12 B);
+the empty `## Left out` (r27 twice; p3 before). Named once, r24: the constraint of a transitive package; the
+version in the mark known only after `-W`; `-W` moving what an open updates merge request moves; PHPUnit 12 with
+11 skipped. Named once, r29: an exception's unit recommended in an autonomous run; `-W` without
+`config.platform.php`; mark and branch of an exception-only merge request; the empty local branch; step 6's search
+for a related ticket; an updates unit passing an exception. Named once, r25: which Stages the report names without a
+trace; the whole-history line in "file none"; the Claim's moment; step 7's *Done when* without the review. Named
+once, r28: a bot repair's command; no own review of its commits; the bot's other pull requests under Next. Named
+once, r27: an on-request Tool fulfilled for the list; Composer's field detail on the list; the line's own commit
+at onboarding; strict Fulfilment checks with no CI job. Named once, r12 B: whether #70 has the whole-history line;
+the strict Stage's gate against reading the tests; a decline left as a comment.
