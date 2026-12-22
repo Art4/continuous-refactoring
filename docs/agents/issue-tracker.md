@@ -9,6 +9,15 @@ Issues and specs for this repo live as markdown files in `.scratch/`.
 - Implementation issues are one file per ticket at `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01` — never a single combined tickets file
 - Comments and conversation history append to the bottom of the file under a `## Comments` heading
 
+## GitHub issues
+
+Issues filed on GitHub are mirrored here, so a decision can be judged later from the files alone.
+
+- **Before work starts**, pull the issue into the feature directory it belongs to, by topic, as `issues/<NN>-<slug>.md`. A `Source:` line names the issue number and its URL, so `grep '#<n>'` finds the file. The issue text and its comments up to then stand under `## Issue` and `## Comments`, their headings one level down.
+- **Before the PR merges**, append `## Resolution` (the PR, what was decided and why, an ADR if there is one, and where the decision differs from the issue's proposal) and set `Status: done` in the same PR.
+- Comments added on GitHub after the merge are not mirrored.
+- An issue closed without work (a test, a duplicate) needs no file.
+
 ## When a skill says "publish to the issue tracker"
 
 Create a new file under `.scratch/<feature-slug>/` (creating the directory if needed).

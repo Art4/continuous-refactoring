@@ -16,6 +16,8 @@ none and says so.
 
 Issues live as markdown files under `.scratch/`. See `docs/agents/issue-tracker.md`.
 
+A GitHub issue is pulled into `.scratch/` before work on it starts, and its file gets the decision and the PR before the PR merges, so every decision can be judged later without GitHub.
+
 ### Domain docs
 
 Single-context — one `CONTEXT.md` + `docs/adr/` at the repo root. See `docs/agents/domain.md`.
