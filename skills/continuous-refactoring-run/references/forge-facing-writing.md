@@ -12,6 +12,8 @@ Write each sentence from the thing itself:
   Stage, Role, Tool, Track, Safety Net, fulfilled, decision point: "PHPStan is not set up yet".
 - **Keep every external fact as concrete as it is**: a tool's or feature's real name ("PHPStan Level 0"),
   a file and line of the target, the behaviour observed, the number of a ticket or merge request.
+- **Give a figure with what it counts** — "Clover statements of `src`" — and, where the change moves it, the value
+  before and after as two values: "from 61.2 % to 64.8 %". A tool's behaviour is stated as it was measured.
 
 **The words a later run searches for stay as written:** the line `Plan` opening a plan, `Open question`
 opening a question (`design-point.md`), and `Opener: <tool>` (`tooling-model.md`, *An Opener*). What follows

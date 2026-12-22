@@ -66,7 +66,8 @@ subagents of its own, and a subagent cannot start any.
    - **Mergeable** → mark it ready on the forge (`gh pr ready <n>`, `glab mr update <n> --ready`, or the forge's
      own command). With `review only`, comment that it is mergeable, and leave the merge to the human. With `merge`,
      follow `references/merging.md`.
-   - **Request changes** → post it on the merge request, describing the problem and its cause, then go back to step 2
+   - **Request changes** → post it on the merge request, describing the problem and its cause, with the commit it
+     read, then go back to step 2
      with a run that names the ticket. Rework has no cadence. After two reworks without a mergeable result, the same
      comment says so and asks the human.
    - **Ask the human** → post the question on the merge request.

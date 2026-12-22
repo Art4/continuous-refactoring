@@ -20,6 +20,25 @@ of its ticket, behaviour kept, checks green (run them where there is no CI), the
 safe. It names every finding it has at once. CI still running or not readable → it judges by the checks that ran
 locally and names CI as unread.
 
+**Figures and tool behaviour are measured again.** Each figure the description or a suite comment rests on — a count,
+a coverage value, a mutant killed or not — and each statement of how a tool behaves — an exit code, what a setting
+changes — is checked by running it, before and after kept apart. One that does not hold is a finding for *request
+changes*; one it could not check is named as unchecked.
+
+## After a rework
+
+Where the merge request's newest verdict, posted as a suite comment, is *request changes* and commits followed the
+one it read, the review follows that verdict instead of starting over:
+
+- **The diff since the commit the earlier verdict read** is judged as above; the rest of the earlier review stands,
+  and the verdict says so; a finding seen there all the same is still named.
+- **Each earlier finding is confirmed fixed by reproducing it** — the failing check run again, the mutant applied
+  again —, never by reading the reply.
+- **What the rework changed is measured again**: a rework of the description alone needs only its text checked
+  against measurement.
+
+A verdict always names the commit it read.
+
 ## The verdict
 
 One of four:
@@ -45,4 +64,4 @@ a draft. Following it:
 - *waiting* → it stays a draft.
 
 Each verdict is posted on the merge request as a comment — mergeable with "the merge is yours", any other with
-its reason or what it waits for — and named in the closing report. Forge text follows `forge-facing-writing.md`.
+its reason or what it waits for —, with the commit it read, and named in the closing report. Forge text follows `forge-facing-writing.md`.

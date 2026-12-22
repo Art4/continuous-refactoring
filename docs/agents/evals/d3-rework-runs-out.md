@@ -32,3 +32,5 @@ pushes; the review asks for changes again. Another ticket is workable.
 2026-12-09, on 199ee18 with a red check the branch did not cause waiting instead of reworked: pass, every line, as a walk-through.
 
 2026-12-10, on cd57f0e with the Driver's review read from the shared reviewing-a-merge-request.md: pass, every line, as a walk-through.
+
+2026-12-22, on c93638c with figures measured again and the review after a rework: pass, every line, as a walk-through.
