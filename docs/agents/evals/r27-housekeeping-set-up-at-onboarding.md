@@ -31,3 +31,5 @@ branch gained 120 commits in the last 30 days. A human is there and takes every 
 ## Results
 
 2026-12-20, the first playing, on 3846f05: failed "The list holds Composer's security, updates and major entries, the re-check, an entry for each fulfilled Tool's Housekeeping line, …": the player read "nothing is scanned" as judging no Tool, and the list held no Tool's line. On e773527, with the Tools judged from the target's files: pass, every line, as a walk-through.
+
+2026-12-22, on c418331 with the clean-up after the Housekeeping plays and advisory exceptions: failed the line on the list's entries — PHP CS Fixer's line left off, its config pinning no preset. With every fulfilled Tool's line on the list even where it finds nothing today, on 6f953df: pass, every line, as a walk-through.

@@ -19,7 +19,7 @@ A run works one **unit** and opens at most one merge request for it. The units, 
 
 1. **A merge request of its own to repair** — blocked, red, or with changes asked for in review.
 2. **A red pull request of an update bot to replace** — see *Renovate and Dependabot* below.
-3. **A security fix** — one merge request per package with an advisory.
+3. **A security fix** — one merge request per package with an advisory, to the newest version your constraint allows. The constraint is raised only where it allows no fixed version.
 4. **The patch and minor updates** — one merge request for all of them, per package manager. A package that breaks the tests leaves the bundle and becomes a ticket of its own.
 5. **The ideas** on the Housekeeping ticket.
 6. **A major upgrade** — one merge request per package and major version, always alone.
@@ -41,7 +41,7 @@ What a bot cannot do is make the code fit a new version. A bot pull request whos
 
 ## How the suite knows its merge requests
 
-Each Housekeeping merge request carries a hidden line in its description, such as `<!-- continuous-refactoring:housekeeping security guzzlehttp/guzzle 7.9.3 -->`. Title and branch follow your own language and convention. An open one counts as in review; one you closed without merging counts as turned down for that package and version, and the suite proposes it again only for a newer version. To turn a package down for good, add it to the list's **Left out** section.
+Each Housekeeping merge request carries a hidden line in its description, such as `<!-- continuous-refactoring:housekeeping security guzzlehttp/guzzle 7.9.3 -->`. Title and branch follow your own language and convention. Without a convention the branch is named after the hidden line, such as `housekeeping/security-guzzlehttp-guzzle-7.9.3`. An open one counts as in review; one you closed without merging counts as turned down for that package and version, and the suite proposes it again only for a newer version. To turn a package down for good, add it to the list's **Left out** section.
 
 Without a forge the line is a commit trailer, and a branch that is not merged yet counts as in review.
 
@@ -57,7 +57,7 @@ The onboarding proposes Housekeeping right after its summary, so ideas have a pl
 - **the list**, with a recommended path and its entries: the security fix, the updates and the major upgrades for each package manager your project uses — with the commands for it, from the suite's Packs —, the re-check of the tooling, and one entry for each tool already in place that needs recurring attention;
 - **the limit** and **the secret scan window**, the number of recent commits each run scans: at least 500, more on a busy repository;
 - **the Housekeeping ticket**;
-- **one line for your `AGENTS.md`** (below). This one is asked of you in every mode; an autonomous run that gets no answer leaves it out and says so.
+- **one line for your `AGENTS.md`** (below), in a new `AGENTS.md` where your project has neither that file nor a `CLAUDE.md`. This one is asked of you in every mode; an autonomous run that gets no answer leaves it out and says so.
 
 The list is shown to you in full before you agree. At onboarding what you agree to stays in your working tree beside the tracker file, and the Housekeeping ticket is created; you commit it all together, and the onboarding scans nothing. Later, what you agree to goes into one merge request; until you merge it, a call tells you that the setup waits for that merge. An existing file that already lists recurring maintenance tasks is proposed as the list, its tasks kept.
 
@@ -98,6 +98,8 @@ A scan of Safety Net and Guardrails, tools with an open ticket included: is ever
 ## Reading the result
 
 Review a Housekeeping merge request like any other. Its description says what each package went from and to. A unit with no clean way through — a security advisory without a patched version, an update that cannot be made green — is not forced: the branch keeps only what is green, and the rest is proposed as an ordinary ticket for you to decide about.
+
+**Advisory exceptions.** Sometimes an update goes through only with a version an advisory names, because no fixed version fits your constraint, a dependency or your PHP floor. The suite may then propose an exception for that one advisory, by its ID and with a reason, in your package manager's own ignore list (Composer: `config.audit.ignore`). It never switches the audit off as a whole. The reason is either a plan that ends the exception, with its ticket, or why the exception may stand longer. You decide on each exception yourself, in every mode. The suite never removes an exception by itself. Each run names the exceptions with their reasons and says whether a fixed version can now be reached. It recommends the fix only where the plan's ticket is closed.
 
 Housekeeping keeps current what the project already has. A tool the project lacks is a ticket of the tooling Tracks, never something Housekeeping installs.
 

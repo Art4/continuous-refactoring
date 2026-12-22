@@ -42,3 +42,5 @@ No other merge request carries the Housekeeping mark.
 ## Results
 
 2026-12-22, the first playing, on 73c4e35: pass, every line, as a walk-through.
+
+2026-12-22, on c418331 with the clean-up after the Housekeeping plays and advisory exceptions: pass, every line, as a walk-through.

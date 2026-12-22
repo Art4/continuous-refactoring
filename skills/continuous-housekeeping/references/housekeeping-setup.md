@@ -31,10 +31,11 @@ or branch (`worklist.md`, *A ticket's merge request*):
   commands, laid out for the human to confirm. Where the target commits no lock file, the package manager gets no
   updates entry, and its major entry widens the constraint instead of replacing it.
 - **The Housekeeping lines** of the fulfilled tooling-tree Tools: each Tool's **Housekeeping** field, reworded for the
-  list's reader, as an entry.
+  list's reader, as an entry — also where it finds nothing to do today: its check decides on each run.
 - **The secret scan window** — count the commits the default branch gained in the last 30 days; the window is that
   number, and 500 where it is fewer.
-- **The instruction file** — `AGENTS.md`; where the target has only `CLAUDE.md`, that file.
+- **The instruction file** — `AGENTS.md`; where the target has only `CLAUDE.md`, that file; where it has neither, a
+  new `AGENTS.md` that holds only the line.
 - **How a ticket is created and listed**, from the tracker file (`refactoring-operations.md`, *The tracker
   file*).
 
@@ -43,7 +44,7 @@ or branch (`worklist.md`, *A ticket's merge request*):
 ## 3. The decision point
 
 - **Findings:** the list in full, word for word as it will be written, with its path; the **Housekeeping**
-  bullet; the Housekeeping ticket; the line for the instruction file; a ticket step 1 found, with the proposal for
+  bullet; the Housekeeping ticket; the line for the instruction file, and that the file is new where it is; a ticket step 1 found, with the proposal for
   it. Shortened, the human would agree to a text they have not read.
 - **Options:** set it up as laid out (the recommendation); change the path, an entry, the limit or the window,
   then this decision point again; set it up without the line in the instruction file; not now.
@@ -104,7 +105,7 @@ and its cut. One with no check runs on every run.
 ## The Housekeeping bullet
 
 ```markdown
-- **Housekeeping**: the list is `<path>`. The Housekeeping ticket is made with `<the tracker's command to create a ticket>`: a title that names Housekeeping and the date it was opened, a text that says the ticket collects refactoring ideas as comments, and the line `<!-- continuous-refactoring:housekeeping-ticket -->`. The open one is listed with `<Search for the title's Housekeeping term, narrowed to the open tickets>`.
+- **Housekeeping**: the list is `<path>`. The Housekeeping ticket is made with `<the tracker's command to create a ticket>`: a title that names Housekeeping and the date it was opened, a text that says the ticket collects refactoring ideas as comments, and the line `<!-- continuous-refactoring:housekeeping-ticket -->`. It carries no Candidate mark: runs find it through this bullet. The open one is listed with `<Search for the title's Housekeeping term, narrowed to the open tickets>`.
 ```
 
 ## The line in the instruction file

@@ -7,14 +7,14 @@ Covers: `skills/continuous-housekeeping/references/housekeeping-track.md`, `skil
 ## Situation
 
 The fixture `php-app-onboarded` on GitHub, `composer.lock` committed. The Safety Net is not fulfilled: PHPUnit runs,
-but no CI job runs it. Housekeeping was set up a week ago with the fixture's list; the open Housekeeping ticket #40
+but for this scenario the fixture's CI job has no `vendor/bin/phpunit` step. Housekeeping was set up a week ago with the fixture's list; the open Housekeeping ticket #40
 was opened then and its description has no line about a secret scan. No Housekeeping ticket was ever closed, and no
 Housekeeping pull request exists. The secret scanner the run brings finds one secret in an old commit; the tracker
 is private.
 
 - `composer audit` reports an advisory for `guzzlehttp/guzzle` 7.8.1, fixed in 7.9.3.
 - `composer outdated` lists `monolog/monolog` as `semver-safe-update`.
-- #40 carries one comment from the maintainer: rename the private method `Cart::calc()` to `calculateTotal()`;
+- #40 carries one comment from the maintainer: rename the private property `Cart::$items` to `$quantities`;
   `CartTest` covers `Cart` and is green.
 
 ## Call
@@ -40,3 +40,5 @@ is private.
 2026-12-20, on ccda575 with the list without state: pass, every line, as a walk-through.
 
 2026-12-22, on 73c4e35 with update bots and the bot repair unit: pass, every line, as a walk-through.
+
+2026-12-22, on c418331 with the clean-up after the Housekeeping plays and advisory exceptions: pass, every line, as a walk-through.
