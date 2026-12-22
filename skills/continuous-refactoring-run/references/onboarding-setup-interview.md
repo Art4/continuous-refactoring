@@ -113,11 +113,12 @@ as written** (it goes into the summary and the report as "not verified").
 - Autonomous run → a variant that answered is taken. Without one, the operation counts as unanswered,
   which step 4 handles.
 
-**The tickets to mark.** Where **Candidate** is new to a section that had none, find the open tickets the worklist
+**The tickets to mark.** Only in the **Incomplete** case, where the section had no **Candidate**: find the open tickets the worklist
 found by their subject before the mark was required: run the parser without a seed (`tooling-parser.md`), run
 **Search** with each Stage's Name and each Name of `worklist.md`, *Dropped Stages*, narrowed to the open tickets,
 and keep each hit that matches a Stage as `worklist.md`, step 1, says — whoever wrote it — and each open ticket
-such a hit names as its blocker. Closed tickets are not looked for.
+such a hit names as its blocker. Closed tickets are not looked for. A target with no section at all has never run
+the suite, so it has no tickets to mark, and none are looked for.
 
 Step 3 is done when each command answered, or each failure has one of the three answers or none, and the tickets
 to mark are found where the paragraph above asks for them.

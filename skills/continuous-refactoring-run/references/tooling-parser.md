@@ -82,7 +82,8 @@ backlog.
 The answer is `safety_net_fulfilled`. Within one run a Stage is judged once, and the result is reused.
 Where this run's Safety Net scan accounted for the whole Track, read the answer from that call. Otherwise the
 Track has a trace (`worklist.md`, *A Track's trace*): read the answer from a call with the seed from the
-trace.
+trace. A run that builds no worklist — a Housekeeping run alone — asks for Safety Net's trace as that section says;
+where it has none, Safety Net is unfinished.
 
 ## The seed from the trace
 

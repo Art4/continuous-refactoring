@@ -6,7 +6,8 @@ Covers: `skills/continuous-housekeeping/SKILL.md`, `skills/continuous-housekeepi
 
 ## Situation
 
-The fixture `php-app-onboarded` on GitHub, `composer.lock` committed, CI on pull requests. Every Safety Net and
+The fixture `php-app-onboarded` on GitHub, `composer.lock` committed, `composer.json` requiring
+`phpunit/phpunit` as `^10.5` in place of the fixture's `^11.0`, CI on pull requests. Every Safety Net and
 Guardrails Stage that applies is done. Housekeeping is set up with the fixture's list; the open Housekeeping ticket
 #90 holds no comment, and its description carries the line that the whole Git history was scanned for secrets up to
 an older commit, with the mark `<!-- continuous-refactoring:secret-scan-full -->`. The secret scan finds nothing.

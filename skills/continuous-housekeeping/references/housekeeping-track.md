@@ -80,8 +80,9 @@ into units, in this order:
    merge request*), red, or asks for changes: *A merge request that comes back from review*, below. One closed
    unmerged is rejected, never to repair.
 2. *Bot repair* — per open pull request of an update bot whose checks are red: *Update bots*, below.
-3. *Security* — per package the audit reports with an advisory: one unit, to the lowest version that has every
-   advisory fixed. A fix that needs a new major version is still this unit, not a major one.
+3. *Security* — per package the audit reports with an advisory: one unit, to the newest version the constraint
+   allows, where that has every advisory fixed; the constraint is raised only where it allows no fixed version. A
+   fix that needs a new major version is still this unit, not a major one.
 4. *Updates* — per package manager the list has an updates entry for: one unit holding every package its check
    reports with a patch or minor update. A package with an open ticket on its update to that version stays out.
 5. *Ideas* — the Housekeeping ticket, where a comment on it proposes a change to the code.
@@ -93,7 +94,8 @@ Then take out what is in review or rejected (*The mark*), what an update bot cov
 
 - **Safety Net is unfinished** — read from the parser (`tooling-parser.md`, *Is Safety Net fulfilled?*) → units 2,
   3, 4, 6 and 7 are taken out: without a safety net an update cannot be trusted not to break something. Units 1 and
-  5 stay.
+  5 stay. Where Safety Net has no trace, it is unfinished; the closing report names the Stages not yet known and
+  that a call of `/continuous-refactoring-run` scans them.
 - **The limit is reached** — the open merge requests that carry the mark are as many as the list's **limit**, or
   more → only units 1 and 2 stay. A bot's own pull requests do not count.
 
@@ -104,7 +106,8 @@ One decision point:
 
 - **Findings:** each unit in the order above, with what its check said; what was taken out and why — in review
   with the merge request, rejected with where, covered by a bot, Safety Net unfinished, the limit; open advisories
-  by name; a bot's pull request still open whose replacement was merged.
+  by name; each advisory exception already set (*Advisory exceptions*, below); a bot's pull request still open
+  whose replacement was merged.
 - **Options:** work the first unit (the recommendation); work another the human names; end the run.
 - A call that names an entry or a unit has answered it, whatever the order says; what Safety Net and the limit
   took out stays out.
@@ -120,15 +123,17 @@ out with its reason.
 
 ## 4. Work the unit
 
-Check out the unit's branch per `implement-point.md`, step 2, its subject standing in for the ticket where the unit
-has none. The target's tests are green before the first commit; where they are not, the run hands the unit back
+Check out the unit's branch per `implement-point.md`, step 2. Where the unit has no ticket and the target names
+branches by no convention, the branch is `housekeeping/<kind>-<subject>` from the mark, the subject's characters
+that a branch name cannot hold as `-`: `housekeeping/security-guzzlehttp-guzzle-7.9.3`, `housekeeping/updates-composer`. The target's tests are green before the first commit; where they are not, the run hands the unit back
 (`implement-point.md`, *A red check the branch did not cause*).
 
 - **A bot repair** → make the update the bot's pull request makes, on this branch from the default branch, then
   make the code fit as for a major. The bot's pull request and its branch are never changed, commented on or
   closed: a push to its branch stops the bot from updating it, and one closed unmerged makes the bot skip that
   version.
-- **Security, a major** → update the package with the package manager's own command, then make the code fit:
+- **Security, a major** → update the package with the package manager's own command, the one its Tool's
+  **Housekeeping** field names where it names one, then make the code fit:
   deprecations, changed signatures, a configuration the new version reads differently. Where the target commits
   no lock file, a major widens the constraint (`^6 || ^7`) and keeps the old versions working; the **BC promise**
   holds where one is recorded.
@@ -137,8 +142,9 @@ has none. The target's tests are green before the first commit; where they are n
 - **An upgrade** → do what the entry says, one version.
 - **The ideas** → step 5. Every other unit skips it.
 
-A unit with no clean way through — an advisory without a patched version, an update that cannot be made green — →
-the branch keeps only what is green, and what is left goes to step 6. Nothing is left on the branch → no merge
+A unit that goes through only by keeping or installing a version with an advisory may propose an exception for it
+(*Advisory exceptions*, below). A unit with no clean way through — an advisory without a patched version, an update
+that cannot be made green — → the branch keeps only what is green, and what is left goes to step 6. Nothing is left on the branch → no merge
 request; step 6.
 
 Housekeeping keeps current what the target already has. A tool the target lacks is a ticket of the tooling Tracks,
@@ -177,7 +183,7 @@ take its commits off the branch and class it anew.
 ## 6. Tickets of their own
 
 Collected so far: the ideas classed too big, what a unit left with no clean way through, a package taken out of an
-updates unit, the findings of the secret scan, after a whole-history scan its line (*The whole history*).
+updates unit, the plan of an advisory exception, the findings of the secret scan, after a whole-history scan its line (*The whole history*).
 Nothing collected → step 7. For each, search first as `filing-a-ticket.md`, step 1, does. Then
 one decision point:
 
@@ -201,8 +207,9 @@ for the ideas the comment is posted.
 
 ## 7. Deliver
 
-- **The branch holds commits** → run the checks of `implement-point.md`, step 4, the target's tests and the
-  commands the list names standing in for the plan's `Done when`. Review the commits of the ideas per
+- **The branch holds commits** → run the checks of `implement-point.md`, step 4, the target's tests and the check
+  of the entry the unit comes from standing in for the plan's `Done when`: run again, that check no longer reports
+  what the unit fixed. Review the commits of the ideas per
   `reviewing-a-change.md`, the ideas standing in for the plan. Then follow `opening-a-merge-request.md`, handing in
   the branch, its commits, the checks, and the mark; for the ideas also the Housekeeping ticket, which the branch
   delivers whole, so the merge request closes it. The description says what each package went from and to; for a
@@ -230,6 +237,26 @@ Unit 1: an open merge request carrying the mark is blocked, red, or asks for cha
 3. Make each change in a commit of its own. A comment that asks for more than the unit is weighed as an idea and
    goes to step 6.
 4. Step 7.
+
+## Advisory exceptions
+
+An update or a security fix that goes through only with a version an advisory names — no fixed version that the
+constraint, a dependency or the runtime floor allows — may propose an **advisory exception**: one entry per advisory
+ID, with its reason, in the package manager's own ignore list, which its Tool's **Housekeeping** field names. A
+package manager with no ignore list by ID gets none; a switch that lets every advisory through is never set.
+
+- **The reason** is either a plan that ends the exception — a ticket, or the step that ends it: "until the PHP floor
+  reaches 8.2, #123" —, or why it may stand longer: "the vulnerable code path is not used: …". Where the plan has no
+  ticket yet, step 6 proposes one and the reason names it. Without one of the two, no exception is proposed.
+- **One decision point**, asked of a human in every mode. Findings: the ID, the package and its version, why the unit
+  fails without it, the reason as it will be written. Options: set it, the reason chosen as a plan or as lasting (the
+  recommendation); leave it out. Unanswered or declined → no exception on the branch; what is left goes to step 6.
+- The merge request's description names each exception with its reason.
+
+An exception already set is never removed by the suite on its own, nor a unit of its own: step 3's findings name it
+with its reason and whether a fixed version is now reachable within the constraint and the runtime floor. A human
+may name it as a unit, a *Security* unit that updates the package and removes the exception; that is the
+recommendation only where the reason is a plan whose ticket is closed.
 
 ## Update bots
 

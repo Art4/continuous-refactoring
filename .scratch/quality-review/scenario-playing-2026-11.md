@@ -578,3 +578,18 @@ without PHPUnit; the private tracker's recommendation in step 6; the scanner ima
 security update's command. Named once: whether a run alone reviews a non-ideas unit before its merge request
 (`opening-a-merge-request.md`, step 4, against step 7); the verdict decision point's first two options alike for a
 mergeable verdict.
+
+**Clean-up after the Housekeeping plays** (2026-12-22): the places named three times or more since the last
+clean-up, settled with the maintainer: a target with neither `AGENTS.md` nor `CLAUDE.md` gets a new `AGENTS.md`
+holding only the line (six times); a Housekeeping branch without a ticket and without a convention is
+`housekeeping/<kind>-<subject>` (five); **Status** counts each merge request of the suite in review the run saw,
+worked or not, each ticket filed for a decision, a replaced bot pull request still open and files left to commit,
+never a bot's pull request otherwise (five); a Housekeeping run alone asks for Safety Net's trace, unfinished where
+there is none (three); the tickets to mark only in the **Incomplete** case (three); `Done when` of a unit is the
+tests and its entry's check no longer reporting it (three); the security unit goes to the newest version the
+constraint allows, with `composer update <package> -W` (three; the lowest fixed version only invited a second
+merge request); the Housekeeping ticket carries no **Candidate** mark (three); a known Stage whose evidence went
+gets a new proposal in the re-check (three). Added on the way, the maintainer's rule: an **advisory exception** per
+advisory ID with a plan or a lasting reason, set only by a human, never removed by the suite on its own (new
+scenario r29). Scenario only: r25's `Cart` and CI, r24's PHPUnit constraint. The places named twice or once stay
+here.

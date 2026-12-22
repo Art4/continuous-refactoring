@@ -225,6 +225,14 @@ version". So the suite makes the same update on a branch of its own, makes the c
 its merge request which bot pull request it replaces. The bot's pull request is left as it is, for you
 to close once the replacement is merged.
 
+## Why does the suite never remove an advisory exception by itself?
+
+Because the reason for it may still hold. A project that has not reached a newer PHP version yet may have
+to keep an older package with a known advisory, and that can be the right choice for a while. So every
+exception names its advisory by ID and carries its reason: a plan that ends it, with its ticket, or why
+it may stand longer. Each Housekeeping run names the exceptions and says whether a fixed version can be
+reached now. It recommends the fix only where the plan's ticket is closed, and you decide.
+
 ## Why does the suite mark a ticket ready after the plan, but never set a status when work starts?
 
 Which status a ticket gets when work starts is your workflow, and the suite neither sets nor asks for it. The moment

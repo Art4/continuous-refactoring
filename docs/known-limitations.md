@@ -91,6 +91,14 @@ another way. The closing report names each one still open after its replacement 
 
 **What to do:** close it yourself.
 
+## An advisory exception needs an ignore list by advisory ID
+
+The suite proposes an exception for a single advisory only where the package manager can ignore one advisory by
+its ID, as Composer's `config.audit.ignore` can. Without such a list there is no exception: the update that needs
+the vulnerable version is proposed as a ticket for you to decide about.
+
+**What to do:** decide on the ticket, or add the exception by hand where your tooling allows it.
+
 ## The secret scan's window can miss commits on a very busy project
 
 Each run scans the last commits of the default branch, as many as the list's window says. Where more
