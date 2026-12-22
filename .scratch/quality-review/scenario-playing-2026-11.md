@@ -613,3 +613,15 @@ once, r28: a bot repair's command; no own review of its commits; the bot's other
 once, r27: an on-request Tool fulfilled for the list; Composer's field detail on the list; the line's own commit
 at onboarding; strict Fulfilment checks with no CI job. Named once, r12 B: whether #70 has the whole-history line;
 the strict Stage's gate against reading the tests; a decline left as a comment.
+
+**d20, d3 and r13 on the review that measures again** (2026-12-22, on c93638c; pass, every line; players 58k to
+95k, judges 41k to 45k each). Settled at once: the review after a rework follows the newest verdict (d3); a finding
+seen in the unchanged part is still named (r13). Named once, d20: which commit a figure's "before" is measured on
+after a rework; a reworked description whole or only its changed sentences; whether a coverage rise must raise the
+Ratchet's floor; where the human is asked after two reworks; whether a request-changes comment confirms what is
+fixed. Named once, d3: a red check reaching the review after a rework; the verdict after the second rework; "a
+draft with the human" against the human's hold; the rework count across rounds; the Stops row on runs without a
+new merge request; a run's Status counting its draft under the Driver; replying to a verdict on GitHub; no closing
+lines while the Driver waits. Named once, r13: the second verdict's options collapsing after one rework; the push
+after a rework as a decision point; how a rework takes a change off; "the project's review skill"; Next for a run
+alone's draft with changes asked; Track choice reading every Track's trace.

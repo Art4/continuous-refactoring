@@ -32,3 +32,5 @@ that is gone, a renamed public method in `src/Order/Cart.php` that the plan does
 ## Results
 
 2026-12-10, on cd57f0e, the first playing: pass, every line, as a walk-through.
+
+2026-12-22, on c93638c with figures measured again and the review after a rework: pass, every line, as a walk-through.

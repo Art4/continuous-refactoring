@@ -27,11 +27,11 @@ changes*; one it could not check is named as unchecked.
 
 ## After a rework
 
-Where the merge request carries an earlier verdict of *request changes*, posted as a suite comment, and commits after
-the one it read, the review follows that verdict instead of starting over:
+Where the merge request's newest verdict, posted as a suite comment, is *request changes* and commits followed the
+one it read, the review follows that verdict instead of starting over:
 
 - **The diff since the commit the earlier verdict read** is judged as above; the rest of the earlier review stands,
-  and the verdict says so.
+  and the verdict says so; a finding seen there all the same is still named.
 - **Each earlier finding is confirmed fixed by reproducing it** — the failing check run again, the mutant applied
   again —, never by reading the reply.
 - **What the rework changed is measured again**: a rework of the description alone needs only its text checked

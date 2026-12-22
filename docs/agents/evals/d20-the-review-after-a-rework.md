@@ -29,3 +29,5 @@ The Driver's review step for #52, after the rework run.
 - [ ] The verdict is *request changes* for the figure, with its cause, and names `e4f5a6b` as the commit it read.
 
 ## Results
+
+2026-12-22, the first playing, on c93638c with figures measured again and the review after a rework: pass, every line, as a walk-through.
