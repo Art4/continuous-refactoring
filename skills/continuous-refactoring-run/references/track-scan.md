@@ -89,8 +89,8 @@ proposal — its Name, its Purpose in one line, and what blocks it — unless on
 | is proposed through an Opener | the proposal carries the open question "Set up <Tool>?" — or the fuller one its Tool file's *Opener* names —, the default the suite recommends being to set it up, and the Opener: its line and a link to the comment that wrote it, a `Plan` or an open question |
 
 **A Stage that went missing.** In the Housekeeping re-check, a known Stage that the scan now judges not fulfilled —
-its ticket closed, its evidence gone — is not taken as done: it goes into the seed undecided and becomes a proposal,
-its Name as the title and a text that says what is missing now.
+its ticket closed, its evidence gone — is not taken as done: it goes into the seed undecided and becomes a proposal
+whose text says what is missing now.
 
 **A Tool in place with no ticket.** Where the scan judged Stages of a Tool fulfilled that have no ticket in any
 state and no rejection, nothing on the tracker says they were dealt with, and the Track's scan would be due again on

@@ -31,7 +31,7 @@ or branch (`worklist.md`, *A ticket's merge request*):
   commands, laid out for the human to confirm. Where the target commits no lock file, the package manager gets no
   updates entry, and its major entry widens the constraint instead of replacing it.
 - **The Housekeeping lines** of the fulfilled tooling-tree Tools: each Tool's **Housekeeping** field, reworded for the
-  list's reader, as an entry.
+  list's reader, as an entry — also where it finds nothing to do today: its check decides on each run.
 - **The secret scan window** — count the commits the default branch gained in the last 30 days; the window is that
   number, and 500 where it is fewer.
 - **The instruction file** — `AGENTS.md`; where the target has only `CLAUDE.md`, that file; where it has neither, a

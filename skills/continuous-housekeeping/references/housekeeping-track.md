@@ -124,8 +124,8 @@ out with its reason.
 ## 4. Work the unit
 
 Check out the unit's branch per `implement-point.md`, step 2. Where the unit has no ticket and the target names
-branches by no convention, the branch is `housekeeping/<kind>-<subject>` from the mark, the subject's characters
-that a branch name cannot hold as `-`: `housekeeping/security-guzzlehttp-guzzle-7.9.3`, `housekeeping/updates-composer`. The target's tests are green before the first commit; where they are not, the run hands the unit back
+branches by no convention, the branch is `housekeeping/<kind>-<subject>` from the mark, its spaces and `/` as `-`
+and its `#` dropped: `housekeeping/security-guzzlehttp-guzzle-7.9.3`, `housekeeping/bot-repair-71`. The target's tests are green before the first commit; where they are not, the run hands the unit back
 (`implement-point.md`, *A red check the branch did not cause*).
 
 - **A bot repair** → make the update the bot's pull request makes, on this branch from the default branch, then
