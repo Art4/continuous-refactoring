@@ -43,13 +43,13 @@ pointing to it.
 ## A coverage ticket
 
 A baseline ticket whose list is the classes under 100 %: "Test Coverage: Complete — cover the remaining classes",
-or, measured over the small tests alone, "Test Coverage: Small — a small test for every class"
+or, measured over the run its Stage names (`--group small,adapter,intent-unclear`), "Test Coverage: Small — a small test for every class"
 (`packs/php/code-coverage.md`). It writes tests, which no other baseline ticket does.
 
 1. **The list.** Run the coverage the target's way and read the per-class numbers (PHP: the Clover report); code
    outside a class counts per file. A part a comment on the ticket names as blocked, by a ticket not yet done, is
-   left out. Until every test is sorted by size, the small tests' ticket's part is the sorting, as its Stage
-   says (`packs/php/code-coverage.md`, *Sorting by size*).
+   left out. Until every test is sorted by size, the small tests' ticket's part is the sorting, and then the adapters, as its
+   Stage says (`packs/php/code-coverage.md`, *Sorting by size*, *The adapters*).
 2. **The newest plan** stands while its class is still under 100 % and not blocked.
 3. **The part.** The most to gain where code changes: per class, how often its file comes up in the last 300
    commits of `git log --name-only`, times its uncovered lines; the highest first, so a class with a few lines left

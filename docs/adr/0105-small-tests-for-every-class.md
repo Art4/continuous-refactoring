@@ -1,5 +1,8 @@
 # Small tests for every class: size by resources, scope by folder
 
+> Amended by [ADR-0107](0107-the-small-tests-ticket-tags-the-adapters-second.md): after the sorting, a second part gives
+> the adapters their group, and the ticket's list names the run of the fulfilment check.
+
 > Amends [ADR-0090](0090-coverage-metadata-stages.md): the strict metadata Stage sets a test's size by what it uses,
 > not by its folder.
 

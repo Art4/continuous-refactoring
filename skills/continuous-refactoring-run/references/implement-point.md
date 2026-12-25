@@ -23,7 +23,7 @@ Check the working tree first (`../SKILL.md`, *A clean working tree*). Then the f
 | --- | --- |
 | the ticket came with its merge request | that merge request's branch, checked out and up to date; the review's comments are triaged (*The review's comments*, below), and what is to be fixed becomes findings for step 3 |
 | a branch for this ticket — named in one of its comments, or carrying its reference — holds commits the default branch lacks, and no merge request ever came from it | that branch; read its commits before adding to them |
-| neither | a new one from the default branch's current tip, named by the target's convention, else `refactor/<ticket reference>-<subject in two or three words>`; for a baseline ticket, or a plan cut into parts, the subject is the part's name, for a coverage ticket its class's (`refactor/80-checkout`), for its sorting part `sort-by-size` |
+| neither | a new one from the default branch's current tip, named by the target's convention, else `refactor/<ticket reference>-<subject in two or three words>`; for a baseline ticket, or a plan cut into parts, the subject is the part's name, for a coverage ticket its class's (`refactor/80-checkout`), for its sorting part `sort-by-size`, for its adapters `adapters` |
 
 A branch from the first two rows that is blocked (`updating-the-base.md`, *A blocked merge request*) is first
 brought onto the default branch per that reference, steps 2 to 5.
@@ -58,7 +58,7 @@ merge request is its own matter. Then go to step 4.
   tests, marked as such (PHP: `packs/php/phpunit.md`, *Test layout*), seen to pass on the code as it stands, and committed; where the target has mutation testing, it judges them next (PHP:
   `packs/php/code-coverage.md`, *`test-coverage-complete`*). The small tests' ticket writes small tests of what the
   code should do instead (*`test-coverage-small`*); its sorting part writes no test, only the sizes, the CI job and
-  the README line. A characterization test is never bent to what the code should
+  the README line, and its adapters part only the group `adapter` and the extraction tickets. A characterization test is never bent to what the code should
   do: where the code looks wrong, the test holds what it does, and the bug is filed for the human
   (`filing-a-ticket.md`, *A bug found on the way*). No pin and no one fact.
 - **A baseline ticket** (any other) → no new test is written: the existing suite is what notices a behaviour change; repairs as for a tooling ticket. By its list:

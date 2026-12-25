@@ -372,7 +372,7 @@ annotations.
 At 100 % every class is run by some test, but not every class has a test that says what it should do. A class
 reached only by a large test is checked from far away, and a failure there points at it only vaguely. A class reached
 only by the characterization tests the suite wrote is held to what it does today, its bugs included. So after full
-coverage the suite measures the coverage of the small tests alone (one process, no database, network or files) and
+coverage the suite measures the coverage of the small tests (one process, no database, network or files), together with the tests marked `adapter` or `intent-unclear`, and
 works the classes that fall short, one per merge request.
 
 Size is what a test uses, not where it lives: a test in `tests/Integration/` can be small. The first merge request
@@ -381,7 +381,7 @@ database or network; in doubt a test is medium. Your own tests count as tests of
 replaces a characterization test only where the intent is written down somewhere: in docs, a ticket, an interface, or
 a name that allows one reading. Where it is not, the merge request asks you and marks the tests `intent-unclear`.
 The test of an adapter, a repository or a controller say, where a small test would only check test doubles, stays
-medium or large with the group `adapter`.
+medium or large with the group `adapter`; the second merge request sets these groups, before any class is worked.
 
 ## Why do PHPStan Levels 4 and 5 wait for Rector?
 

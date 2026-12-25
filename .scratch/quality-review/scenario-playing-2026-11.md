@@ -632,3 +632,14 @@ nothing is checked out; the Status names the branch, since the Log is set only b
 the broken message stands in for step 5's Status line; ending a timer when no wake-up was ever set; the way instead
 of another forbidding `AGENTS.md` rule, which the Driver must find itself; whether the review subagent's prompt
 carries the `AGENTS.md` rules; a dirty tree the run reported itself as files left to commit, broken or waiting.
+
+**r21 B and C on the small tests' run and the adapters part** (2026-12-25, on 0ec3360; pass, every line, both
+variants; player 123k, judge 54k). Named once, r21 C, on the new text: when the comment naming the run is posted
+and under which decision point; whether the adapters part tags every adapter (`PaymentGatewayTest`) or only those
+on the list; mutation testing in a part that writes no test; filing the extraction ticket during implement without
+a decision point of its own. Named once, r21 B: a part that empties the list, whole or part for the closing
+reference; where the intent question goes; *waiting* on an open intent question against "the part goes on"; a new
+test class beside a class-level `characterization` test; no line totals for the overall figure before. Named once,
+on the scenario: `tests/README.md` "nothing on sizes" after the sorting merged; "No BC promise" against a tracker file
+with no BC promise bullet; PHP 8.3 against `^8.2`; the Guardrails trace due through "only workable tickets
+delivered a part".
