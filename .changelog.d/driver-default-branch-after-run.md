@@ -1,0 +1,1 @@
+After each run the Driver checks that the default branch is checked out as well as that the working tree is clean. A run that left another branch checked out on a clean tree is set right: the Driver checks out the default branch again and names the branch in its status. A rule the Driver hands a subagent that forbids something now also names the way to take instead.

@@ -40,7 +40,9 @@ subagents of its own, and a subagent cannot start any.
    No `## Refactoring operations` section, or one lacking **Search**, **Done**, **Merge requests** or **Candidate** → the onboarding
    asks a human, and a subagent can ask nobody: invoke `continuous-refactoring-run` here, in this session. The Driver
    stops when that run ends, and the human commits and calls again.
-3. Read `AGENTS.md`. Its rules win over the environment's defaults, and every subagent's prompt carries them.
+3. Read `AGENTS.md`. Its rules win over the environment's defaults, and every subagent's prompt carries them. A rule
+   in a prompt that forbids something also names the way to take instead: "set unfinished work aside as a commit
+   on your own branch", not only "never stash".
 4. Read *Stops*: the open merge requests may already be over the limit, or the working tree not clean.
 
 ## A round
@@ -58,7 +60,10 @@ subagents of its own, and a subagent cannot start any.
 
    A run's Next line is a report for the human, not an instruction to the Driver. The call names a ticket only
    for a base update or a rework of its merge request, for its next part, for a question the human has answered, or
-   at the human's wish; a ticket that waits or is blocked is never named. The working tree is checked after each run. No merge request
+   at the human's wish; a ticket that waits or is blocked is never named. After each run the Driver checks the working tree and the branch
+   checked out (`git branch --show-current`). A tree that is not clean → **broken** at once (*Stops*), nothing checked
+   out. Another branch on a clean tree → check out the default branch, and the round's Status names the branch the
+   run left. No merge request
    or handed-over branch came of it → step 5.
 3. **Review.** In a second subagent, per `../continuous-refactoring-run/references/reviewing-a-merge-request.md`:
    it returns only a **verdict** with its reasons — mergeable, request changes, ask the human, or waiting.
