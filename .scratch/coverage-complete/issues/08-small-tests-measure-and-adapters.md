@@ -1,7 +1,7 @@
 # Test Coverage: Small: the ticket and the parts measure --group small, the Stage is fulfilled with small,adapter,intent-unclear
 
 Type: task
-Status: claimed
+Status: done
 Source: GitHub issue #351, https://github.com/Art4/continuous-refactoring/issues/351 (opened 2026-12-22)
 
 ## Issue
@@ -40,3 +40,13 @@ In one target the coverage ticket "Test Coverage: Small: a small test for every 
 - Q7: a short ADR amending ADR-0105.
 - Q8: r21 covers it: variant C becomes the adapters part (with the ticket's narrower wording and the figures),
   variant B starts after the sorting and the adapters.
+
+## Resolution
+
+PR on branch `coverage-small-measure-and-adapters`, recorded in ADR-0107 (amends ADR-0105).
+`packs/php/code-coverage.md`: the ticket and its list name the run `--group small,adapter,intent-unclear`; a part
+gives that figure before and after and the classes left; a ticket naming another run gets one comment; a new
+*The adapters* part after the sorting. `planning-a-baseline-ticket.md` drops "measured over the small tests alone";
+`implement-point.md` names the branch `adapters` and what the part writes. Tracks playbook, FAQ, changelog. Differs
+from the issue's proposal in one point: no secondary figure for `--group small` alone. r21 variant C reworked into the
+adapters part and B moved after it; played on 0ec3360: pass, B and C.

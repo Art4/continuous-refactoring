@@ -78,3 +78,5 @@ and B, as a walk-through. Variant C on 7779a4a: pass, every line, as a walk-thro
 2026-12-19, on decd51f with Size and scope pointing to the glossary: variant A pass, every line, as a walk-through.
 
 2026-12-19, on 2c9e7f8 with the clean-up of the December plays: variant A pass, every line, as a walk-through.
+
+2026-12-25, on 0ec3360 with the run of the fulfilment check named and the adapters as the second part: pass, every line, variants B and C, as a walk-through.
