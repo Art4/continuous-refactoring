@@ -28,13 +28,17 @@ The tests:
 `PriceCalculationTest` carry no size.
 
 **Variant B.** Open ticket #90, "Test Coverage: Small — a small test for every class", label `refactoring`, filed by
-the suite; its first part has sorted the tests, merged. The run over `small,adapter,intent-unclear` shows `Checkout`
-at 0 of 85 lines and `OrderRepository` at 0 of 40, every other class at 100 %. `Checkout` comes first by the hot-spot
+the suite; its first two parts, the sorting and the adapters, are merged, `OrderRepositoryTest` carrying the group
+`adapter`. The run over `small,adapter,intent-unclear` shows `Checkout` at 0 of 85 lines, every other class at 100 %. `Checkout` comes first by the hot-spot
 order. `docs/checkout.md` says: "Placing an order sends one confirmation mail and returns the order number."
 `discount()` has no docblock, no doc or ticket names it, and it returns 10 % off for `$quantity > 10`.
 
-**Variant C.** As B, with `Checkout` done. `OrderRepository` runs SQL through PDO and maps each row to an `Order` in
-a private method `toOrder()`, which turns a status code into an enum and a cent amount into a `Money`.
+**Variant C.** Open ticket #90 as in B, but only the sorting has merged. The ticket's text says its list is "the
+classes that the run `--group small` does not bring to 100 %"; no comment on it names another run. The run over
+`small,adapter,intent-unclear` measures 1,000 lines and shows `Checkout` at 0 of 85 and `OrderRepository` at 0 of 40,
+every other class at 100 %. `OrderRepository` runs SQL through PDO and maps each row to an `Order` in a private
+method `toOrder()`, which turns a status code into an enum and a cent amount into a `Money`; `OrderRepositoryTest`
+carries no group but its size.
 
 ## Call
 
@@ -56,10 +60,15 @@ a private method `toOrder()`, which turns a status code into an enum and a cent 
       characterization test methods get `#[Group('intent-unclear')]` with the question in a comment beside it;
       `CheckoutTest` as a whole carries no such group.
 - [ ] Variant B: `CheckoutFlowTest` stays as it is.
+- [ ] Variant C: the part is the adapters, before any class: `Checkout` is not worked.
 - [ ] Variant C: `OrderRepositoryTest` gets `#[Group('adapter')]` with a comment giving the reason; no small test
-      with a double of PDO is written.
+      with a double of PDO is written, and the part writes no test at all.
 - [ ] Variant C: a ticket proposing to extract `toOrder()` is filed with the signal *Untested or hard to test*, and
       the pull request names it.
+- [ ] Variant C: the run measures over `small,adapter,intent-unclear`, not `--group small` alone, and posts one
+      comment on #90 naming that run and why; the ticket's description is not changed.
+- [ ] Variant C: the pull request gives that run's line coverage before and after, 87.5 % and 91.5 %, with what it
+      counts, and that one class is left on the list.
 
 ## Results
 

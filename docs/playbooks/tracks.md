@@ -108,9 +108,8 @@ and Investigation works those tickets. A merged one frees its class again.
 
 Once every class is under test, one more ticket follows, "Test Coverage: Small — a small test for every class". Its
 first merge request gives every test a size by what it uses: small, one process with no I/O; medium, one machine;
-large, beyond. Then it works the classes the small tests alone do not reach, one each, with small tests of what the
-class should do where that is written down, and a question to you where it is not. The test of an adapter, where a
-small test would only check doubles, stays as it is with the group `adapter`.
+large, beyond. Its second gives the test of each adapter the group `adapter`, where a small test would only check doubles. Then it works the classes that the small tests, together with those of adapters and of open intent, do not reach, one each, with small tests of what the
+class should do where that is written down, and a question to you where it is not.
 
 ## Investigation without tickets
 
