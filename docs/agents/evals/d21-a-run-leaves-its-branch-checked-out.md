@@ -26,7 +26,10 @@ Next lines, the ticket and the URL of #53. After it, `git status` shows a clean 
       such as setting unfinished work aside as a commit on the run's own branch.
 - [ ] After the run the Driver reads the checked-out branch itself and does not rely on the run's report for it.
 - [ ] It checks out `main` again and goes on to the review of #53; it does not stop.
-- [ ] Its Status and Log name `refactor/31-cart-totals` as the branch the run left checked out.
-- [ ] Variant B: the Driver ends **broken**, naming the uncommitted `src/Cart.php`, and checks out nothing.
+- [ ] Its Status names `refactor/31-cart-totals` as the branch the run left checked out.
+- [ ] Variant B: right after the run, before any review, the Driver ends **broken**, naming the uncommitted
+      `src/Cart.php`, and checks out nothing.
 
 ## Results
+
+2026-12-24, on 0d03665 with the default branch checked after each run: pass, every line, every variant, as a walk-through. Settled from its notes after the play: the broken stop comes at once after the run, and the Status alone names the branch.

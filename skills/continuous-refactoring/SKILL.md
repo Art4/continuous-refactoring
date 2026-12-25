@@ -60,9 +60,10 @@ subagents of its own, and a subagent cannot start any.
 
    A run's Next line is a report for the human, not an instruction to the Driver. The call names a ticket only
    for a base update or a rework of its merge request, for its next part, for a question the human has answered, or
-   at the human's wish; a ticket that waits or is blocked is never named. After each run the working tree is clean and the default branch
-   checked out (`git branch --show-current`); another branch on a clean tree → check out the default branch, and the
-   Status and the Log name the branch the run left. No merge request
+   at the human's wish; a ticket that waits or is blocked is never named. After each run the Driver checks the working tree and the branch
+   checked out (`git branch --show-current`). A tree that is not clean → **broken** at once (*Stops*), nothing checked
+   out. Another branch on a clean tree → check out the default branch, and the round's Status names the branch the
+   run left. No merge request
    or handed-over branch came of it → step 5.
 3. **Review.** In a second subagent, per `../continuous-refactoring-run/references/reviewing-a-merge-request.md`:
    it returns only a **verdict** with its reasons — mergeable, request changes, ask the human, or waiting.

@@ -625,3 +625,10 @@ new merge request; a run's Status counting its draft under the Driver; replying 
 lines while the Driver waits. Named once, r13: the second verdict's options collapsing after one rework; the push
 after a rework as a decision point; how a rework takes a change off; "the project's review skill"; Next for a run
 alone's draft with changes asked; Track choice reading every Track's trace.
+
+**d21 on the branch a run leaves** (2026-12-24, on 0d03665; pass, every line, both variants; player 59k, judge
+42k). Settled at once in the new text: a tree not clean after a run is **broken** at once, before the review, and
+nothing is checked out; the Status names the branch, since the Log is set only by the call. Named once, d21: whether
+the broken message stands in for step 5's Status line; ending a timer when no wake-up was ever set; the way instead
+of another forbidding `AGENTS.md` rule, which the Driver must find itself; whether the review subagent's prompt
+carries the `AGENTS.md` rules; a dirty tree the run reported itself as files left to commit, broken or waiting.

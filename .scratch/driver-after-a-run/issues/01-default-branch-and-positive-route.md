@@ -1,7 +1,7 @@
 # Driver: after a run, check that the default branch is checked out; give the positive route where a prompt forbids a command
 
 Type: task
-Status: claimed
+Status: done
 Source: GitHub issue #349, https://github.com/Art4/continuous-refactoring/issues/349 (opened 2026-12-22)
 
 ## Issue
@@ -29,3 +29,12 @@ Two things the Driver's check after a run does not cover, seen in one target:
 - Q3: one sentence in the Driver's step 3: a rule the Driver hands a subagent that forbids something also names the
   way to take instead, for a rule of its own and for one from `AGENTS.md`. No proposal for the target's
   `AGENTS.md`: a single case.
+
+## Resolution
+
+PR on branch `driver-default-branch-after-run`. `skills/continuous-refactoring/SKILL.md`: preparation step 3 adds
+the way instead to a forbidding rule in a prompt; round step 2 checks the tree and the branch after each run — a tree
+not clean is **broken** at once, another branch on a clean tree is checked out back to the default branch and named in
+the round's Status. Driver playbook and changelog fragment. New scenario d21, played on 0d03665: pass, both variants;
+from its notes the new text says that the broken stop comes at once, and that the Status names the branch (the Log is
+optional).
