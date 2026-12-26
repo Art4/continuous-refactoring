@@ -643,3 +643,16 @@ test class beside a class-level `characterization` test; no line totals for the 
 on the scenario: `tests/README.md` "nothing on sizes" after the sorting merged; "No BC promise" against a tracker file
 with no BC promise bullet; PHP 8.3 against `^8.2`; the Guardrails trace due through "only workable tickets
 delivered a part".
+
+**r30 A and B, r8 A on PHPStan analysing the tests** (2026-12-26, on 5c64790; pass, every line; players 132k and
+129k, judges 55k and 50k). Settled at once: `phpstan-level-0`'s example config lists `tests` beside `src`, as the
+sentence after it says (r30). Named once, r30: a level-0 adoption with a non-empty baseline, shrink ticket or level
+1; which pieces of a coverage ticket's blocked part carry over to a blocked test directory (signal, no plan, the
+directory's other findings); "fewest findings first" skipping a blocked directory; the filing options of a proposal
+without a Stage offering to decline a Stage; the commit order and green commits of a test-directory part; absolute
+paths in the temporary counting config; Guardrails' trace when Safety Net decides the Track; a Candidate filed
+during design in the Status; PHP 8.3 against `^8.2`. Named once, r8 A: a Stage fulfilled without a ticket filed "in
+place" when a new Stage enters the trace; the trace's seed not knowing the new Stage, so level 6 waits and level 7
+lies beyond the horizon until the scan judges it; an empty PHPMD rollout ticket filed before the count; Housekeeping
+checks at Track choice when an earlier Track has work; the own pull request just made ready in the Status; Infection
+placed behind the floor in *Later*.

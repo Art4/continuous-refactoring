@@ -704,7 +704,7 @@ class HorizonTests(unittest.TestCase):
         repo_tmp, repo = make_repo()
         with repo_tmp:
             out = tp.compute(repo, model, {
-                "fulfilled": sorted(set(safety_net) | set(levels)), "rejected": {}, "packs": ["generic", "php"],
+                "fulfilled": sorted(set(safety_net) | set(levels) | {"phpstan-tests"}), "rejected": {}, "packs": ["generic", "php"],
                 "not_applicable": [], "requested": [], "runtime": {"php": "8.2"},
             })
         beyond = {b["node"]: b for b in out["tracks"]["Guardrails"]["beyond_horizon"]}
@@ -882,7 +882,7 @@ class SuiteDataTests(unittest.TestCase):
     def test_the_tracks_hold_the_stages_a_ticket_is_filed_for(self):
         out = self.compute({})
         self.assertEqual(len(out["tracks"]["Safety Net"]["nodes"]), 19)
-        self.assertEqual(len(out["tracks"]["Guardrails"]["nodes"]), 30)
+        self.assertEqual(len(out["tracks"]["Guardrails"]["nodes"]), 31)
         listed = {n["node"] for t in out["tracks"].values() for n in t["nodes"]}
         self.assertNotIn("psalm", listed)
 
@@ -1027,6 +1027,9 @@ class SuiteDataTests(unittest.TestCase):
         stages = self.model["stages"]
         self.assertEqual(stages["phpstan-phpunit"]["requires"], ["phpstan-level-0", "phpunit"])
         self.assertEqual(stages["phpstan-level-1"]["waits_for"], ["phpstan-phpunit"])
+        self.assertEqual(stages["phpstan-tests"]["track"], "Guardrails")
+        self.assertEqual(stages["phpstan-tests"]["requires"], ["phpstan-phpunit"])
+        self.assertEqual(stages["phpstan-level-6"]["waits_for"], ["phpstan-tests"])
         base = ["composer", "php-cs-fixer-adoption", "phpstan-level-0"]
         out = self.compute({"fulfilled": base})
         reasons = {w["node"]: w["reason"] for w in out["tracks"]["Safety Net"]["withheld"]}

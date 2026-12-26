@@ -4,7 +4,7 @@
 
 Every decision with the status its banner gives. *Superseded*: nothing of it holds; *superseded in part*: some of it holds, the banner says what; *amended*: it holds with the changes the later ADRs make; *in force*: unchanged.
 
-Superseded: 34 · Superseded in part: 23 · Amended: 24 · In force: 26
+Superseded: 34 · Superseded in part: 23 · Amended: 25 · In force: 26
 
 | ADR | Decision | Status | Changed by | Changes |
 | --- | --- | --- | --- | --- |
@@ -110,8 +110,9 @@ Superseded: 34 · Superseded in part: 23 · Amended: 24 · In force: 26
 | [0100](0100-the-suite-raises-test-coverage-to-100-percent.md) | The suite raises test coverage to 100 % | amended | [0101](0101-infection-helps-reach-full-coverage.md), [0104](0104-the-coverage-stages-take-the-test-coverage-prefix.md), [0105](0105-small-tests-for-every-class.md) | [0099](0099-every-ticket-of-the-suite-carries-the-candidate-mark.md) |
 | [0101](0101-infection-helps-reach-full-coverage.md) | Infection helps reach full coverage; its minimum score is on request | in force |  | [0086](0086-tools-on-request.md), [0100](0100-the-suite-raises-test-coverage-to-100-percent.md) |
 | [0102](0102-a-strict-phpunit-configuration-in-three-stages.md) | A strict PHPUnit configuration in three Stages | in force |  | [0044](0044-coverage-floor-node.md), [0090](0090-coverage-metadata-stages.md) |
-| [0103](0103-phpstan-extensions-take-no-baseline.md) | PHPStan's PHPUnit extension and strict rules, taken in without a baseline | in force |  | [0084](0084-phpstan-levels-wait-for-rector-and-the-phpunit-set-is-guardrails.md) |
+| [0103](0103-phpstan-extensions-take-no-baseline.md) | PHPStan's PHPUnit extension and strict rules, taken in without a baseline | amended | [0108](0108-phpstan-analyses-the-tests.md) | [0084](0084-phpstan-levels-wait-for-rector-and-the-phpunit-set-is-guardrails.md) |
 | [0104](0104-the-coverage-stages-take-the-test-coverage-prefix.md) | The coverage Stages' slugs take the prefix `test-coverage-`; the Tool is `code-coverage` | in force |  | [0044](0044-coverage-floor-node.md), [0090](0090-coverage-metadata-stages.md), [0100](0100-the-suite-raises-test-coverage-to-100-percent.md) |
 | [0105](0105-small-tests-for-every-class.md) | Small tests for every class: size by resources, scope by folder | amended | [0107](0107-the-small-tests-ticket-tags-the-adapters-second.md) | [0090](0090-coverage-metadata-stages.md), [0100](0100-the-suite-raises-test-coverage-to-100-percent.md) |
 | [0106](0106-housekeeping-is-an-ideas-ticket-and-a-list-without-state.md) | Housekeeping is an ideas ticket and a list without state | in force |  | [0076](0076-standing-housekeeping-ticket-from-a-template.md), [0089](0089-secret-detection-on-request.md) |
 | [0107](0107-the-small-tests-ticket-tags-the-adapters-second.md) | The small tests' ticket tags the adapters second, and names the run it measures | in force |  | [0105](0105-small-tests-for-every-class.md) |
+| [0108](0108-phpstan-analyses-the-tests.md) | PHPStan analyses the tests, at the level of the code | in force |  | [0103](0103-phpstan-extensions-take-no-baseline.md) |
