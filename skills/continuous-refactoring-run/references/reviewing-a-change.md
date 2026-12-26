@@ -78,4 +78,5 @@ tests — can be noted or dismissed.
 The review returns all three lists. The notes go to the merge request; the dismissals, each with its
 reason, are in the closing report and nowhere else, so that whoever called the run can overrule one.
 
-The review is done when every slice of the plan and every changed file was looked at on both axes.
+The review is done when every slice of the plan and every changed file was looked at on both axes. A small diff,
+one configuration line or tool output alone, is reviewed all the same: the review is short, not skipped.
