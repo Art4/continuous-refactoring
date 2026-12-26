@@ -669,3 +669,10 @@ p3: the Housekeeping ticket on Local Markdown inside the Candidate folder; its l
 repository with workflows but no remote; PHP CS Fixer's Housekeeping line without a preset; which Stage fulfils a
 Tool for its Housekeeping line; the secret scan's window with no commit; "files left to commit" counted once or per
 file; a tree already dirty before the interview; Local Markdown listed last against the recommendation first.
+
+**r21 A on the run returning to the default branch** (2026-12-26, on a3992b1; pass, every line; player 129k, judge
+53k). Named once, r21 A: the coverage ticket's figure before the sorting, when the Stage's run selects no test;
+whether the sorting part, with no class, gives the figures before and after; how the CI job takes the network away
+and how to check it locally; when the sorting is cut by folder; which sizes "needed a reason"; when the README line
+is due where `#[Medium]` and `#[Large]` stood before; an on-request Stage in the "Available on request" line; PHP 8.3
+against `^8.2`; "No BC promise" as a `none` bullet or none; how the declined strict Stage was recorded.
