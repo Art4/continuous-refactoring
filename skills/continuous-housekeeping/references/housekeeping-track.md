@@ -100,6 +100,9 @@ Then take out what is in review or rejected (*The mark*), what an update bot cov
 - **The limit is reached** — the open merge requests that carry the mark are as many as the list's **limit**, or
   more → only units 1 and 2 stay. A bot's own pull requests do not count.
 
+An older list's `Secret scan window` line and security cut "one merge request per package" are not read, and no
+change is proposed for them.
+
 Entries of the list that open no merge request — the re-check of the tooling Tracks, a check a human added —
 run here only where no unit is left: *Entries without a merge request*, below.
 
@@ -142,8 +145,8 @@ and its `#` dropped: `housekeeping/security-composer`, `housekeeping/bot-repair-
 - **An upgrade** → do what the entry says, one version.
 - **The ideas** → step 5. Every other unit skips it.
 
-In a security or an updates unit, the tests go red → find the package that breaks them, take it out of the unit,
-and carry it to step 6 with what broke; go on with the rest. The description names each security fix that needed
+In a security or an updates unit, the tests go red → take the package that breaks them out of the unit, to step 6
+with what broke; go on with the rest. The description names each security fix that needed
 a new major version.
 
 A unit that goes through only by keeping or installing a version with an advisory may propose an exception for it
@@ -322,7 +325,7 @@ the Packs gained, and the tickets filed for them.
    found is the scanner's rule. The secret's value is written nowhere: no ticket, comment, commit or report.
    Where people outside the project can read the tracker, the recommendation in step 6 is to file nothing and to
    report the places in this conversation alone.
-4. **Result** — the closing report says from which commit to which the scan reached, and how many findings it had.
+4. **Result** — the closing report names the commits scanned, from and to, and how many findings it had.
 
 ### The whole history
 
