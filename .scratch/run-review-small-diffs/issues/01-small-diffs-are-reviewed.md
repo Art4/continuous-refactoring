@@ -1,7 +1,7 @@
 # A run reviews a small diff all the same
 
 Type: task
-Status: ready-for-agent
+Status: done
 
 Source: https://github.com/Art4/continuous-refactoring/issues/286
 
@@ -25,3 +25,8 @@ config line, and what does its report say?
 - Q6: no scenario played or added: the wording moves no behaviour the text did not already require, and the miss came
   from a long session that a blind play does not reproduce.
 - Q7: a changelog fragment, no ADR.
+
+## Resolution
+
+PR #360: one sentence after the "done when" sentence of `reviewing-a-change.md` says a small diff is reviewed all
+the same, the review short, not skipped. A changelog fragment; no scenario played, for the reason under Q6.
