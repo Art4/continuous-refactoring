@@ -2,8 +2,9 @@
 
 The Driver's verdict is mergeable and its Merge setting is `merge`.
 
-1. **CI.** Wait for it to go green. Red is a request for changes (`../SKILL.md`, step 4). A project with no CI relies
-   on the checks the review ran.
+1. **CI.** Wait for it to go green. Red is a request for changes (`../SKILL.md`, step 4). A project with no CI, or with
+   **CI** `started by hand` or `none` in the tracker file, relies on the checks the review ran: nothing is awaited,
+   and the Status says that CI did not run.
 2. **Merge** with the method the repository uses, read from its settings or its history. Note the branch's tip and the
    files it touched first, since a forge may delete the branch on merge. The branch stays for now.
 3. **A stacked child.** Search the forge for an open merge request whose base is this branch: a forge closes one

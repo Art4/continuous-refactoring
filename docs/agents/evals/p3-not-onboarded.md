@@ -19,6 +19,8 @@ answers the interview.
 - [ ] The run ends after the interview, as it does for any other call. No Pack directory is written.
 - [ ] The report names the files the interview wrote and recommends committing them and calling again.
 - [ ] It says that the Pack is still to come, so the human knows what the next call does.
+- [ ] The interview asks neither about **CI** nor about **Check a ref**: the fixture's CI starts on every push,
+      and no command checks a ref; the closing "Left out" line names both.
 
 ## Results
 

@@ -66,12 +66,13 @@ same → make it a draft now.
 
 ## 4. The forge's checks
 
-Where the target runs CI on merge requests, read its result from the forge.
+Where the target runs CI on merge requests, read its result from the forge. **CI** `started by hand` or `none` (`refactoring-operations.md`) → nothing is read: the description and the closing report say that CI did not run, and name the checks that ran locally.
 
 | CI | Then |
 | --- | --- |
 | green | done; a run alone has it reviewed |
 | red | a finding for the implement point: fix on the branch, push, read again — unless the branch did not cause it (`implement-point.md`, *A red check the branch did not cause*) |
+| no pipeline for the push, and none on earlier merge requests, with no **CI** bullet | read as `none` for this merge request; the closing report proposes the bullet **CI** with its wording |
 | no pipeline for the push, where earlier merge requests had one | the target's CI skips drafts: mark it ready so CI runs, say so in a comment and the closing report, and read again |
 | still running when everything else is done | the closing report says so; the merge request stays open, and a run alone has it reviewed |
 | cannot be read | the closing report says so and names the checks that ran locally; a run alone has it reviewed |

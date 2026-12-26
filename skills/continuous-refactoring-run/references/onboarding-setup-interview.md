@@ -92,6 +92,13 @@ from the tracker's template where there is one, and asked otherwise.
   **Priority**;
 - an `.out-of-scope/` folder → proposed as **Rejected**, in place of the template's bullet.
 
+**How does CI run, and how is a ref checked?** Asked only on a hint in the repository, and only about it:
+
+- a CI configuration whose merge-request jobs start only by hand (GitHub: `workflow_dispatch` alone; GitLab:
+  `when: manual`), or an instruction file saying agents never start it → **CI**, recommended `started by hand`;
+- a command that takes a ref and runs the project's checks in isolation — a script, a make target, a Composer
+  script → **Check a ref**, recommended that command.
+
 Recommendation: take what is in use. A mark Explore did not find is left out without a question, and so is
 **Housekeeping**, which step 5 proposes on its own. **Ready after plan** and **Tooling Pack** are never asked about either; the closing "Left out" line names it, and a human who keeps a Pack of their own adds the bullet.
 

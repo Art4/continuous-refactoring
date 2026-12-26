@@ -16,8 +16,11 @@ Without a forge the branch stands in: the review is handed its name, reads its t
 and returns it with the verdict. Nothing is pushed or posted.
 
 It uses the project's review skill where there is one; otherwise it judges as an engaged human reviewer: in scope
-of its ticket, behaviour kept, checks green (run them where there is no CI), the description says why the change is
-safe. It names every finding it has at once. CI still running or not readable → it judges by the checks that ran
+of its ticket, behaviour kept, checks green (run them where there is no CI, or where **CI** is `started by hand`), the description says why the change is
+safe. **Check a ref** in the tracker file → the checks run with it, on the merge request's tip, and its summary is
+what ran locally. Without it, the review builds what the checks need beside the working tree — a worktree, the
+services — and takes it down again: the worktree removed, what it started stopped, its copies deleted, the branch
+checked out in the working tree as it found it. What it could not take down, its verdict names. It names every finding it has at once. CI still running or not readable → it judges by the checks that ran
 locally and names CI as unread.
 
 **Figures and tool behaviour are measured again.** Each figure the description or a suite comment rests on — a count,
