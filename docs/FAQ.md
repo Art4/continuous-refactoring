@@ -212,9 +212,10 @@ ticket that is always open.
 ## Why one merge request per update?
 
 A merge request that updates every package together with a major upgrade is hard to review and hard
-to revert. A security fix should not wait for the rest. So a security fix is one merge request per
-package, a major upgrade one per package and version, and only the patch and minor updates go
-together — a package that breaks them leaves the bundle. A limit, 3 unless you change it, keeps the
+to revert. A security fix should not wait for the rest. So the security fixes are one merge request
+per package manager, the patch and minor updates another, and a major upgrade one per package and
+version; a package that breaks a bundle leaves it. One merge request per security fix proved too
+many: several advisories at once kept the updates and the ideas waiting for as many runs. A limit, 3 unless you change it, keeps the
 open ones few.
 
 ## Why does the suite open its own merge request instead of fixing the bot's pull request?

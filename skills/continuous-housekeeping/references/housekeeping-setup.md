@@ -32,21 +32,19 @@ or branch (`worklist.md`, *A ticket's merge request*):
   updates entry, and its major entry widens the constraint instead of replacing it.
 - **The Housekeeping lines** of the fulfilled tooling-tree Tools: each Tool's **Housekeeping** field, reworded for the
   list's reader, as an entry — also where it finds nothing to do today: its check decides on each run.
-- **The secret scan window** — count the commits the default branch gained in the last 30 days; the window is that
-  number, and 500 where it is fewer.
 - **The instruction file** — `AGENTS.md`; where the target has only `CLAUDE.md`, that file; where it has neither, a
   new `AGENTS.md` that holds only the line.
 - **How a ticket is created and listed**, from the tracker file (`refactoring-operations.md`, *The tracker
   file*).
 
-*Done when* all six are known.
+*Done when* all five are known.
 
 ## 3. The decision point
 
 - **Findings:** the list in full, word for word as it will be written, with its path; the **Housekeeping**
   bullet; the Housekeeping ticket; the line for the instruction file, and that the file is new where it is; a ticket step 1 found, with the proposal for
   it. Shortened, the human would agree to a text they have not read.
-- **Options:** set it up as laid out (the recommendation); change the path, an entry, the limit or the window,
+- **Options:** set it up as laid out (the recommendation); change the path, an entry or the limit,
   then this decision point again; set it up without the line in the instruction file; not now.
 - **The line in the instruction file** changes `AGENTS.md`, so a human is asked in every mode. Unanswered or
   declined, it is left out and the closing report says so.
@@ -81,11 +79,10 @@ first one that has something to do, in one merge request. Ideas for a refactorin
 ticket as comments.
 
 Limit: 3 open Housekeeping merge requests
-Secret scan window: the last <N> commits of the default branch
 
 ## Entries
 
-- Security: <the audit command>. Check: it reports an advisory. Cut: one merge request per package.
+- Security: <the audit command>. Check: it reports an advisory. Cut: one merge request for all of them.
 - Updates: <the outdated command for patch and minor updates>. Check: it lists a package. Cut: one merge
   request for all of them.
 - Major upgrades: <the outdated command for major updates>. Check: it lists a package. Cut: one merge request per
@@ -131,8 +128,7 @@ and is open means the mechanism waits for it. Otherwise one decision point, laid
 findings show the list as it will be written and what happens to each open ticket:
 
 - **The list** — the first template's file becomes the list, read as step 2 reads the target: it gains the
-  entries of each package manager, the Housekeeping lines of the fulfilled Tools, the limit and the secret scan
-  window. Each old task becomes an entry with a check and a cut, unless step 2 already gives one for it: the
+  entries of each package manager, the Housekeeping lines of the fulfilled Tools and the limit. Each old task becomes an entry with a check and a cut, unless step 2 already gives one for it: the
   dependency audit and a dependency update are the package manager's entries; the secret scan and "create the
   next Housekeeping ticket" go, being no entries any more; the re-check and the tools' tasks stay. The tasks of
   further templates join it, and those files are deleted.

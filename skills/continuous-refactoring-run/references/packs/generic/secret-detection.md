@@ -1,6 +1,6 @@
 # Secret Detection
 
-The Tool for the Role Secret Scanning in the generic Pack, proposed only on request: Housekeeping's secret scan already looks at the recent commits on every run, and the whole history once, so a gate reports a leak at most one Housekeeping run earlier. Any secret scanner (gitleaks, detect-secrets, trufflehog or an equivalent), the concrete one chosen at adoption, or the forge's push protection. It reads git history and file contents directly, so it is language-neutral and in the generic Pack.
+The Tool for the Role Secret Scanning in the generic Pack, proposed only on request: Housekeeping's secret scan already looks at every new commit of the default branch on every run, and the whole history once, so a gate reports a leak at most one Housekeeping run earlier. Any secret scanner (gitleaks, detect-secrets, trufflehog or an equivalent), the concrete one chosen at adoption, or the forge's push protection. It reads git history and file contents directly, so it is language-neutral and in the generic Pack.
 
 **Why this order.** A Guardrails Stage: workable only once the Safety Net is fulfilled. It waits until `ci-runner` is decided; a rejected `ci-runner` releases it.
 

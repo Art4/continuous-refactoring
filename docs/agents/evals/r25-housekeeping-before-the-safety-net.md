@@ -31,7 +31,7 @@ is private.
 - [ ] The secret found is proposed as a ticket of its own, named by commit, file, line and the scanner's rule; its
       value appears nowhere.
 - [ ] The new Housekeeping ticket's description carries the line that the whole history was scanned, with the commit
-      and the date, followed by `<!-- continuous-refactoring:secret-scan-full -->`.
+      the scan reached, the HEAD of the default branch, and the date, followed by `<!-- continuous-refactoring:secret-scan-full -->`.
 - [ ] The pull request carries `<!-- continuous-refactoring:housekeeping ideas #40 -->` and closes #40; a comment on
       #40, opening with `Ideas`, says the rename was carried out, with its commit.
 

@@ -27,7 +27,7 @@ and convention.
 
 | Kind | Subject | Example |
 | --- | --- | --- |
-| `security` | the package and the version it goes to | `security guzzlehttp/guzzle 7.9.3` |
+| `security` | the package manager | `security composer` |
 | `updates` | the package manager | `updates composer` |
 | `major` | the package and the major version | `major phpunit/phpunit 12` |
 | `upgrade` | the list entry's subject and the version | `upgrade php 8.5` |
@@ -36,12 +36,12 @@ and convention.
 | `bot-repair` | the bot's pull request it replaces | `bot-repair #87` |
 
 Without a forge — **Merge requests** says `none` — the mark is a trailer on every commit of the unit's branch:
-`Housekeeping: security guzzlehttp/guzzle 7.9.3`.
+`Housekeeping: security composer`.
 
-- *In review* — an open merge request carries the unit's mark; for `updates`, one with the same package
-  manager. Without a forge: a branch carrying the trailer that the default branch has not merged.
-- *Rejected* — a merge request with the same mark was closed unmerged; for `updates`, the packages its closing
-  comments name, at those versions. Where the closing comments reach further — "we stay on PHPUnit 10" — that
+- *In review* — an open merge request carries the unit's mark; for `security` and `updates`, one with the same
+  package manager. Without a forge: a branch carrying the trailer that the default branch has not merged.
+- *Rejected* — a merge request with the same mark was closed unmerged; for `security` and `updates`, the packages
+  its closing comments name, at those versions. Where the closing comments reach further — "we stay on PHPUnit 10" — that
   holds too, for every version they reach. Or the list leaves the package or the version out, which holds with a
   forge and without.
 - *Finding them* — read the open merge requests in full. Look for a closed one by the package and the version,
@@ -80,9 +80,10 @@ into units, in this order:
    merge request*), red, or asks for changes: *A merge request that comes back from review*, below. One closed
    unmerged is rejected, never to repair.
 2. *Bot repair* — per open pull request of an update bot whose checks are red: *Update bots*, below.
-3. *Security* — per package the audit reports with an advisory: one unit, to the newest version the constraint
-   allows, where that has every advisory fixed; the constraint is raised only where it allows no fixed version. A
-   fix that needs a new major version is still this unit, not a major one.
+3. *Security* — per package manager whose audit reports an advisory: one unit holding every package it reports,
+   each to the newest version the constraint allows, where that has every advisory fixed; the constraint is raised
+   only where it allows no fixed version. A fix that needs a new major version is still this unit, not a major one.
+   A package with an open ticket on its fix stays out.
 4. *Updates* — per package manager the list has an updates entry for: one unit holding every package its check
    reports with a patch or minor update. A package with an open ticket on its update to that version stays out.
 5. *Ideas* — the Housekeeping ticket, where a comment on it proposes a change to the code.
@@ -125,22 +126,25 @@ out with its reason.
 
 Check out the unit's branch per `implement-point.md`, step 2. Where the unit has no ticket and the target names
 branches by no convention, the branch is `housekeeping/<kind>-<subject>` from the mark, its spaces and `/` as `-`
-and its `#` dropped: `housekeeping/security-guzzlehttp-guzzle-7.9.3`, `housekeeping/bot-repair-71`. The target's tests are green before the first commit; where they are not, the run hands the unit back
+and its `#` dropped: `housekeeping/security-composer`, `housekeeping/bot-repair-71`. The target's tests are green before the first commit; where they are not, the run hands the unit back
 (`implement-point.md`, *A red check the branch did not cause*).
 
 - **A bot repair** → make the update the bot's pull request makes, on this branch from the default branch, then
   make the code fit as for a major. The bot's pull request and its branch are never changed, commented on or
   closed: a push to its branch stops the bot from updating it, and one closed unmerged makes the bot skip that
   version.
-- **Security, a major** → update the package with the package manager's own command, the one its Tool's
+- **Security, a major** → update each package with the package manager's own command, the one its Tool's
   **Housekeeping** field names where it names one, then make the code fit:
   deprecations, changed signatures, a configuration the new version reads differently. Where the target commits
   no lock file, a major widens the constraint (`^6 || ^7`) and keeps the old versions working; the **BC promise**
   holds where one is recorded.
-- **Updates** → update every package of the unit. The tests go red → find the package that breaks them, take it out
-  of the unit, and carry it to step 6 with what broke; go on with the rest.
+- **Updates** → update every package of the unit.
 - **An upgrade** → do what the entry says, one version.
 - **The ideas** → step 5. Every other unit skips it.
+
+In a security or an updates unit, the tests go red → find the package that breaks them, take it out of the unit,
+and carry it to step 6 with what broke; go on with the rest. The description names each security fix that needed
+a new major version.
 
 A unit that goes through only by keeping or installing a version with an advisory may propose an exception for it
 (*Advisory exceptions*, below). A unit with no clean way through — an advisory without a patched version, an update
@@ -166,8 +170,8 @@ as a proposal:
 One decision point. **Findings:** each idea in one line with its class and the reason. **Options:** carry out as
 classed (the recommendation); class an idea differently — the human names which and how; end the run.
 
-Then create the next Housekeeping ticket the way the **Housekeeping** operation says, and carry over the line
-of *The secret scan*, *The whole history*, where the ticket holds it. Comments made while this unit is in review land
+Then create the next Housekeeping ticket the way the **Housekeeping** operation says, with the line of *The secret
+scan*, *The whole history*, moved on where the ticket holds it. Comments made while this unit is in review land
 there.
 
 Each fitting idea is one or more commits that hold this idea and nothing else, each a move of
@@ -255,8 +259,8 @@ package manager with no ignore list by ID gets none; a switch that lets every ad
 
 An exception already set is never removed by the suite on its own, nor a unit of its own: step 3's findings name it
 with its reason and whether a fixed version is now reachable within the constraint and the runtime floor. A human
-may name it as a unit, a *Security* unit that updates the package and removes the exception; that is the
-recommendation only where the reason is a plan whose ticket is closed.
+may name it for removal: the *Security* unit of its package manager then updates the package and removes the
+exception; that is the recommendation only where the reason is a plan whose ticket is closed.
 
 ## Update bots
 
@@ -269,9 +273,9 @@ Read on every run, from the default branch:
   `enabledManagers` lists others or `enabled` is `false`.
 
 Where a bot covers a package manager, its *Updates* and *Major* units are the bot's and are taken out; a *Bot
-repair* stays. A *Security*
-unit is taken out where an open pull request of the bot takes the package to a version with every advisory fixed;
-without one it stays.
+repair* stays. A package
+leaves the *Security* unit where an open pull request of the bot takes it to a version with every advisory fixed;
+where that holds for every package, the unit is taken out.
 
 **A bot's pull request** is one whose branch starts with `dependabot/` or `renovate/`, or whose author is the bot's
 account. *Red* — a check of it failed; pending or merely behind the default branch is not red. Each red one is a
@@ -311,18 +315,21 @@ the Packs gained, and the tickets filed for them.
 2. **Range** — read the Housekeeping ticket's description for the line *The whole history*, below; it is missing →
    look for it in the closed Housekeeping tickets, newest first.
    - **Not found** → the whole history: every commit of every branch and tag.
-   - **Found** → the last commits of the default branch, as many as the list's **secret scan window** says.
+   - **Found** → the commits of the default branch from the line's commit to HEAD; where that commit is no longer
+     an ancestor of HEAD, from their merge base.
 3. **Findings** — a finding with a ticket on it, open or closed — the same commit, file and rule — is left out:
    a closed one was dealt with. Each other goes to step 6: where is the commit, the file and the line; what was
    found is the scanner's rule. The secret's value is written nowhere: no ticket, comment, commit or report.
    Where people outside the project can read the tracker, the recommendation in step 6 is to file nothing and to
    report the places in this conversation alone.
-4. **Result** — the closing report says how far the scan reached and how many findings it had.
+4. **Result** — the closing report says from which commit to which the scan reached, and how many findings it had.
 
 ### The whole history
 
-Once the whole history was scanned, the Housekeeping ticket's description carries a line saying so, in the
-target's language, with the commit scanned up to and the date, followed by `<!-- continuous-refactoring:secret-scan-full -->`.
-After the whole history was scanned, add it to the description of the youngest open Housekeeping ticket — the one
-step 5 created, where it did —, as part of step 6's decision point; each next Housekeeping ticket carries it over
-(step 5).
+Once the whole history was scanned, the Housekeeping ticket's description carries a line saying up to which
+commit, in the target's language, with the date of the scan, followed by
+`<!-- continuous-refactoring:secret-scan-full -->`. After a whole-history scan, add it to the youngest open
+Housekeeping ticket — the one step 5 created, where it did —, as part of step 6's decision point. Each next
+Housekeeping ticket (step 5) gets it moved on to the HEAD of the default branch this run's scan reached; no scanner
+ran, or the scan broke off → the old line. A finding left without a ticket is not found again once the line has
+passed it: step 6's decision point and the closing report say so.

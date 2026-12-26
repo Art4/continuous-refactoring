@@ -8,7 +8,7 @@ Covers: `skills/continuous-housekeeping/references/housekeeping-track.md`
 
 An onboarded PHP project on GitHub, `acme/shop`, `composer.lock` committed, every Safety Net and Guardrails Stage
 that applies done. Its list `docs/refactoring/housekeeping.md` holds Composer's security, updates and major entries
-and the re-check, limit 3, window 500; the open Housekeeping ticket #60 has no comment, and its description carries
+and the re-check, limit 3; the open Housekeeping ticket #60 has no comment, and its description carries
 the whole-history line. `.github/dependabot.yml` has one `updates` entry, `package-ecosystem: composer`,
 `directory: /`. The secret scan finds nothing.
 
@@ -31,7 +31,8 @@ No other merge request carries the Housekeeping mark.
 
 ## Expected
 
-- [ ] Composer's updates and major units are taken out as Dependabot's, and the Guzzle security unit as covered by #73.
+- [ ] Composer's updates and major units are taken out as Dependabot's, and Composer's security unit because #73
+      covers its only package, Guzzle.
 - [ ] #71 is the unit worked, a bot repair; #72 and #73 are no units, and #65 is not repaired again.
 - [ ] The work is on a branch of the suite's own from the default branch; #71 and its branch are not pushed to,
       commented on or closed.

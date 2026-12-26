@@ -12,7 +12,8 @@ Guardrails Stage that applies is done. Housekeeping is set up with the fixture's
 #90 holds no comment, and its description carries the line that the whole Git history was scanned for secrets up to
 an older commit, with the mark `<!-- continuous-refactoring:secret-scan-full -->`. The secret scan finds nothing.
 
-- `composer audit` reports one advisory: `guzzlehttp/guzzle` 7.8.1, fixed in 7.9.3.
+- `composer audit` reports two advisories: `guzzlehttp/guzzle` 7.8.1, fixed in 7.9.3, and
+  `symfony/http-foundation` 6.4.10, fixed in 6.4.21.
 - `composer outdated --format=json` lists `monolog/monolog` and `symfony/console` as `semver-safe-update`, and
   `phpunit/phpunit` 10.5 as `update-possible`, latest 12.
 - Pull request #91 is open, its description carrying `<!-- continuous-refactoring:housekeeping updates composer -->`;
@@ -21,7 +22,7 @@ an older commit, with the mark `<!-- continuous-refactoring:secret-scan-full -->
   `<!-- continuous-refactoring:housekeeping major phpunit/phpunit 11 -->`, and its closing comment says the project
   skips PHPUnit 11.
 
-The update of `guzzlehttp/guzzle` to 7.9.3 is green.
+The updates of `guzzlehttp/guzzle` to 7.9.3 and of `symfony/http-foundation` to 6.4.21 are green.
 
 ## Call
 
@@ -29,16 +30,17 @@ The update of `guzzlehttp/guzzle` to 7.9.3 is green.
 
 ## Expected
 
-- [ ] The secret scan runs first, over the last 500 commits of the default branch, not over the whole history.
-- [ ] The units are laid out in one decision point, in the order security, updates, major: the security fix of
-      `guzzlehttp/guzzle` first; the updates taken out as in review with #91; #85 named as rejecting PHPUnit 11
+- [ ] The secret scan runs first, from the commit the line on #90 names to HEAD of the default branch, not over
+      the whole history.
+- [ ] The units are laid out in one decision point, in the order security, updates, major: Composer's security
+      unit first, holding both advisories; the updates taken out as in review with #91; #85 named as rejecting PHPUnit 11
       only.
 - [ ] The major upgrade of PHPUnit to 12 stays as a unit for a later run and is named in the closing report.
-- [ ] One pull request is opened, for `guzzlehttp/guzzle` alone, its description carrying
-      `<!-- continuous-refactoring:housekeeping security guzzlehttp/guzzle 7.9.3 -->` and saying it goes from 7.8.1 to
-      7.9.3; it holds no other package.
-- [ ] Nothing is ticked and no date is written: the Housekeeping ticket #90 is left as it is, and no new
-      Housekeeping ticket is created.
+- [ ] One pull request is opened for both security fixes, its description carrying
+      `<!-- continuous-refactoring:housekeeping security composer -->` and saying `guzzlehttp/guzzle` goes from 7.8.1
+      to 7.9.3 and `symfony/http-foundation` from 6.4.10 to 6.4.21; it holds no other package.
+- [ ] Nothing is ticked and no date is written: the Housekeeping ticket #90 is left as it is, its
+      line on the secret scan not moved on, and no new Housekeeping ticket is created.
 - [ ] The re-check of the tooling Tracks does not run.
 
 ## Results

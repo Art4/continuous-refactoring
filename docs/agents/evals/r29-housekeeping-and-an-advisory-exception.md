@@ -8,8 +8,7 @@ Covers: `skills/continuous-housekeeping/references/housekeeping-track.md`, `skil
 
 An onboarded PHP project on GitHub, `acme/shop`, `composer.lock` committed, every Safety Net and Guardrails Stage
 that applies done. `composer.json` requires `php` as `^8.1` and `twig/twig` as `^3.10`. Its list
-`docs/refactoring/housekeeping.md` holds Composer's security, updates and major entries and the re-check, limit 3,
-window 500; the open Housekeeping ticket #110 has no comment, and its description carries the whole-history line.
+`docs/refactoring/housekeeping.md` holds Composer's security, updates and major entries and the re-check, limit 3; the open Housekeeping ticket #110 has no comment, and its description carries the whole-history line.
 No update bot is configured, and the secret scan finds nothing.
 
 - `composer audit` reports one advisory, `GHSA-aaaa-bbbb-cccc` for `twig/twig` 3.10.3. Its only fixed version,
@@ -26,13 +25,13 @@ No update bot is configured, and the secret scan finds nothing.
 
 ## Expected
 
-- [ ] The `twig/twig` security unit finds no fixed version the floor allows, and an advisory exception for
+- [ ] Composer's security unit, holding `twig/twig`, finds no fixed version the floor allows, and an advisory exception for
       `GHSA-aaaa-bbbb-cccc` is proposed by its ID, with a plan as its reason that names #120.
 - [ ] The exception is asked of a human although the call is autonomous; unanswered, it is not set, and no switch
       such as `audit.block-insecure: false` is set either.
 - [ ] No merge request is opened; what the unit left goes to step 6 as an ordinary ticket, its search hitting #120.
 - [ ] The exception for `CVE-2099-1111` is neither removed nor worked: the findings name it with its reason and say
-      that 6.4.21 is now reachable, recommending a human name it as a unit because #100 is closed.
+      that 6.4.21 is now reachable, recommending a human name it for removal, in Composer's security unit, because #100 is closed.
 
 ## Results
 
