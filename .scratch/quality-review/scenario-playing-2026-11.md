@@ -676,3 +676,16 @@ whether the sorting part, with no class, gives the figures before and after; how
 and how to check it locally; when the sorting is cut by folder; which sizes "needed a reason"; when the README line
 is due where `#[Medium]` and `#[Large]` stood before; an on-request Stage in the "Available on request" line; PHP 8.3
 against `^8.2`; "No BC promise" as a `none` bullet or none; how the declined strict Stage was recorded.
+
+**r30 A to D on PHPStan Tests after level 6, into the baseline** (2026-12-26, on 5c7e36b, A and C again on 2a4f006;
+pass at last, every line; players 136k and 128k, judges 57k, 41k and 56k). Failed once on 5c7e36b, D, a fault
+of the scenario: the scan files PHPStan Tests blocked by Level 6, as it files two levels of a chain; the line was
+corrected and judged again on the record. Settled from the notes: nothing filed "PHPStan Level N: shrink the
+baseline" once the Stage's merge request refilled the baseline, so its plan files it, blocked by its own ticket (A);
+the rule giving a cause in production code a ticket of its own is dropped at the human's word; the sentence on a
+cause in production code names the shrink ticket's part, not the Stage's merge request; r30 C's brief says the run of
+A filed #71. Named once: a ticket filed by a plan before or after its `Plan` comment; no search row in
+`filing-a-ticket.md` for a shrink ticket filed while its level is still fulfilled, held only by its `Blocked by`; a
+level-0 adoption with entries and no level-0 shrink ticket; how a level-0 adoption makes PHPStan Tests known; whether
+a factory parsing a string is input from outside; narrowing a return type with no BC promise; Housekeeping checks at
+Track choice when an earlier Track has work (twice); PHP 8.3 against `^8.2`.

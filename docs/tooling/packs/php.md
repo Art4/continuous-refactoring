@@ -48,8 +48,8 @@ flowchart TD
     s_test_coverage_complete["Test Coverage: Complete"]
     s_test_coverage_small["Test Coverage: Small"]
     s_pest_mutate["Pest Mutation Testing"]
-    s_phpstan_tests["PHPStan Tests"]
     s_phpstan_level_6["PHPStan Level 6"]
+    s_phpstan_tests["PHPStan Tests"]
     s_phpstan_level_7["PHPStan Level 7"]
     s_phpstan_level_8["PHPStan Level 8"]
     s_phpstan_level_9["PHPStan Level 9"]
@@ -99,9 +99,8 @@ flowchart TD
   s_rector_dead_code -.-> s_phpstan_level_4
   s_phpstan_level_4 --> s_phpstan_level_5
   s_rector_type_coverage -.-> s_phpstan_level_5
-  s_phpstan_phpunit --> s_phpstan_tests
   s_phpstan_level_5 --> s_phpstan_level_6
-  s_phpstan_tests -.-> s_phpstan_level_6
+  s_phpstan_level_6 --> s_phpstan_tests
   s_phpstan_level_6 --> s_phpstan_level_7
   s_phpstan_level_7 --> s_phpstan_level_8
   s_phpstan_level_8 --> s_phpstan_level_9
@@ -199,8 +198,8 @@ Solid arrow: requires · dashed arrow: waits for · solid outline: recommended �
 | PHPStan Level 3 (`phpstan-level-3`) | `phpstan` | Safety Net | `phpstan-level-2` | – | – |
 | PHPStan Level 4 (`phpstan-level-4`) | `phpstan` | Safety Net | `phpstan-level-3` | `rector-dead-code` | – |
 | PHPStan Level 5 (`phpstan-level-5`) | `phpstan` | Safety Net | `phpstan-level-4` | `rector-type-coverage` | – |
-| PHPStan Tests (`phpstan-tests`) | `phpstan` | Guardrails | `phpstan-phpunit` | – | – |
-| PHPStan Level 6 (`phpstan-level-6`) | `phpstan` | Guardrails | `phpstan-level-5` | `phpstan-tests` | – |
+| PHPStan Level 6 (`phpstan-level-6`) | `phpstan` | Guardrails | `phpstan-level-5` | – | – |
+| PHPStan Tests (`phpstan-tests`) | `phpstan` | Guardrails | `phpstan-level-6` | – | – |
 | PHPStan Level 7 (`phpstan-level-7`) | `phpstan` | Guardrails | `phpstan-level-6` | – | – |
 | PHPStan Level 8 (`phpstan-level-8`) | `phpstan` | Guardrails | `phpstan-level-7` | – | – |
 | PHPStan Level 9 (`phpstan-level-9`) | `phpstan` | Guardrails | `phpstan-level-8` | – | – |

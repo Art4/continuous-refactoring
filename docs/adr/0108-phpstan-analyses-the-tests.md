@@ -1,5 +1,8 @@
 # PHPStan analyses the tests, at the level of the code
 
+> Superseded in part by [ADR-0110](0110-phpstan-tests-come-after-level-6-into-the-baseline.md): the Stage comes
+> after level 6, in one merge request, and its findings go into the baseline.
+
 > Amends [ADR-0103](0103-phpstan-extensions-take-no-baseline.md): PHPStan PHPUnit has an effect only where the tests are
 > analysed, and a Stage of its own brings them in.
 
