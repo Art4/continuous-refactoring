@@ -315,6 +315,15 @@ many findings it has and what it should become. They are then taken in one rule 
 findings first, and the baseline stays the level's alone. Level 1 waits for the PHPUnit extension, for the reason
 levels 4 and 5 wait for Rector: the false alarms it removes in the tests would otherwise be fixed by hand.
 
+## Why does PHPStan analyse the tests at the same level as the code?
+
+The PHPUnit extension reads test code, so it does nothing where only the production code is analysed, and the tests
+the suite writes for coverage would never be checked. A new setup takes the tests in at level 0, where they cost
+almost nothing. A project that analysed only its code before gets "PHPStan Tests: analyse the tests", one test
+directory per merge request, the fewest findings first, with the findings fixed and nothing put into the baseline;
+level 6 waits for it, so the tests come in before the stricter levels make them expensive. One level for both keeps
+one config and one chain: every later level raises the tests too.
+
 ## Why does the suite make PHPUnit stricter in three steps, after setting it up?
 
 Out of the box, PHPUnit passes a test that asserts nothing, prints, triggers a warning or a deprecation, or works

@@ -1,5 +1,8 @@
 # PHPStan's PHPUnit extension and strict rules, taken in without a baseline
 
+> Amended by [ADR-0108](0108-phpstan-analyses-the-tests.md): PHPStan PHPUnit has an effect only where the tests are
+> analysed, and a Stage of its own brings them in.
+
 > Amends [ADR-0084](0084-phpstan-levels-wait-for-rector-and-the-phpunit-set-is-guardrails.md): PHPStan Level 1 waits
 > for the PHPUnit extension, as levels 4 and 5 wait for Rector.
 

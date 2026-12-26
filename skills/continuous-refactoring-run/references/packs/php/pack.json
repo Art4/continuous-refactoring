@@ -363,11 +363,18 @@
           "waits_for": ["rector-type-coverage"]
         },
         {
+          "slug": "phpstan-tests",
+          "name": "PHPStan Tests",
+          "track": "Guardrails",
+          "requires": ["phpstan-phpunit"],
+          "waits_for": []
+        },
+        {
           "slug": "phpstan-level-6",
           "name": "PHPStan Level 6",
           "track": "Guardrails",
           "requires": ["phpstan-level-5"],
-          "waits_for": []
+          "waits_for": ["phpstan-tests"]
         },
         {
           "slug": "phpstan-level-7",
