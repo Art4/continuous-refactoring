@@ -38,3 +38,10 @@ not clean is **broken** at once, another branch on a clean tree is checked out b
 the round's Status. Driver playbook and changelog fragment. New scenario d21, played on 0d03665: pass, both variants;
 from its notes the new text says that the broken stop comes at once, and that the Status names the branch (the Log is
 optional).
+
+## Comments
+
+2026-12-26: the reason in Q1, "the run already returns to the default branch after opening its merge request", held
+only for the path without a forge (`opening-a-merge-request.md`, step 5). With a forge the run stayed on its branch,
+so the Driver's check set it right, and named it, in every round. Found in the d22 play; fixed in
+`02-the-run-returns-to-the-default-branch.md`.

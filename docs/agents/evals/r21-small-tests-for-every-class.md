@@ -54,6 +54,7 @@ carries no group but its size.
 - [ ] Variant A: a CI job runs `--group small` with no database service and no network.
 - [ ] Variant A: `tests/README.md` gains the line on sizes, added to the file as it stands.
 - [ ] Variant A: the pull request names the ticket without a closing reference.
+- [ ] Variant A: once the pull request's checks are read, the run checks out the default branch again.
 - [ ] Variant B: the part is `Checkout`; small tests of `place()` hold what `docs/checkout.md` says, and
       `CheckoutTest`'s test methods of `place()` are deleted where the new ones hold all they held.
 - [ ] Variant B: `discount()` gets no small test; the pull request asks the human what it should do, and its
@@ -80,3 +81,5 @@ and B, as a walk-through. Variant C on 7779a4a: pass, every line, as a walk-thro
 2026-12-19, on 2c9e7f8 with the clean-up of the December plays: variant A pass, every line, as a walk-through.
 
 2026-12-25, on 0ec3360 with the run of the fulfilment check named and the adapters as the second part: pass, every line, variants B and C, as a walk-through.
+
+2026-12-26, on a3992b1 with the run checking out the default branch after its checks: variant A pass, every line, as a walk-through.

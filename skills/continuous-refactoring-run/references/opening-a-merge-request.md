@@ -84,7 +84,10 @@ ready (`reviewing-a-merge-request.md`, *A run alone*). Under the Driver it stays
 A claim in the closing report that something is open, fixed or green is read from the forge in this step,
 after the last push.
 
-*Done when* one row holds for the last push.
+Then the default branch is checked out again, so the next run and the Driver find the working tree as the run
+found it; the review of a run alone reads the tip, not the working tree.
+
+*Done when* one row holds for the last push and the default branch is checked out.
 
 ## Draft and ready
 

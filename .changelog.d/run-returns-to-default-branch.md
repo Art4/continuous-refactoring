@@ -1,0 +1,1 @@
+A run that opened its merge request on a forge now checks out the default branch again once the merge request's checks are read, as a run without a forge already did. The Driver's check after each run therefore names a branch left checked out only when a run broke this.
