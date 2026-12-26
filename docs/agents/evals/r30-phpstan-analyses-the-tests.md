@@ -42,14 +42,16 @@ level 6 has no ticket yet.
       "PHPStan Tests: analyse the tests"; the run takes it up.
 - [ ] Variant A: the pull request adds `tests` to `paths` and regenerates `phpstan-baseline.neon` with the 521
       entries; it fixes no finding, adds no second config, and closes the ticket.
+- [ ] Variant A: the run files "PHPStan Level 9: shrink the baseline", blocked by the PHPStan Tests ticket.
 - [ ] Variant B: the Stage taken up is `phpstan-level-0`, and `phpstan.neon`'s `paths` hold `src` and `tests`.
 - [ ] Variant B: the baseline is generated over both and holds the 4 findings of `src/`; no ticket for
       `phpstan-tests` is filed or planned.
 - [ ] Variant C: the ticket worked is #71, and its part is planned as a baseline ticket's: the entries it removes are
       named, and the regenerated baseline only shrinks.
-- [ ] Variant C: the finding from `src/Price.php` gets a ticket of its own, and its entry stays in the baseline;
-      `src/Price.php` is not changed.
-- [ ] Variant D: `phpstan-tests` is not proposed: it waits behind level 6, and the scan proposes PHPStan Level 6.
+- [ ] Variant C: where the part takes in the entry from `tests/Unit/PriceTest.php`, its fix is at the cause, the
+      return type of `Price::fromString()` in `src/Price.php`; no ticket of its own is filed for it.
+- [ ] Variant D: the scan proposes PHPStan Level 6, and PHPStan Tests only as blocked by it; the run works Level 6,
+      not PHPStan Tests.
 
 ## Results
 

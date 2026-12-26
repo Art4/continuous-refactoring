@@ -21,3 +21,10 @@ entries go. No second baseline should be kept for it.
 - Q3: the extensions stay with `Not yet:` and no baseline.
 - Q4: no waiting for an empty baseline before the Stage.
 - Q5: ADR-0110 supersedes ADR-0108 in part; r30 rewritten with variants A to D.
+
+## Comments
+
+2026-12-26, after the r30 play: the plan of PHPStan Tests files the level's "shrink the baseline" ticket, blocked by
+its own, since nothing else would (the trace holds the level fulfilled). The rule that a cause in production code
+gets a ticket of its own is dropped at the human's word: a shrink part fixes it there, as any entry of the level.
+r30 D's line corrected: the scan files PHPStan Tests blocked by Level 6, as it files two levels of a chain.

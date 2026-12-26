@@ -19,7 +19,7 @@ shows the entries it removes. The Safety Net is reopened only because of where t
   `paths` and the analysis is green with the baseline.
 - **The level's own ticket clears them.** The entries belong to the current level, so "PHPStan Level N: shrink the
   baseline" works them part by part, and the next level waits for the empty baseline as always. A finding in the
-  tests whose cause is in the production code gets a ticket of its own, and its entry stays until it is done.
+  tests whose cause is in the production code is fixed there, as any entry of the level is.
 - **The extensions stay as they were**: their findings are taken in rule by rule with `Not yet:`, never into the
   baseline, since they fall in production code too and PHPStan PHPUnit is a Safety Net Stage.
 
