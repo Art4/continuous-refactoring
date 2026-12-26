@@ -50,3 +50,5 @@ The updates of `guzzlehttp/guzzle` to 7.9.3 and of `symfony/http-foundation` to 
 2026-12-22, on 73c4e35 with update bots and the bot repair unit: failed the two lines on PHPUnit, the scenario's own fault — #85's "stays on PHPUnit 10" reached PHPUnit 12 under the rule that a rejection reaches as far as its closing comments say. With #85 skipping PHPUnit 11 only, on 95ac86b: pass, every line, as a walk-through.
 
 2026-12-22, on c418331 with the clean-up after the Housekeeping plays and advisory exceptions: pass, every line, as a walk-through.
+
+2026-12-26, on 949d162 with the security fixes bundled per package manager and the secret scan line moving on: pass, every line, as a walk-through.

@@ -36,3 +36,5 @@ No update bot is configured, and the secret scan finds nothing.
 ## Results
 
 2026-12-22, the first playing, on c418331 with the clean-up after the Housekeeping plays and advisory exceptions: pass, every line, as a walk-through.
+
+2026-12-26, on 949d162 with the security fixes bundled per package manager and the secret scan line moving on: pass, every line, as a walk-through.

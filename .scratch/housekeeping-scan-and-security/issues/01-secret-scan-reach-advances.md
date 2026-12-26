@@ -1,7 +1,7 @@
 # The secret scan's reach advances with each new Housekeeping ticket
 
 Type: grilling
-Status: ready-for-agent
+Status: done
 
 Source: maintainer discussion, 2026-12-26 (no GitHub issue)
 
@@ -52,3 +52,12 @@ Grilled 2026-12-26 (Q6, Q8–Q14; Q1–Q5 and Q7 are in 02):
 - Q14: the expected lines of the Housekeeping scenarios r24, r27, r28 and r29 are brought in line with the bundle,
   the mark and the dropped window; played only on the maintainer's go, the round and its cost prepared first; the PR
   description names the scenarios played and left out, each with its reason.
+
+## Resolution
+
+PR [#363](https://github.com/Art4/continuous-refactoring/pull/363), with 02, decided in ADR-0111. As grilled: the
+range runs from the line's commit to HEAD (merge base where it is no longer an ancestor), each next Housekeeping
+ticket gets the line moved on to the HEAD this run's scan reached, and the secret scan window goes. Beyond the
+grilling: the skill text says an older list's window line is not read and no change is proposed for it — r31 failed
+on 949d162 without that sentence; a new scenario, r31, covers the line moving on. Scenarios r24, r25, r27, r28, r29
+and r31 played and pass; r26 left out.

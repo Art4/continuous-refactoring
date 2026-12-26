@@ -1,7 +1,7 @@
 # The security fixes are one unit
 
 Type: grilling
-Status: ready-for-agent
+Status: done
 
 Source: maintainer discussion, 2026-12-26, from several field tests (no GitHub issue)
 
@@ -35,3 +35,11 @@ Grilled 2026-12-26 (Q1–Q5, Q7; Q12–Q14, shared with 01, are recorded there):
 - Q7: mark `security <package manager>` (`security composer`), branch `housekeeping/security-composer`. *In review* —
   an open merge request with the same package manager. *Rejected* — one with the same mark closed unmerged, for the
   packages its closing comments name, at those versions. A package with an open ticket on that fix stays out.
+
+## Resolution
+
+PR [#363](https://github.com/Art4/continuous-refactoring/pull/363), with 01, decided in ADR-0111. As grilled: one
+*Security* unit per package manager, mark `security <package manager>`, *in review* and *rejected* as for the
+updates; a fix that breaks the tests or has no fixed version within reach leaves the unit for step 6; one that needs
+a new major version stays and is named. Beyond the grilling: an older list's security cut "one merge request per
+package" is not read, as with the window line. r24 now plays two advisories in one bundle.
