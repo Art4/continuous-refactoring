@@ -2,8 +2,9 @@
 
 The Driver's verdict is mergeable and its Merge setting is `merge`.
 
-1. **CI.** Wait for it to go green. Red is a request for changes (`../SKILL.md`, step 4). A project with no CI, or with
-   **CI** `started by hand` or `none` in the tracker file, relies on the checks the review ran: nothing is awaited,
+1. **CI.** Wait for it to go green. Red is a request for changes (`../SKILL.md`, step 4). A project with no CI, with
+   **CI** `started by hand` or `none` in the tracker file, or a merge request the run read as `none`
+   (`../../continuous-refactoring-run/references/opening-a-merge-request.md`, step 4), relies on the checks the review ran: nothing is awaited,
    and the Status says that CI did not run.
 2. **Merge** with the method the repository uses, read from its settings or its history. Note the branch's tip and the
    files it touched first, since a forge may delete the branch on merge. The branch stays for now.

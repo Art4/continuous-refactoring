@@ -656,3 +656,16 @@ place" when a new Stage enters the trace; the trace's seed not knowing the new S
 lies beyond the horizon until the scan judges it; an empty PHPMD rollout ticket filed before the count; Housekeeping
 checks at Track choice when an earlier Track has work; the own pull request just made ready in the Status; Infection
 placed behind the floor in *Later*.
+
+**d22 A and B, p3 on CI started by hand and Check a ref** (2026-12-26, on 9d6a346; pass, every line; players 75k
+and 84k, judges 45k and 46k). Settled at once: `merging.md` names a merge request the run read as `none` (d22). Found
+on the way, d22: with a forge, the run does not check out the default branch after opening its merge request (only
+the forge-less path does), so the Driver's check after a run sets it right in every round and names it in every
+Status. Named once, d22: whether a CI config with no pipeline counts as no CI in the review; which value the proposed
+**CI** bullet carries for a `workflow_dispatch`-only trigger; editing a description posted before step 4 learns CI
+did not run; services the run's own checks started; the run using **Check a ref** for its own checks; the ref form
+handed to the command; no forge comment for a mergeable verdict under `merge`; the notification channel. Named once,
+p3: the Housekeeping ticket on Local Markdown inside the Candidate folder; its listing command outside **Search**; a
+repository with workflows but no remote; PHP CS Fixer's Housekeeping line without a preset; which Stage fulfils a
+Tool for its Housekeeping line; the secret scan's window with no commit; "files left to commit" counted once or per
+file; a tree already dirty before the interview; Local Markdown listed last against the recommendation first.

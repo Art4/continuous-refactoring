@@ -1,7 +1,7 @@
 # Optional operation: check a ref in isolation (worktree, services, checks, cleanup) for reviews
 
 Type: task
-Status: claimed
+Status: done
 Source: GitHub issue #347, https://github.com/Art4/continuous-refactoring/issues/347 (opened 2026-12-22)
 
 ## Issue
@@ -29,3 +29,10 @@ The tracker file has operations for search, done, merge requests and candidates,
 - Q6: only the review of a merge request uses it, on the merge request's tip; its summary is what ran locally.
 - Q7: the onboarding asks about it only where a command that takes a ref and runs the checks is found.
 - Q9: one ADR for both operations, a new scenario d22, and p3 as the onboarding's counter-check.
+
+## Resolution
+
+PR on branch `ci-by-hand-and-check-a-ref`, together with #346, recorded in ADR-0109. `refactoring-operations.md`: the
+optional operation **Check a ref**; `reviewing-a-merge-request.md`: the command runs on the tip, and without it the
+review takes down what it set up and names what it could not. Onboarding asks only where such a command is found;
+templates; README, Driver playbook, changelog. Scenario d22, played on 9d6a346: pass.

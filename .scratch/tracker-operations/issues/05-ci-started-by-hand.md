@@ -1,7 +1,7 @@
 # Merging: a CI that only starts by hand should count as no CI (tracker file says when CI counts)
 
 Type: task
-Status: claimed
+Status: done
 Source: GitHub issue #346, https://github.com/Art4/continuous-refactoring/issues/346 (opened 2026-12-22)
 
 ## Issue
@@ -32,3 +32,13 @@ The onboarding interview could ask for it when it finds a CI file.
 - Q8: no bullet, no pipeline for the push and none on earlier merge requests → `none` for that merge request; the
   report, and the Driver's Status, propose the bullet with its wording; the suite does not edit the tracker file.
 - Q9: one ADR for both operations, a new scenario d22, and p3 as the onboarding's counter-check.
+
+## Resolution
+
+PR on branch `ci-by-hand-and-check-a-ref`, together with #347, recorded in ADR-0109. `refactoring-operations.md`: the
+optional operation **CI**; `opening-a-merge-request.md`, step 4: nothing read with `started by hand` or `none`, and
+a merge request with no pipeline where none had one is read as `none` and the bullet proposed; the review runs the
+checks itself; `merging.md` waits for nothing; the Driver's Status carries a change a run wants in the tracker file.
+Onboarding asks only on a hint; templates; README, Driver playbook, known limitations, changelog. Scenario d22 (new)
+and p3 (a counter-check line added), played on 9d6a346: pass; from d22's notes `merging.md` names a merge request
+read as `none`.

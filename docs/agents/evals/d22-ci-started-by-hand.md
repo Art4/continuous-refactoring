@@ -45,3 +45,5 @@ had a pipeline. The project's checks need MySQL, which `docker compose up -d db`
       bullet with its wording.
 
 ## Results
+
+2026-12-26, on 9d6a346 with CI started by hand and Check a ref: pass, every line, every variant, as a walk-through. Settled after the play: `merging.md` names a merge request read as `none`.
