@@ -689,3 +689,17 @@ A filed #71. Named once: a ticket filed by a plan before or after its `Plan` com
 level-0 adoption with entries and no level-0 shrink ticket; how a level-0 adoption makes PHPStan Tests known; whether
 a factory parsing a string is input from outside; narrowing a return type with no BC promise; Housekeeping checks at
 Track choice when an earlier Track has work (twice); PHP 8.3 against `^8.2`.
+
+**r24, r25, r27, r28, r29 and r31 on the bundled security fixes and the moving scan line** (2026-12-26, on 949d162,
+r31 again on 3820df5; pass at last, every line; players 540k and 96k, judges 283k and 47k). Failed once on 949d162,
+r31: the run proposed deleting an older list's `Secret scan window` line; the skill now says neither that line nor
+the old security cut "one merge request per package" is read (named by r24, r25, r31). Named twice or more: the
+scan line moves on in step 5, before step 6 decides on a finding without a ticket (r25, r31 twice); the ideas
+unit's branch, `refactor/<n>-…` or `housekeeping/ideas-<n>` (r25, r31 twice); a secret's ticket or the files left to
+commit counted in the Status (r25, r27, r29, r31 twice); "open advisories by name", ID or package (r24, r25, r28);
+step 7's check for the ideas unit, which comes from no entry (r31 twice). Named once: one commit per package or one
+for the security unit; "the newest version the constraint allows" for a transitive package; a security unit's lock
+file against an open updates pull request; the scan line naming one commit after a scan of every branch and tag;
+whether the line's own commit is scanned again; which date a moved-on line carries; whether #120 counts as an open
+ticket on twig's fix; the runtime floor against the constraint in step 3; `foundational-refactoring-rules.md` holding
+rules, not moves.

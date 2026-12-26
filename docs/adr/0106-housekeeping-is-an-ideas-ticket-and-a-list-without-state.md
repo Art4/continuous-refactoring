@@ -1,5 +1,9 @@
 # Housekeeping is an ideas ticket and a list without state
 
+> Amended by [ADR-0111](0111-security-fixes-bundled-and-the-scan-line-moves-on.md): the security fixes are one merge
+> request per package manager, and the secret scan reaches from the commit its line names, which moves on with each
+> next Housekeeping ticket, instead of covering a window.
+
 > Supersedes in part [ADR-0076](0076-standing-housekeeping-ticket-from-a-template.md): the ticket holds no tasks, the
 > template carries no rhythm and no "create the next ticket", several templates give way to one list, and Housekeeping
 > is due by what its checks find, not by a date. The template as a file of the target, the ideas as comments on the

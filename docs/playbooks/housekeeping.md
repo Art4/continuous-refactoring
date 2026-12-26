@@ -19,7 +19,7 @@ A run works one **unit** and opens at most one merge request for it. The units, 
 
 1. **A merge request of its own to repair** — blocked, red, or with changes asked for in review.
 2. **A red pull request of an update bot to replace** — see *Renovate and Dependabot* below.
-3. **A security fix** — one merge request per package with an advisory, to the newest version your constraint allows. The constraint is raised only where it allows no fixed version.
+3. **The security fixes** — one merge request for all of them, per package manager, each package to the newest version your constraint allows. The constraint is raised only where it allows no fixed version. A fix that breaks the tests, or has no fixed version within reach, leaves the bundle and becomes a ticket of its own.
 4. **The patch and minor updates** — one merge request for all of them, per package manager. A package that breaks the tests leaves the bundle and becomes a ticket of its own.
 5. **The ideas** on the Housekeeping ticket.
 6. **A major upgrade** — one merge request per package and major version, always alone.
@@ -41,7 +41,7 @@ What a bot cannot do is make the code fit a new version. A bot pull request whos
 
 ## How the suite knows its merge requests
 
-Each Housekeeping merge request carries a hidden line in its description, such as `<!-- continuous-refactoring:housekeeping security guzzlehttp/guzzle 7.9.3 -->`. Title and branch follow your own language and convention. Without a convention the branch is named after the hidden line, such as `housekeeping/security-guzzlehttp-guzzle-7.9.3`. An open one counts as in review; one you closed without merging counts as turned down for that package and version, and the suite proposes it again only for a newer version. To turn a package down for good, add it to the list's **Left out** section.
+Each Housekeeping merge request carries a hidden line in its description, such as `<!-- continuous-refactoring:housekeeping major phpunit/phpunit 12 -->`. Title and branch follow your own language and convention. Without a convention the branch is named after the hidden line, such as `housekeeping/major-phpunit-phpunit-12`. An open one counts as in review; one you closed without merging counts as turned down for that package and version, and the suite proposes it again only for a newer version. To turn a package down for good, add it to the list's **Left out** section.
 
 Without a forge the line is a commit trailer, and a branch that is not merged yet counts as in review.
 
@@ -54,8 +54,8 @@ Without a forge the line is a commit trailer, and a branch that is not merged ye
 
 The onboarding proposes Housekeeping right after its summary, so ideas have a place from the first day. Declined there, the first call that finds no Housekeeping mechanism proposes it. Either way it is a single decision point:
 
-- **the list**, with a recommended path and its entries: the security fix, the updates and the major upgrades for each package manager your project uses — with the commands for it, from the suite's Packs —, the re-check of the tooling, and one entry for each tool already in place that needs recurring attention;
-- **the limit** and **the secret scan window**, the number of recent commits each run scans: at least 500, more on a busy repository;
+- **the list**, with a recommended path and its entries: the security fixes, the updates and the major upgrades for each package manager your project uses — with the commands for it, from the suite's Packs —, the re-check of the tooling, and one entry for each tool already in place that needs recurring attention;
+- **the limit**, the number of Housekeeping merge requests open at once;
 - **the Housekeeping ticket**;
 - **one line for your `AGENTS.md`** (below), in a new `AGENTS.md` where your project has neither that file nor a `CLAUDE.md`. This one is asked of you in every mode; an autonomous run that gets no answer leaves it out and says so.
 
@@ -87,9 +87,9 @@ It turns the Housekeeping ticket into the place where ideas from feature work la
 
 ## The secret scan
 
-Every run scans the recent commits of your default branch first — as many as the list's window says. The first run after the setup scans the whole history once, which may take a while on a long one; the Housekeeping ticket then says so in a line, and each next ticket carries it over. It uses the secret scanner your project already runs, with that scanner's own list of known findings. Without one, the agent runs a scanner of its own (gitleaks, for instance) without adding anything to your project.
+Every run first scans the commits your default branch gained since the commit the Housekeeping ticket names. The first run after the setup scans the whole history once, which may take a while on a long one; the Housekeeping ticket then names, in a line, the commit it reached, and each next Housekeeping ticket names the commit the latest scan reached. So no commit is skipped, however long Housekeeping did not run; the runs in between scan the same commits again, which a scanner does in seconds. It uses the secret scanner your project already runs, with that scanner's own list of known findings. Without one, the agent runs a scanner of its own (gitleaks, for instance) without adding anything to your project.
 
-A finding is reported by place only — the secret's value is written nowhere. One that already has a ticket, open or closed, is not reported again. Where people outside the project can read the tracker, the recommendation is to file no ticket for a finding and to tell you in the conversation.
+A finding is reported by place only — the secret's value is written nowhere. One that already has a ticket, open or closed, is not reported again. Where people outside the project can read the tracker, the recommendation is to file no ticket for a finding and to tell you in the conversation; such a finding comes up again on each run until the next Housekeeping ticket moves past it, and the run that does so says it.
 
 ## The re-check of the tooling
 

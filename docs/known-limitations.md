@@ -106,13 +106,6 @@ the vulnerable version is proposed as a ticket for you to decide about.
 
 **What to do:** decide on the ticket, or add the exception by hand where your tooling allows it.
 
-## The secret scan's window can miss commits on a very busy project
-
-Each run scans the last commits of the default branch, as many as the list's window says. Where more
-land between two runs, the older ones are never scanned.
-
-**What to do:** raise the window in the list, or call Housekeeping more often.
-
 ## A proposal you did not file is not remembered
 
 What a scan or an exploration offers and you neither file nor decline is stored nowhere. A tool
