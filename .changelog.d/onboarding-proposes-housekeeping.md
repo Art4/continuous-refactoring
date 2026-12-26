@@ -1,1 +1,0 @@
-The onboarding proposes setting Housekeeping up, right after its summary: the list, the Housekeeping ticket for ideas and the line for your `AGENTS.md`, left in your working tree beside the tracker file to be committed with it. It scans nothing; the first Housekeeping call does. Declined, a later run proposes it at Track choice.
