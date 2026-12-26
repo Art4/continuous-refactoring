@@ -4,7 +4,7 @@
 
 Every decision with the status its banner gives. *Superseded*: nothing of it holds; *superseded in part*: some of it holds, the banner says what; *amended*: it holds with the changes the later ADRs make; *in force*: unchanged.
 
-Superseded: 34 · Superseded in part: 23 · Amended: 25 · In force: 26
+Superseded: 34 · Superseded in part: 23 · Amended: 25 · In force: 27
 
 | ADR | Decision | Status | Changed by | Changes |
 | --- | --- | --- | --- | --- |
@@ -116,3 +116,4 @@ Superseded: 34 · Superseded in part: 23 · Amended: 25 · In force: 26
 | [0106](0106-housekeeping-is-an-ideas-ticket-and-a-list-without-state.md) | Housekeeping is an ideas ticket and a list without state | in force |  | [0076](0076-standing-housekeeping-ticket-from-a-template.md), [0089](0089-secret-detection-on-request.md) |
 | [0107](0107-the-small-tests-ticket-tags-the-adapters-second.md) | The small tests' ticket tags the adapters second, and names the run it measures | in force |  | [0105](0105-small-tests-for-every-class.md) |
 | [0108](0108-phpstan-analyses-the-tests.md) | PHPStan analyses the tests, at the level of the code | in force |  | [0103](0103-phpstan-extensions-take-no-baseline.md) |
+| [0109](0109-ci-started-by-hand-and-check-a-ref.md) | CI started by hand, and a ref checked in isolation, as optional operations | in force |  |  |

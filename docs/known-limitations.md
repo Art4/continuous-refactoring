@@ -44,6 +44,13 @@ merely behind stays as it is, since every update starts CI again.
 - **Another forge** than GitHub or GitLab: where its tool shows no merge state, only a conflict Git
   itself finds is noticed — not a forge rule such as "must be up to date".
 
+## CI that starts by hand is not waited for
+
+Where your CI runs on merge requests only when someone starts it, the suite never starts it: say so with the
+bullet **CI**, `started by hand`, in your tracker file. The suite then reads no CI, and the review's own checks are
+the gate; with `merge`, the Driver merges on them. Without the bullet, a merge request with no pipeline, where none
+had one before, is treated the same, and the report proposes the bullet.
+
 ## Drafts depend on the forge and its CI
 
 The suite opens each merge request as a draft and marks it ready once it thinks it can merge. Where
@@ -319,6 +326,7 @@ The closing report's **Status** line always says why. The usual reasons:
 | A run ended on a failing check or a review finding | The same check or finding came back after a fix and a second attempt; the branch stays local and the ticket carries the account as an open question | Reply on the ticket: how to go on, or take the branch over yourself |
 | A branch was handed over | No forge, or you chose to push yourself | Merge it, or push and open the merge request |
 | A merge request was brought onto the default branch | The forge reported it blocked: a conflict, a branch it refuses to merge while behind, or CI red from an outdated base | Nothing; where a conflict was resolved, its comment says how |
+| A merge request was merged without CI | Your **CI** bullet says `started by hand` or `none`; the review's local checks were the gate | Start CI yourself after the merge, or call the Driver with `review only` |
 | A merge request stays a draft | The Driver's review did not pass it yet, asked for changes or asked you; its comment says which. Or you made it a draft yourself | Answer its comment, or mark it ready when the suite may go on |
 | A conflict was handed to you | Both sides changed the same logic, or want opposite things; nothing was pushed | Say on the merge request what to keep, or resolve it yourself |
 | Tools named as out of reach | They wait behind something no ticket can change: a PHP version your project does not allow yet, or a project that is not PHP | Raise the PHP version, or record the rejection the suite proposes |

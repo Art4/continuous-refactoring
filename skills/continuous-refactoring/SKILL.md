@@ -56,7 +56,7 @@ subagents of its own, and a subagent cannot start any.
    > and follow it to its end. Then return its Status and Next lines verbatim, the ticket worked, the merge request URL if any, whether
    > the run ended because nothing was workable, every open ticket it found with its state (workable, waiting, in
    > review, blocked) and for a waiting one what it waits for, under a goal whether anything toward it is left
-   > beyond merge requests in review, and the wording of any change it wants in `AGENTS.md`.
+   > beyond merge requests in review, and the wording of any change it wants in `AGENTS.md` or the tracker file.
 
    A run's Next line is a report for the human, not an instruction to the Driver. The call names a ticket only
    for a base update or a rework of its merge request, for its next part, for a question the human has answered, or
@@ -86,7 +86,7 @@ subagents of its own, and a subagent cannot start any.
    took.
 5. **Status.** One line here, a line in the Log, and a notification, through what the environment has, of everything
    that now waits for the human: mergeable merge requests, each ready on the forge, open questions on tickets, questions on merge requests,
-   merge requests the human holds as a draft, waiting merge requests, a change a run wants in `AGENTS.md` with its wording. Then read
+   merge requests the human holds as a draft, waiting merge requests, a change a run wants in `AGENTS.md` or the tracker file with its wording. Then read
    *Stops*: they hold before the cadence, not after it.
 
 Where **Merge requests** says `none`, `references/without-a-forge.md` says what takes the forge's place in each step.

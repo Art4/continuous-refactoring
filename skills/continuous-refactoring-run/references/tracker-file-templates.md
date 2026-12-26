@@ -72,5 +72,7 @@ the same name.
 - **Priority**, as a label: ``the label `<label>`, next to the **Candidate** mark.``
 - **Ready after plan**, as a label: ``the label `<label>`: `<the tracker's command to set it>`; removing a blocking label: `<command>`.`` Running it twice leaves the ticket as it is. Where the tracker uses a board column or a status field, the command that moves the ticket there.
 - **BC promise**: ``the project's promise to code outside it is `<path or URL>`; read it before changing what it covers.`` Or: ``none — no code outside this repository relies on this one's.`` Or, with several parts, one sub-bullet each: ``<scope>: `<path or URL>` `` or ``<scope>: none``.
+- **CI**: ``started by hand — a human starts CI; the suite never does.`` Or: ``none``.
+- **Check a ref**: `` `<command> <ref>`: runs the project's checks on the ref in isolation and leaves everything as it found it.``
 - **Rejected**, as a closed ticket: ``a closed ticket carrying `<mark>`, the reason in its last comment. Found again with **Search**, narrowed to that mark.``
 - **Rejected**, as a file: ``one file per rejection at `<folder>/<slug>.md`, holding the reason. Found again with `grep -rli "<word>" <folder>/`.`` The engineering skills' `.out-of-scope/` folder is the natural `<folder>` when the target uses it.
