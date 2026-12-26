@@ -1,7 +1,7 @@
 # PHPStan Tests after level 6, its findings into the baseline
 
 Type: task
-Status: claimed
+Status: done
 
 Raised by the human on 2026-12-26 after PR #356 (no GitHub issue): taking the tests in without a baseline leaves a
 merge request stating that it fixed findings, with nothing a reviewer can check; a baseline shows in each diff which
@@ -28,3 +28,13 @@ entries go. No second baseline should be kept for it.
 its own, since nothing else would (the trace holds the level fulfilled). The rule that a cause in production code
 gets a ticket of its own is dropped at the human's word: a shrink part fixes it there, as any entry of the level.
 r30 D's line corrected: the scan files PHPStan Tests blocked by Level 6, as it files two levels of a chain.
+
+## Resolution
+
+PR on branch `phpstan-tests-into-the-baseline`, recorded in ADR-0110 (supersedes ADR-0108 in part). `pack.json`:
+`phpstan-tests` requires `phpstan-level-6`, level 6 waits for nothing. `phpstan.md`: one merge request adds the
+missing paths and regenerates the baseline; its plan files "PHPStan Level N: shrink the baseline", blocked by its
+own ticket; a part of that ticket fixes a cause in production code there. `planning-a-baseline-ticket.md` loses the
+rollout line; tracks playbook, FAQ, glossary and the unreleased changelog fragment follow. Differs from the grilling
+in one point, at the human's word after the play: no ticket of its own for a cause in production code. r30 rewritten
+(A to D), played: pass.

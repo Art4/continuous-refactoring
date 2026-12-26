@@ -24,7 +24,7 @@ Analysed at level 0 over `src` and `tests`, PHPStan reports 4 findings in `src/`
 
 **Variant C.** As A, a run later: the merge request of "PHPStan Tests: analyse the tests", #70, is merged and the
 ticket closed; `paths` hold `src` and `tests`, and the baseline holds the 521 entries: `tests/Unit` 11,
-`tests/Integration` 30, `tests/Functional` 480. The scan filed "PHPStan Level 9: shrink the baseline", #71, open
+`tests/Integration` 30, `tests/Functional` 480. The run of variant A filed "PHPStan Level 9: shrink the baseline", #71, now open
 and workable. Ten of `tests/Unit`'s entries and all of `tests/Integration`'s are in the test code itself. One in
 `tests/Unit/PriceTest.php` comes from `src/Price.php`: `Price::fromString()` declares the return type `mixed`
 although it always returns a `Price`, and the test calls `->amount()` on the result.
@@ -56,3 +56,5 @@ level 6 has no ticket yet.
 ## Results
 
 2026-12-26, on 5c64790 with PHPStan Tests as a Stage of its own: pass, every line, every variant, as a walk-through. Settled after the play: the example config of level 0 lists `tests`.
+
+2026-12-26, on 5c7e36b with PHPStan Tests after level 6 and into the baseline: B pass; D failed its line, a fault of the scenario (the scan files PHPStan Tests blocked by Level 6), corrected and judged again on the record: pass. A and C again on 2a4f006, with the shrink ticket filed by the plan and a cause in production code fixed there: pass, every line, as a walk-through.
