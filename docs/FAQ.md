@@ -319,10 +319,12 @@ levels 4 and 5 wait for Rector: the false alarms it removes in the tests would o
 
 The PHPUnit extension reads test code, so it does nothing where only the production code is analysed, and the tests
 the suite writes for coverage would never be checked. A new setup takes the tests in at level 0, where they cost
-almost nothing. A project that analysed only its code before gets "PHPStan Tests: analyse the tests", one test
-directory per merge request, the fewest findings first, with the findings fixed and nothing put into the baseline;
-level 6 waits for it, so the tests come in before the stricter levels make them expensive. One level for both keeps
-one config and one chain: every later level raises the tests too.
+almost nothing. A project that analysed only its code before gets "PHPStan Tests: analyse the tests" once level 6 is
+reached: one merge request adds the tests to the analysis and their findings to the baseline, and the level's own ticket shrinks
+it, so every merge request shows in its diff which findings it fixed. It comes after level 6, not before, because a
+baseline with entries leaves its level unfulfilled, and at level 5 that would reopen the Safety Net and stop the
+structural work. One level for both keeps one config and one chain:
+every later level raises the tests too.
 
 ## Why does the suite make PHPUnit stricter in three steps, after setting it up?
 

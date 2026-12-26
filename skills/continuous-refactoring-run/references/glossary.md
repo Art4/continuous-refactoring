@@ -131,7 +131,7 @@ The entry a **tooling tree** Tool contributes to the **Housekeeping list**: its 
 _Avoid_: checklist line
 
 **Baseline ticket**:
-A tooling **ticket** whose remaining work is a recorded list that shrinks with every merge request: a PHPStan level's baseline, ESLint's suppressions file, the rules a config marks `Not yet:` (PHPMD, PHP CS Fixer, ESLint), the test directories PHPStan skips, the classes under 100 % of a **coverage ticket**. It stays open across many merge requests, each a **part**, and is fulfilled when the list is empty. Planned as `planning-a-baseline-ticket.md` says; a part has no pin and no Housekeeping slice.
+A tooling **ticket** whose remaining work is a recorded list that shrinks with every merge request: a PHPStan level's baseline, ESLint's suppressions file, the rules a config marks `Not yet:` (PHPMD, PHP CS Fixer, ESLint), the classes under 100 % of a **coverage ticket**. It stays open across many merge requests, each a **part**, and is fulfilled when the list is empty. Planned as `planning-a-baseline-ticket.md` says; a part has no pin and no Housekeeping slice.
 _Avoid_: rollout ticket, long-running ticket
 
 **Coverage ticket**:

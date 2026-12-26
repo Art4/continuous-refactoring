@@ -704,7 +704,7 @@ class HorizonTests(unittest.TestCase):
         repo_tmp, repo = make_repo()
         with repo_tmp:
             out = tp.compute(repo, model, {
-                "fulfilled": sorted(set(safety_net) | set(levels) | {"phpstan-tests"}), "rejected": {}, "packs": ["generic", "php"],
+                "fulfilled": sorted(set(safety_net) | set(levels)), "rejected": {}, "packs": ["generic", "php"],
                 "not_applicable": [], "requested": [], "runtime": {"php": "8.2"},
             })
         beyond = {b["node"]: b for b in out["tracks"]["Guardrails"]["beyond_horizon"]}
@@ -1028,8 +1028,8 @@ class SuiteDataTests(unittest.TestCase):
         self.assertEqual(stages["phpstan-phpunit"]["requires"], ["phpstan-level-0", "phpunit"])
         self.assertEqual(stages["phpstan-level-1"]["waits_for"], ["phpstan-phpunit"])
         self.assertEqual(stages["phpstan-tests"]["track"], "Guardrails")
-        self.assertEqual(stages["phpstan-tests"]["requires"], ["phpstan-phpunit"])
-        self.assertEqual(stages["phpstan-level-6"]["waits_for"], ["phpstan-tests"])
+        self.assertEqual(stages["phpstan-tests"]["requires"], ["phpstan-level-6"])
+        self.assertEqual(stages["phpstan-level-6"]["waits_for"], [])
         base = ["composer", "php-cs-fixer-adoption", "phpstan-level-0"]
         out = self.compute({"fulfilled": base})
         reasons = {w["node"]: w["reason"] for w in out["tracks"]["Safety Net"]["withheld"]}
