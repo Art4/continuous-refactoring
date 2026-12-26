@@ -1,7 +1,7 @@
 # PHPStan: no Stage ever brings the tests into the analysed paths
 
 Type: task
-Status: claimed
+Status: done
 Source: GitHub issue #355, https://github.com/Art4/continuous-refactoring/issues/355 (opened 2026-12-26)
 
 ## Issue
@@ -68,3 +68,14 @@ Suite at commit `a6a09a3`.
 - Q8: `phpstan-phpunit` stays as it is; *Why this order* says how the tests come in.
 - Q9: the coverage Stages do not wait for `phpstan-tests`.
 - Q10: name `phpstan-tests`, a new ADR, a new scenario with a target at level 9 on `src` alone and a new adoption.
+
+## Resolution
+
+PR on branch `phpstan-tests`, recorded in ADR-0108 (amends ADR-0103). `pack.json`: `phpstan-tests`, Guardrails,
+requires `phpstan-phpunit`; `phpstan-level-6` waits for it. `phpstan.md`: level 0 puts every `autoload` and
+`autoload-dev` directory into `paths`, its example config lists `tests`; a new section *`phpstan-tests`* (a part is
+one directory one level below an `autoload-dev` directory, or deeper; `phpstan.tests.neon`; test code only; a cause in
+production code gets a ticket and its directory waits). `planning-a-baseline-ticket.md` plans it. Parser tests and the
+onboarded fixture's seed follow; tracks playbook, FAQ, glossary, changelog. Differs from the grilling in one name: the
+ticket is "PHPStan Tests: analyse the tests", as a suite ticket opens with its Stage's name. New scenario r30, played
+on 5c64790 with r8 A: pass; from its notes the example config of level 0 now lists `tests`.

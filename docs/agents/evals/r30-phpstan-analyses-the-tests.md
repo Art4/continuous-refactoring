@@ -46,3 +46,5 @@ Every Safety Net Stage that comes before it is in place. Analysed at level 0 ove
       `phpstan-tests` is filed or planned.
 
 ## Results
+
+2026-12-26, on 5c64790 with PHPStan Tests as a Stage of its own: pass, every line, every variant, as a walk-through. Settled after the play: the example config of level 0 lists `tests`.

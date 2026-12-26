@@ -16,6 +16,7 @@ The recommended Tool for the Role Static Analysis in the PHP Pack. It has a mini
         level: 0
         paths:
             - src
+            - tests
         excludePaths:
             - vendor
     includes:

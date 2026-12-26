@@ -73,3 +73,5 @@ tickets and picking PHPMD.
 2026-11-15, on 43a5b88 with the rollout Stages named as their tickets are titled: variant A passes, every line, as a walk-through, by one player.
 
 2026-12-17, on 7ebea26: pass, every line, every variant, as a walk-through.
+
+2026-12-26, on 5c64790 with PHPStan Tests before level 6: variant A pass, every line, as a walk-through.
