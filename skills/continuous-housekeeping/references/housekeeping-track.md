@@ -153,8 +153,7 @@ A unit that goes through only by keeping or installing a version with an advisor
 that cannot be made green — → the branch keeps only what is green, and what is left goes to step 6. Nothing is left on the branch → no merge
 request; step 6.
 
-Housekeeping keeps current what the target already has. A tool the target lacks is a ticket of the tooling Tracks,
-which the re-check proposes.
+Housekeeping keeps current what the target already has; a tool it lacks is a ticket the re-check proposes.
 
 *Done when* the unit's work is committed and green, or handed to step 6.
 
@@ -311,8 +310,9 @@ the Packs gained, and the tickets filed for them.
 1. **Scanner** — the one the target's own secret scanning invokes, read from its CI job or its config
    (gitleaks, detect-secrets, trufflehog or the like), with the file of known findings the target keeps for it, so
    that those stay quiet. The target has none → a scanner this run executes as a binary or a Docker image, writing
-   nothing to the target, no file of known findings either. None can run → say in the closing report what is missing, and go on; the next
-   run tries again.
+   nothing to the target, no file of known findings either. Either runs with the value masked in its output
+   (gitleaks: `--redact`), else into a file outside the target, read for place and rule only.
+   None can run → the closing report says what is missing.
 2. **Range** — read the Housekeeping ticket's description for the line *The whole history*, below; it is missing →
    look for it in the closed Housekeeping tickets, newest first.
    - **Not found** → the whole history: every commit of every branch and tag.

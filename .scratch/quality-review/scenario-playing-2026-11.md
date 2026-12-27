@@ -722,3 +722,10 @@ about 45k). Named once: no redaction asked of the run's own scanner, whose outpu
 the conversation; nothing says to point the human to rotating the secret or to a private record of it; the new
 Housekeeping ticket gives no reason for a held-back line; the target's language for the line when the fixture names
 none. Named again: which date a held-back line carries; step 5 holding the line back for a finding step 6 then files.
+
+**r31 A on the scanner masking the value** (2026-12-27, on 330d173; pass, every line; player 97k, judge about 45k).
+Named again: which date a held-back line carries (three times now); step 5 holding the line back for a finding step 6
+then files, so about 700 commits are scanned again (three times); whether the line's own commit is scanned again
+(twice). Named once: whether to mention an older list's window line at all; what a secret's ticket advises, rotating
+the credential; which scanner or image to take and how to trust it; pointing new ideas to the new Housekeeping ticket
+while the old one is in review.
