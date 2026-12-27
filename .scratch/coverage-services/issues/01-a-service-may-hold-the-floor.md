@@ -23,3 +23,7 @@ a second floor beside the first, and every merge request would raise it.
 - Codecov's documentation, read 2026-12-27: `target: auto` compares with the base commit, `informational: true` always passes.
   What Codecov does without a configuration file was not found there, so the text does not claim it and has the run read
   the checks.
+
+## Resolution
+
+PR #376. The rule stands in `coverage-service.md`. Played: r36 A and B, pass, every line.
