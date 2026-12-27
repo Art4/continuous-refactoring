@@ -788,3 +788,11 @@ judged again at pick-up (B). Named once, A: the form of **Blocked by** in `filin
 though its bullet settles it; a bug ticket naming a test that is only on the branch; a bug found in the design step,
 filed only in the implement step. Named once, B: a paragraph in `track-scan.md`, *Judging*, splits the bullet list. The scenario's own gap: it does not say that the
 Safety Net's Stages have tickets.
+
+**Two real runs on a JavaScript target, on tests that assert and on the coverage floor** (2026-12-27, on 5bc7ce2; both merged; runs 394k, their
+reviewers 181k). The second met a coverage number that swings, found the random test data and fixed one value, with no rule in the text;
+it had seen the user's question about it, so this shows that an agent can settle it, not that it notices by itself. Named once each:
+a bug read in the code that no test shows (`filing-a-ticket.md`; r34 A named it too); "request changes" on the description alone, which needs no
+build and no push (`reviewing-a-merge-request.md`); the line between an idea and a structural candidate (r34 A too); a Stage's Name that says no
+action, used as a title; whether a Stage without named repairs may change a test; which of several fitting releases of a tool to take; where the
+project's review skill is looked for; how a restriction in plain words maps to Roles.

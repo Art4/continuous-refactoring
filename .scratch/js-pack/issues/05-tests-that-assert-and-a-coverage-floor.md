@@ -32,3 +32,4 @@ The JavaScript Pack stops at a test runner and ESLint; nothing keeps coverage fr
 ## Resolution
 
 PR #380. r37 A and B passed; the text was made clearer afterwards, as named in the pull request.
+Two real runs on a target built both Stages from this branch; the text needed no change for them.
