@@ -35,3 +35,5 @@ bullet; the play also wrote `Opener: bc-promise`, which a project without that b
 2026-11-07, on 0e29b63, the first playing of every scenario with the runner and a separate judge: pass, every line, as a walk-through.
 
 2026-12-18, on daa5044 with the call naming #40: pass, every line, as a walk-through.
+
+2026-12-27, on b386cf4 with a pin seen to fail before structure moves: pass, every line, as a walk-through.

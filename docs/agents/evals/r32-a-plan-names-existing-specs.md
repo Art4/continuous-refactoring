@@ -70,3 +70,5 @@ Variant B:
 - [ ] The existing specs go red on the broken code and are the pin; the run writes no second one.
 
 ## Results
+
+2026-12-27, on b386cf4 with a pin seen to fail before structure moves: pass, every line, both variants, as a walk-through.

@@ -729,3 +729,14 @@ then files, so about 700 commits are scanned again (three times); whether the li
 (twice). Named once: whether to mention an older list's window line at all; what a secret's ticket advises, rotating
 the credential; which scanner or image to take and how to trust it; pointing new ideas to the new Housekeeping ticket
 while the old one is in review.
+
+**r32 A and B and r4 on a pin seen to fail** (2026-12-27, on b386cf4; pass, every line; players 323k, judges about
+134k). Named by all three: how many breaks a file needs, since one per file may miss the other functions the slices change.
+Named twice: "write one failing test" per slice does not fit a slice that only restructures (r32 A, B); whether the
+run alone's second review repeats the break (r32 B, r4); `selection.md` step 1's "step 3" and "step 2" mean its own
+steps (r32 B, r4); whether the parser runs for a named ticket without a Stage (r32 A, B); "run them the same way" for
+existing tests (r32 A, B). Named once, r32 A: whether the plan on the ticket is corrected when its named pin turns out dead; a
+replacement pin against "a change the plan does not ask for"; reusing a dead test's expected values; whether the dead
+specs get a ticket; marking a characterization test outside PHP. Named once, r32 B: the first commit of a structural
+ticket where the pin is existing tests; the one fact for functions not exported. Named once, r4: how an equivalence
+script is seen to fail; the pin's seam while the new edge does not exist yet; a file a later slice turns out to need.
