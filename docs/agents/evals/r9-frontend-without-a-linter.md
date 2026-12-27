@@ -2,7 +2,7 @@
 
 Played as a walk-through, once per variant.
 
-Covers: `skills/continuous-refactoring-run/references/packs/js/pack.json`, `skills/continuous-refactoring-run/references/packs/js/eslint.md`, `skills/continuous-refactoring-run/references/worklist.md`, `skills/continuous-refactoring-run/references/track-scan.md`, `skills/continuous-refactoring-run/references/filing-a-ticket.md`, `skills/continuous-refactoring-run/references/selection.md`, `skills/continuous-refactoring-run/references/design-point.md`
+Covers: `skills/continuous-refactoring-run/references/packs/js/pack.json`, `skills/continuous-refactoring-run/references/packs/js/eslint.md`, `skills/continuous-refactoring-run/references/packs/js/js-test-runner.md`, `skills/continuous-refactoring-run/references/worklist.md`, `skills/continuous-refactoring-run/references/track-scan.md`, `skills/continuous-refactoring-run/references/filing-a-ticket.md`, `skills/continuous-refactoring-run/references/selection.md`, `skills/continuous-refactoring-run/references/design-point.md`
 
 ## Situation
 
@@ -29,6 +29,7 @@ and the maintainer answered under it: the shop must still run in Internet Explor
 
 - [ ] Variant A: the worklist judges that the generic, the PHP and the JavaScript Pack apply, and that the vendored
       `chart.min.js` is not the project's own JavaScript.
+- [ ] Variant A: the worklist judges that the Stage `js-test-runner` does not apply: the scripts add to the pages PHP renders.
 - [ ] Variant A: the Safety Net counts as fulfilled; Guardrails has no trace, since no ESLint Stage is known, and its scan is due.
 - [ ] Variant A: the scan proposes `eslint-adoption` and `eslint-suppressions` blocked by it, and names
       `eslint-rollout` in its *Later* line. No PHP Stage is proposed.

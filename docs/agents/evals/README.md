@@ -68,6 +68,7 @@ has the line and that each path exists; which files belong on it is the author's
 | `r28-housekeeping-beside-dependabot` | Housekeeping | walk-through |
 | `r31-the-secret-scan-line-moves-on` | Housekeeping | walk-through |
 | `r32-a-plan-names-existing-specs` | a run | walk-through |
+| `r33-javascript-that-is-a-program` | a run | walk-through |
 
 ## Playing one
 

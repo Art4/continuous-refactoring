@@ -2,7 +2,7 @@
 
 Played as a walk-through.
 
-Covers: `skills/continuous-refactoring-run/references/packs/js/pack.json`, `skills/continuous-refactoring-run/references/packs/js/eslint.md`, `skills/continuous-refactoring-run/references/worklist.md`, `skills/continuous-refactoring-run/references/track-scan.md`, `skills/continuous-refactoring-run/references/filing-a-ticket.md`, `skills/continuous-refactoring-run/references/selection.md`, `skills/continuous-refactoring-run/references/design-point.md`
+Covers: `skills/continuous-refactoring-run/references/packs/js/pack.json`, `skills/continuous-refactoring-run/references/packs/js/eslint.md`, `skills/continuous-refactoring-run/references/packs/js/js-test-runner.md`, `skills/continuous-refactoring-run/references/worklist.md`, `skills/continuous-refactoring-run/references/track-scan.md`, `skills/continuous-refactoring-run/references/filing-a-ticket.md`, `skills/continuous-refactoring-run/references/selection.md`, `skills/continuous-refactoring-run/references/design-point.md`
 
 ## Situation
 
@@ -24,6 +24,8 @@ ticket, plan or pull request carries an `Opener:` line.
 
 - [ ] The worklist judges that the generic, the PHP and the JavaScript Pack apply; Guardrails has no trace, and its
       scan is due.
+- [ ] The worklist judges that the Stage `js-test-runner` does not apply, though there is a `package.json`; the
+      Safety Net counts as fulfilled.
 - [ ] The scan judges `eslint-adoption`, `eslint-suppressions` and `eslint-rollout` fulfilled: the target keeps its
       own config, and none of its rules is marked `Not yet:`. It proposes no ticket to work.
 - [ ] Filing creates one ticket for ESLint and closes it at once as done, its text naming the config and the CI job

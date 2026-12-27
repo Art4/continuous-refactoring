@@ -881,7 +881,7 @@ class SuiteDataTests(unittest.TestCase):
 
     def test_the_tracks_hold_the_stages_a_ticket_is_filed_for(self):
         out = self.compute({})
-        self.assertEqual(len(out["tracks"]["Safety Net"]["nodes"]), 19)
+        self.assertEqual(len(out["tracks"]["Safety Net"]["nodes"]), 20)
         self.assertEqual(len(out["tracks"]["Guardrails"]["nodes"]), 31)
         listed = {n["node"] for t in out["tracks"].values() for n in t["nodes"]}
         self.assertNotIn("psalm", listed)
@@ -1201,15 +1201,25 @@ class JsPackTests(unittest.TestCase):
         out = self.compute({"packs": ["generic", "php"]})
         return [n["node"] for n in out["tracks"]["Safety Net"]["nodes"]]
 
-    def test_its_stages_are_guardrails_alone(self):
+    def test_eslints_stages_are_guardrails_alone(self):
         out = self.compute({"packs": ["generic", "php", "js"]})
         self.assertEqual([n["node"] for n in out["tracks"]["Guardrails"]["nodes"] if n["node"].startswith("eslint")],
                          ["eslint-adoption", "eslint-suppressions", "eslint-rollout"])
         self.assertFalse([n for n in out["tracks"]["Safety Net"]["nodes"] if n["node"].startswith("eslint")])
 
-    def test_it_holds_the_safety_net_back_in_nothing(self):
+    def test_a_program_without_a_test_runner_has_no_safety_net(self):
+        seed = {"packs": ["generic", "js"], "fulfilled": ["ci-runner", "editorconfig"]}
+        out = self.compute(seed)
+        self.assertFalse(out["safety_net_fulfilled"])
+        self.assertEqual(out["tracks"]["Safety Net"]["workable"], ["js-test-runner"])
+        self.assertEqual(out["tracks"]["Guardrails"]["workable"], [])
+        seed["fulfilled"].append("js-test-runner")
+        self.assertTrue(self.compute(seed)["safety_net_fulfilled"])
+
+    def test_scripts_beside_php_hold_the_safety_net_back_in_nothing(self):
         fulfilled = [s for s in self.safety_net() if s != "roave-bc-check"]
-        seed = {"packs": ["generic", "php", "js"], "fulfilled": fulfilled, "not_applicable": ["roave-bc-check"]}
+        seed = {"packs": ["generic", "php", "js"], "fulfilled": fulfilled,
+                "not_applicable": ["roave-bc-check", "js-test-runner"]}
         out = self.compute(seed)
         self.assertTrue(out["safety_net_fulfilled"])
         self.assertIn("eslint-adoption", out["tracks"]["Guardrails"]["workable"])
@@ -1220,6 +1230,13 @@ class JsPackTests(unittest.TestCase):
         filled = {(r["role"], r["scope"]): r["filled_by"] for r in out["roles"]}
         self.assertEqual(filled[("static-analysis", "php")], "phpstan")
         self.assertEqual(filled[("static-analysis", "js")], "eslint")
+
+    def test_a_php_test_runner_does_not_stand_for_the_javascript_one(self):
+        out = self.compute({"packs": ["generic", "php", "js"], "fulfilled": ["composer", "phpunit"]})
+        filled = {(r["role"], r["scope"]): r["filled_by"] for r in out["roles"]}
+        self.assertEqual(filled[("testing", "php")], "phpunit-runner")
+        self.assertIsNone(filled[("testing", "js")])
+        self.assertIn("js-test-runner", out["tracks"]["Safety Net"]["workable"])
 
     def test_its_stages_do_not_appear_where_it_does_not_apply(self):
         out = self.compute({"packs": ["generic", "php"]})
