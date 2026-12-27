@@ -69,11 +69,12 @@ Before this shape, Housekeeping worked from a template with a rhythm and a ticke
 
 ## The ideas
 
-Anyone — you, or an agent in the middle of feature work — can leave a refactoring idea as a comment on the open Housekeeping ticket. A run that takes the ideas up sorts each one:
+Anyone — you, an agent in the middle of feature work, or a run of the suite — can leave a refactoring idea as a comment on the open Housekeeping ticket. A run that takes the ideas up sorts each one:
 
 | The idea | What happens |
 |---|---|
 | changes structure and keeps behaviour, needs no choice between designs, touches code that tests or a tool cover, and reads as a few commits | **carried out**, in one or more commits of its own, so you can review and revert it by itself |
+| was turned down by you in a comment after it, "not the second one" say | **left alone**, and not noted again |
 | is a refactoring, but bigger than that | **proposed as a ticket of its own**, where it gets a plan and its own review |
 | changes what the application does, or asks for something other than a change of structure — a command to run, a dependency, CI, credentials | **left alone**, with the reason said |
 
@@ -81,9 +82,19 @@ The run opens the next Housekeeping ticket as it starts, so ideas you leave duri
 
 ### The line in `AGENTS.md`
 
-> **Refactoring ideas.** When you notice a possible refactoring while doing other work, ask the human whether to note it. Once they agree, post it as a comment on the open Housekeeping ticket: where it is, what would change, and why. When two Housekeeping tickets are open, ask the human which one, and recommend the younger.
+> **Refactoring ideas.** When you come across a possible refactoring while doing other work, post it as a comment on the open Housekeeping ticket, without asking first: where it is, what would change, and why. One comment per idea, and only for a change to the structure of the code that keeps its behaviour. Leave out what a ticket names already or a human turned down, closed tickets included. Bugs, security weaknesses and credentials do not go there: tell the human. When two Housekeeping tickets are open, take the younger.
 
-It turns the Housekeeping ticket into the place where ideas from feature work land instead of getting lost. An agent asks you before commenting, because a comment on your tracker is a write you did not ask for. Two tickets are open for a while each time the ideas are taken up; the younger is the one that collects.
+It turns the Housekeeping ticket into the place where ideas land instead of getting lost. The paragraph is also the setting:
+
+| The paragraph | Agents and the suite's runs |
+|---|---|
+| as above, the default | note ideas without asking |
+| in its asking form, "once the human you work with has agreed to it" | ask first; an autonomous run only names its ideas in its report |
+| missing | the suite's runs note none and name them in their report |
+
+You agree to the paragraph once, when Housekeeping is set up, and can edit it at any time. The older paragraph, which asks before each idea, keeps working as the asking form; ask `/continuous-housekeeping` for the new one.
+
+A run of the suite notes what its own review left for later and what it came across while reading the code. A run that carries out ideas from the ticket notes none of its own, so the ticket does not feed itself. Two tickets are open for a while each time the ideas are taken up; the younger is the one that collects.
 
 ## The secret scan
 

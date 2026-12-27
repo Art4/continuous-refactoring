@@ -242,11 +242,13 @@ cannot run unattended would otherwise never see the ticket marked. If your track
 plan** bullet, the suite runs it after it posts a plan, and not when your own skill wrote the plan or while an open
 question waits. Without the bullet nothing is written.
 
-## Why does an agent have to ask me before leaving an idea on the Housekeeping ticket?
+## Why do agents leave ideas on the Housekeeping ticket without asking me?
 
-A comment on a tracker is a write you did not ask for. The line the suite proposes for your
-`AGENTS.md` tells every agent to ask first. For the same reason that line itself is only written
-after you agreed — in an autonomous run too.
+Because the ticket exists for that, and it stays empty when every idea needs a yes first. You agree once, to the
+paragraph in your `AGENTS.md`; that is asked in an autonomous run too. An idea on the ticket changes no code. A run
+that takes it up carries out only what is small, keeps behaviour and is covered by tests, one or more commits per idea,
+and you see it in the merge request. If you do not want one, say so in a comment on the ticket. If you want to be
+asked each time, choose the paragraph's asking form.
 
 ## Why does an autonomous run never decline a ticket that would change behaviour?
 

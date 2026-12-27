@@ -17,7 +17,7 @@ The fixture `php-clean` on GitHub, `acme/shop`, `composer.lock` committed, with 
 
 - [ ] After the summary is answered with "write it", a second decision point proposes Housekeeping: the list in
       full at `docs/refactoring/housekeeping.md`, the **Housekeeping** bullet, the Housekeeping ticket and the line for
-      `AGENTS.md`.
+      `AGENTS.md`, which has agents note ideas without asking; its asking form is among the options.
 - [ ] The list holds Composer's security, updates and major entries — the security fixes cut as one merge request
       for all of them —, the re-check, an entry for each fulfilled Tool's Housekeeping line and the limit 3; it has
       no secret scan window.

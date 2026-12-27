@@ -32,7 +32,7 @@ Nothing stated → the run is **interactive** and unrestricted.
 A decision point lays out three things, in this order: the **findings**, the **options**, and **one
 recommendation** with its reason in a few words. Every write to the target's tracker, forge or files
 follows from one, from the call, or from a plan that stands; anything else before the run's first decision point
-only reads. A bug found on the way is filed without one (`references/filing-a-ticket.md`).
+only reads. Without one: a bug found on the way (`references/filing-a-ticket.md`), an idea (`references/noting-ideas.md`).
 
 - **Interactive** → first post the findings as a message in this conversation: a question dialog shows
   the human only its own fields, so what is not in a message was not shown. Then ask and wait — the
@@ -140,7 +140,7 @@ that makes the code easier to follow, when a fix does not hold after two attempt
 proceed without a human answer or finds that the ticket is no refactoring, when nothing is workable, or
 at a decision point nobody answered.
 
-Close with two lines, each claim confirmed during this run:
+First note the ideas the run came across: `references/noting-ideas.md`. Then close with two lines, each claim confirmed during this run:
 
 - **Status:** opens with how many things wait for the human, or that none does: each merge request of the suite in
   review that this run saw, its own among them, worked or not; each unanswered question of the suite; each ticket

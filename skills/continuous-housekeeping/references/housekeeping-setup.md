@@ -45,7 +45,7 @@ or branch (`worklist.md`, *A ticket's merge request*):
   bullet; the Housekeeping ticket; the line for the instruction file, and that the file is new where it is; a ticket step 1 found, with the proposal for
   it. Shortened, the human would agree to a text they have not read.
 - **Options:** set it up as laid out (the recommendation); change the path, an entry or the limit,
-  then this decision point again; set it up without the line in the instruction file; not now.
+  then this decision point again; set it up with the line in its asking form, or without it; not now.
 - **The line in the instruction file** changes `AGENTS.md`, so a human is asked in every mode. Unanswered or
   declined, it is left out and the closing report says so.
 - **Not now** → nothing is written, and there is nothing to work (`housekeeping-track.md`).
@@ -110,10 +110,14 @@ and its cut. One with no check runs on every run.
 With the target's tracker file in place of `<the tracker file>`:
 
 ```markdown
-**Refactoring ideas.** When you notice a possible refactoring while doing other work, ask the human whether to note it. Once they agree, post it as a comment on the open Housekeeping ticket (`<the tracker file>`, **Housekeeping**): where it is, what would change, and why. When two Housekeeping tickets are open, ask the human which one, and recommend the younger.
+**Refactoring ideas.** When you come across a possible refactoring while doing other work, post it as a comment on the open Housekeeping ticket (`<the tracker file>`, **Housekeeping**), without asking first: where it is, what would change, and why. One comment per idea, and only for a change to the structure of the code that keeps its behaviour. Leave out what a ticket names already or a human turned down, closed tickets included. Bugs, security weaknesses and credentials do not go there: tell the human. When two Housekeeping tickets are open, take the younger.
 ```
 
-A call that asks for the line after the setup gets it in that call's unit, committed by itself.
+That is the default. A human who wants to see each idea first gets the **asking form**: "without asking first" becomes
+"once the human you work with has agreed to it". The paragraph is the setting; the suite's own runs follow it too
+(`noting-ideas.md`). An existing one is never rewritten unasked.
+
+A call that asks for the line after the setup, or for its other form, gets it in that call's unit, committed by itself.
 
 ## A list without a ticket
 

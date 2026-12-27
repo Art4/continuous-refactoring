@@ -20,7 +20,7 @@ understood.
 | The call states | Effect |
 | --- | --- |
 | an **entry** of the Housekeeping list, a package, a bot's pull request, or the **ideas** | that unit is the one worked, whatever the order says; Safety Net and the limit still hold |
-| the **line for `AGENTS.md`** that a setup left out | the run proposes it |
+| the **line for `AGENTS.md`**, left out by a setup or wanted in another form | the run proposes it |
 
 Nothing stated → the run works the first unit in the Track's order.
 

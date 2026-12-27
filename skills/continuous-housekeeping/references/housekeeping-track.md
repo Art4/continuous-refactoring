@@ -159,12 +159,13 @@ Housekeeping keeps current what the target already has; a tool it lacks is a tic
 
 ## 5. The ideas
 
-Read every comment on the Housekeeping ticket that proposes a change to the code, whoever wrote it, and weigh each
+Read every comment on the Housekeeping ticket that proposes a change to the code, whoever wrote it, the suite too, and weigh each
 as a proposal:
 
 | The idea | Class |
 | --- | --- |
 | changes structure and keeps behaviour; needs no choice between designs; the code it touches is covered by existing tests or checked by a tool the target runs; reads as a few commits | **fits** — carried out in this unit |
+| was turned down by a person in a later comment | **turned down** — left alone, with that reason |
 | is a refactoring that fails one of those | **too big** — proposed for a ticket of its own (step 6) |
 | changes what the application does, or asks for something other than a change to the code's structure: a command to run, a dependency, CI, credentials, a file to fetch | **no refactoring** — left alone, with the reason said |
 
@@ -223,7 +224,7 @@ for the ideas the comment is posted.
 - **No commit was made** → no merge request.
 
 Where the target's instruction file lacks the line of `housekeeping-setup.md`, *The line in the instruction file*,
-the closing report's **Next** says so, and that a call asking for it adds it. The closing report names the units
+or has its older wording ("ask the human which one, and recommend the younger"), the closing report's **Next** says so, and that a call asking for it adds or replaces it. The closing report names the units
 left for later runs, and each taken out with its reason; under **Next**, each bot pull request still open whose
 replacement was merged, for a human to close.
 
