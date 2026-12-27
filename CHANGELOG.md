@@ -4,6 +4,14 @@ All notable changes to this project are documented here. Format inspired by
 [Keep a Changelog](https://keepachangelog.com/), kept flat (no `Added`/`Changed`/`Fixed`
 subcategories) — see `CONTRIBUTING.md`'s "Changelog" section for how entries are produced.
 
+## [0.16.0] - 2026-12-27
+
+- Housekeeping names the branch of the ideas after its hidden line, `housekeeping/ideas-<ticket>`, where your project has no branch convention, like every other Housekeeping branch. A bot repair checks that the check red on the bot's pull request is green on its branch. Open advisories are named by their ID where the audit gives one, with package and version, and a run's Status counts a ticket filed for a found secret as waiting for you and the files left to commit as one thing.
+- Housekeeping's secret scan no longer covers a window of recent commits: each run scans from the commit the Housekeeping ticket's line names up to the default branch's HEAD, and each next Housekeeping ticket moves that line on to the commit the latest scan reached. No commit is skipped, however long Housekeeping did not run. A finding left without a ticket holds the line back, so it comes up on every run until it has a ticket or stands in your scanner's file of known findings; one outside the default branch keeps the whole history scanned. The list's **secret scan window** line is no longer read and can be removed.
+- Housekeeping now bundles the security fixes: one merge request for every advisory of a package manager, as the patch and minor updates already were, instead of one per package. A fix that breaks the tests or has no fixed version within reach leaves the bundle for a ticket of its own; a fix that needs a new major version stays in it and is named in the description. Its hidden line names the package manager, `security composer`. A list written by an earlier setup that still says "one merge request per package" for the security entry can be changed to "one merge request for all of them".
+- Housekeeping's secret scan runs its scanner with the secret's value masked in the output (gitleaks: `--redact`), so the value does not reach the conversation either; a scanner that cannot mask writes to a file outside your project, read for the place and the rule only.
+- A run's Status now counts a secret the scan found and left without a ticket among what waits for you, as it already counts one filed as a ticket.
+
 ## [0.15.0] - 2026-12-26
 
 - Housekeeping works from a list in your repository instead of a ticket per cycle: each run checks the list — security advisories, patch and minor updates, major upgrades, the upgrades you add — and works one thing in one merge request, a security fix per package, a major upgrade per package and version, the patch and minor updates together. It keeps no dates: what is due is what the checks report, less what has a merge request open or was turned down, so it can run daily. Nothing that changes a dependency is worked before the Safety Net is in place. The Housekeeping ticket now only collects refactoring ideas. The secret scan covers the recent commits on every run and the whole history once. A run that finds the older template moves it over in a merge request of its own.
@@ -588,6 +596,7 @@ Initial release.
   (#33)
 - Repo prepared for going public. (#37)
 
+[0.16.0]: https://github.com/Art4/continuous-refactoring/compare/0.15.0...0.16.0
 [0.15.0]: https://github.com/Art4/continuous-refactoring/compare/0.14.0...0.15.0
 [0.14.0]: https://github.com/Art4/continuous-refactoring/compare/0.13.0...0.14.0
 [0.13.0]: https://github.com/Art4/continuous-refactoring/compare/0.12.0...0.13.0
