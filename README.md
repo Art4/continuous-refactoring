@@ -33,7 +33,7 @@ The suite keeps **no state of its own**. Your open tickets are the worklist; mer
 declined work and the Housekeeping ticket are found by searching your tracker and your
 forge on every run. What you change there by hand is simply what the next run finds.
 
-The core is [language-neutral](skills/continuous-refactoring-run/references/tooling-model.md), with tools delivered in **Packs**. A [generic Pack](docs/tooling/packs/generic.md) applies to every project; the first language Pack is a **[general PHP project](docs/tooling/packs/php.md)** (code style, Rector, PHPStan, PHPMD and more, with the diagram of what comes after what), grounded in over 20 years of PHP experience and kept up to date with current best practice; a [Twig Pack](docs/tooling/packs/twig-php.md) adds the templates of a PHP project that uses Twig, and a [JavaScript Pack](docs/tooling/packs/js.md) lints a project's own JavaScript with ESLint, alone or beside PHP, and asks for a test runner where that JavaScript is a program of its own. Tools you already run — Psalm instead of PHPStan, Laravel Pint instead of PHP CS Fixer — are recognised and not replaced, and a tool the suite does not know joins through a [Pack of your own](docs/playbooks/own-tool.md). The [tooling overview](docs/tooling/README.md) lists every Role, Tool and Pack.
+The core is [language-neutral](skills/continuous-refactoring-run/references/tooling-model.md), with tools delivered in **Packs**. A [generic Pack](docs/tooling/packs/generic.md) applies to every project; the first language Pack is for a **[general PHP project](docs/tooling/packs/php.md)** (code style, Rector, PHPStan, PHPMD and more, with the diagram of what comes after what), grounded in over 20 years of PHP experience and kept up to date with current best practice; a [Twig Pack](docs/tooling/packs/twig-php.md) adds the templates of a PHP project that uses Twig, and a [JavaScript Pack](docs/tooling/packs/js.md) lints a project's own JavaScript with ESLint, alone or beside PHP, and asks for a test runner where that JavaScript is a program of its own. Tools you already run — Psalm instead of PHPStan, Laravel Pint instead of PHP CS Fixer — are recognised and not replaced, and a tool the suite does not know joins through a [Pack of your own](docs/playbooks/own-tool.md). The [tooling overview](docs/tooling/README.md) lists every Role, Tool and Pack.
 
 ## How it works
 
@@ -43,7 +43,7 @@ recommends the first one, in this fixed order, that has something to work on:
 | Track | What it does | Recommended when |
 |---|---|---|
 | **Safety Net** | Sets up the deterministic checks (test runner, coding standards, static analysis, CI, and a backward-compatibility check where your project promises SemVer) that catch a regression before an agent's own judgement has to | one of its tickets can be worked, or none can and one of its tools was never dealt with |
-| **Guardrails** | Adds further quality and security tooling once the Safety Net is in place (a stricter test runner, coverage floor, tests up to full coverage and a small test for every class, mess detection, stricter static analysis, …) — a few tools, such as security scanners, only when you ask for them — and takes in a large rule set — a code style, PHPMD, PHPStan's strict rules — rule by rule, in merge requests a person can review | the same, once Safety Net is fulfilled |
+| **Guardrails** | Adds further quality and security tooling once the Safety Net is in place (a stricter test runner, coverage floor, tests up to full coverage and a small test for every class, mess detection, stricter static analysis, …), a few tools, such as security scanners, only when you ask for them. It takes in a large rule set (a code style, PHPMD, PHPStan's strict rules) rule by rule, in merge requests a person can review | the same, once Safety Net is fulfilled |
 | **Housekeeping** | Recurring maintenance from a list in your repository — security fixes, dependency updates, major upgrades, a secret scan — one merge request at a time, plus the small refactoring ideas left as comments on its ticket | a check of its list finds work, or it is not set up yet |
 | **Investigation** | Structural refactoring: works the tickets that ask for one, or explores the code for hot spots and deepening opportunities and proposes tickets | nothing above has work |
 
@@ -69,7 +69,7 @@ You or a schedule start the Driver; an agent calls `continuous-refactoring-run` 
 [Driver playbook](docs/playbooks/driver.md) has its settings and what waits for you.
 
 Everything else — choosing a Track, scanning, selecting, planning, implementing, onboarding — is
-reference material these load when a run reaches it. Where your project has its own skills for
+reference material these three load when a run reaches it. Where your project has its own skills for
 planning and implementing, the suite recommends those and uses its own procedures only as a
 fallback.
 
@@ -82,7 +82,7 @@ npx skills@latest add https://github.com/Art4/continuous-refactoring/tree/0.16.0
 ```
 
 The installer asks which agents to install for; add `-a <agent>`, such as `-a opencode`, `-a claude-code` or
-`-a codex`, to name one instead, repeated for several. Add `-g` to install for your user instead of one project. Only the three skills are
+`-a codex`, to name one instead, and repeat it for several. Add `-g` to install for your user instead of one project. Only the three skills are
 installed, nothing else of this repository, and the version in the URL is recorded in `skills-lock.json`.
 
 Always install all three: `continuous-refactoring` and `continuous-housekeeping` read files of
@@ -103,11 +103,11 @@ skills folder (e.g. `~/.config/opencode/skills/`) the same way.
 
 > **Works with other skills, needs none.** The suite is compatible with engineering skills such as [mattpocock/skills](https://github.com/mattpocock/skills) (see [aihero.dev](https://www.aihero.dev/)): where a project has skills for planning or implementing, a run offers to use them. Without any, the first `/continuous-refactoring-run` writes the issue-tracker file itself, and plans and implements its own way.
 
-**Any issue tracker works** that your tracker file describes: `docs/agents/issue-tracker.md`, or the file your `AGENTS.md` names in its place. GitHub, GitLab and local Markdown files come with a ready-made template. For another one — Redmine, Jira — onboarding asks how the suite's few operations work there (how tickets are searched, how a finished one is recognised) and writes the answers into that file. Tickets and merge requests may live in different systems: the tracker is whatever that file describes, merge requests live where the Git remote points.
+**Any issue tracker works**, as long as your tracker file describes it: `docs/agents/issue-tracker.md`, or the file your `AGENTS.md` names in its place. GitHub, GitLab and local Markdown files come with a ready-made template. For another one — Redmine, Jira — onboarding asks how the suite's few operations work there (how tickets are searched, how a finished one is recognised) and writes the answers into that file. Tickets and merge requests may live in different systems: the tracker is whatever that file describes, merge requests live where the Git remote points.
 
 ## Quick start
 
-1. **Call `/continuous-refactoring`.** On a project the suite has not seen, it first asks where your tickets live and how the operations work there, and writes that as one section into your tracker file (`docs/agents/issue-tracker.md` unless your `AGENTS.md` names another) — commit that file. The run ends there; commit, then call it again.
+1. **Call `/continuous-refactoring`.** On a project the suite has not seen, it first asks where your tickets live and how the operations work there, and writes that as one section into your tracker file (`docs/agents/issue-tracker.md` unless your `AGENTS.md` names another). The call ends there: commit that file, then call again.
 2. **Answer the onboarding.** Each question comes with a recommendation, so "yes" moves on.
 3. **Let it work.** The next call starts the Driver: by itself it works up to five rounds, 30 minutes apart, reviews each merge request and merges none of them. Say otherwise in the call ("merge", "ten rounds", "no pause"). For one run alone, `/continuous-refactoring-run` asks at every decision; `/continuous-refactoring-run do it yourself` takes one ticket from selection to an opened merge request.
 4. **Steer it in the call, in your own words:** a Track ("work on Guardrails"), a restriction ("only the Rector tools"), or, for one run alone, a ticket ("ticket 42") or a [Pack of your own](docs/playbooks/own-tool.md) for a tool the suite does not know ("a Pack of its own for Deptrac").
@@ -117,11 +117,11 @@ skills folder (e.g. `~/.config/opencode/skills/`) the same way.
 ## Upgrading
 
 Read the new version's entries in the [CHANGELOG](CHANGELOG.md) first: they name the steps a breaking change
-needs in your project — coming from 0.6.0 or earlier, read the 0.7.0 entry first. Then run the `npx skills add`
+needs in your project — coming from 0.6.0 or earlier, start with the 0.7.0 entry. Then run the `npx skills add`
 command again with the new version in the URL; `--skill '*'` also brings a skill the new version adds.
 
 With a checkout, fetch and check out the new tag (`git fetch --tags && git checkout X.Y.Z`); the symlinks follow
-it, and a new skill needs a symlink of its own: `continuous-refactoring-run` is one.
+it, and a new skill needs a symlink of its own, as `continuous-refactoring-run` did when it was added.
 
 ## Where things live
 
@@ -150,8 +150,8 @@ Everything is in your project, your tracker and your forge — nothing in the co
 | [FAQ](docs/FAQ.md) | Why the suite is designed the way it is |
 | [Known limitations](docs/known-limitations.md) | Limits without a suite-side fix, plus troubleshooting |
 | [Operations reference](skills/continuous-refactoring-run/references/refactoring-operations.md) | The operations the suite needs from a tracker |
-| [Tracker file templates](skills/continuous-refactoring-run/references/tracker-file-templates.md) | The section as written for GitHub, GitLab and Local Markdown, and the bullets a target chooses |
-| [glossary](skills/continuous-refactoring-run/references/glossary.md) | The suite's vocabulary, shipped with the skills |
+| [Tracker file templates](skills/continuous-refactoring-run/references/tracker-file-templates.md) | The section as written for GitHub, GitLab and local Markdown, and the bullets a target chooses |
+| [Glossary](skills/continuous-refactoring-run/references/glossary.md) | The suite's vocabulary, shipped with the skills |
 
 ## Contributing
 
