@@ -810,7 +810,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring-run/references/rejection.md": 900,
     "skills/continuous-refactoring-run/references/reporting-progress.md": 320,
     "skills/continuous-refactoring-run/references/reviewing-a-change.md": 1010,
-    "skills/continuous-refactoring-run/references/reviewing-a-merge-request.md": 825,
+    "skills/continuous-refactoring-run/references/reviewing-a-merge-request.md": 890,
     "skills/continuous-refactoring-run/references/selection.md": 720,
     "skills/continuous-refactoring-run/references/signals.md": 870,
     "skills/continuous-refactoring-run/references/structural-candidate-search.md": 600,

@@ -30,8 +30,8 @@ changes*; one it could not check is named as unchecked.
 
 ## After a rework
 
-Where the merge request's newest verdict, posted as a suite comment, is *request changes* and commits followed the
-one it read, the review follows that verdict instead of starting over:
+Where the merge request's newest verdict, posted as a suite comment, is *request changes* and commits or corrected text followed
+it, the review follows that verdict instead of starting over:
 
 - **The diff since the commit the earlier verdict read** is judged as above; the rest of the earlier review stands,
   and the verdict says so; a finding seen there all the same is still named.
@@ -61,7 +61,10 @@ and its reasons; the options are to follow it (the recommendation), to mark it r
 a draft. Following it:
 
 - *mergeable* → mark it ready (*Draft and ready* there).
-- *request changes* → once: the findings go back to `implement-point.md`, step 3, then its steps 4 and 5, the
+- *request changes*, and every finding is about text on the forge — the description, a comment, a ticket the run wrote → correct it there,
+  with no commit and no push, and hand it back to the same subagent (*After a rework*). This does not use up the one rework
+  below; it is done twice at most, then the merge request stays a draft.
+- *request changes* otherwise → once: the findings go back to `implement-point.md`, step 3, then its steps 4 and 5, the
   push, step 4 of opening the merge request, and a new review. Still not mergeable → it stays a draft.
 - *ask the human* → the question is posted on the merge request; it stays a draft.
 - *waiting* → it stays a draft.
