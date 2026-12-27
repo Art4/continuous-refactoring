@@ -34,3 +34,6 @@ The JavaScript Pack leaves the Role Package Management open, so Housekeeping bui
 ## Resolution
 
 PR #381. r38 A and B passed; how a package is held back was added afterwards, as named in the pull request.
+
+Two real runs on a target used this branch. The first moved CI to `npm ci`; the first wording on holding a package back failed there and was replaced. The second took
+the audit from 89 packages to 70 and from 162 advisories to 90 and left five tickets for the seven direct packages that remain.

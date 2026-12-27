@@ -17,7 +17,7 @@ their counterparts from the installed version's help.
   the one CI installs from stays, and the plan says so. No version is raised here. Also add the Housekeeping entries below to the
   target's Housekeeping list, in place of older ones for npm (`../../implement-point.md`, *Slices every kind of ticket can have*).
 - **Housekeeping:** three entries, also where the Stage does not apply but a `package.json` names dependencies:
-  - *Security:* `npm audit`; check: it reports an advisory; brought up with `npm audit fix`, repeated until it changes nothing, and what is left as *What the audit leaves*, below;
+  - *Security:* `npm audit`; check: it reports an advisory that no open ticket names; brought up with `npm audit fix`, repeated until it changes nothing, and what is left as *What the audit leaves*, below;
     cut: one merge request for all of them.
   - *Updates*, only where a lock file is committed: `npm update --dry-run`; check: it lists a line that starts with `change` (lines with `add` may stay although the lock file is current); brought
     up with `npm update`, repeated the same way; cut: one merge request for all of them. `npm outdated` is no check for it: it shows the direct packages
@@ -31,6 +31,7 @@ their counterparts from the installed version's help.
 
 - **A fix may be a step back.** Where no newer version helps, `npm audit` offers an older one, and calls it a major like any other
   (`isSemVerMajor`). Compare each `fixAvailable` with the version installed; an older one is no fix. So never `npm audit fix --force`, which takes them all.
+- **`npm audit fix` takes no selection.** A package that an update bot's open pull request raises as well may stay in the unit; the description names the overlap.
 - **The Node.js version counts.** npm installs a version whose `engines` leaves out the project's Node.js and only warns (`EBADENGINE`). A version
   that brings a warning the default branch does not give is not within reach. The range of the direct package that pulls it in is narrowed in
   `package.json` to releases that fit, `~26.0.12` for `^26.0.12` say: npm's commands and the checks then keep to it by themselves, where a package only put back would be
@@ -44,7 +45,7 @@ their counterparts from the installed version's help.
 Most of what `npm audit` lists are packages that only depend on a vulnerable one. After the fix, follow `via` down to the packages with an advisory of their
 own, and `effects` up to the direct packages (`isDirect`) that pull them in. Then per **direct package**:
 
-- a newer major version of it brings none of its advisories, and `engines` allows it → it belongs to this unit, as any fix that needs a major;
+- a newer major version of it brings none of its advisories, and `engines` allows it → it belongs to this unit, as any fix that needs a major; `npm audit fix` runs again after it;
 - none does → one ticket per direct package, not one per line of the audit: its title names the package, its text the advisories it pulls in, by ID, and
   why no version helps. Two direct packages behind the same cause, one a plugin of the other or both waiting for the same Node.js version say, share a ticket. A package no longer maintained is named as such with its successor, and an
   `overrides` entry that forces a newer indirect version is at most proposed there: the unit sets none, since the package was never tested with it.
