@@ -805,7 +805,7 @@ the run's own diff; whether the secret scan's line alone opens a decision point 
 `package.json`; how much of a Tool's text belongs in a Housekeeping entry; "merge request" in the list's template against the forge's own word; the search word `npm` hits nearly
 every ticket; a new security entry waits behind all of Guardrails, and no report says so.
 
-**Two real runs on a JavaScript target, on npm** (2026-12-27, on 9e04748, 1442b21; both merged; runs 496k, their reviewers 296k). Settled in the same PR: holding a package
+**Two real runs on a JavaScript target, on npm** (2026-12-27, on 9e04748, 1442b21; both merged; runs 496k, their reviewers 304k). Settled in the same PR: holding a package
 back so that it lasts, which lines of the updates check count, `npm audit fix` again after a major, an advisory with an open ticket in the check, the overlap with an
 update bot, where Jasmine 7 reads its switch. Named again: "request changes" on a text alone, a description or a ticket, still ends the run with a draft after one rework
 (`reviewing-a-merge-request.md`; both runs, and one on 5bc7ce2): in the second run no finding ever touched the commits; whether one subagent may do both reviews; where the project's review
