@@ -4,7 +4,7 @@ The playbook for humans. The skill does the work; this document explains how you
 
 ## What it is
 
-Recurring maintenance — a fix for each security advisory, the patch and minor updates of your dependencies, their major upgrades, a secret scan, a re-check of the project's quality tooling — plus the small refactoring ideas that come up during other work.
+Recurring maintenance — the fixes for security advisories, the patch and minor updates of your dependencies, their major upgrades, a secret scan, a re-check of the project's quality tooling — plus the small refactoring ideas that come up during other work.
 
 It is built from two things in your project:
 
@@ -31,7 +31,7 @@ A run with nothing to do ends quickly. Call `/continuous-housekeeping` as often 
 
 **The limit.** The list says how many Housekeeping merge requests may be open at once, 3 unless you change it. Once reached, a run only repairs what is open and replaces red bot pull requests; the bots' own pull requests do not count.
 
-**Safety Net first.** Until your tests are in place, Housekeeping changes no dependency — on a direct call too. An update the tests cannot check cannot be trusted. The secret scan, the ideas and the re-check still run, and the closing report names open advisories by name.
+**Safety Net first.** Until your tests are in place, Housekeeping changes no dependency — on a direct call too. An update the tests cannot check cannot be trusted. The secret scan, the ideas and the re-check still run, and the closing report names the open advisories.
 
 ## Renovate and Dependabot
 
@@ -54,7 +54,7 @@ Without a forge the line is a commit trailer, and a branch that is not merged ye
 
 The onboarding proposes Housekeeping right after its summary, so ideas have a place from the first day. Declined there, the first call that finds no Housekeeping mechanism proposes it. Either way it is a single decision point:
 
-- **the list**, with a recommended path and its entries: the security fixes, the updates and the major upgrades for each package manager your project uses — with the commands for it, from the suite's Packs —, the re-check of the tooling, and one entry for each tool already in place that needs recurring attention;
+- **the list**, with a recommended path and its entries: the security fixes, the updates and the major upgrades for each package manager your project uses (with the commands for it, from the suite's Packs), the re-check of the tooling, and one entry for each tool already in place that needs recurring attention;
 - **the limit**, the number of Housekeeping merge requests open at once;
 - **the Housekeeping ticket**;
 - **one line for your `AGENTS.md`** (below), in a new `AGENTS.md` where your project has neither that file nor a `CLAUDE.md`. This one is asked of you in every mode; an autonomous run that gets no answer leaves it out and says so.
@@ -98,7 +98,7 @@ A run of the suite notes what its own review left for later and what it came acr
 
 ## The secret scan
 
-Every run first scans the commits your default branch gained since the commit the Housekeeping ticket names. The first run after the setup scans the whole history once, which may take a while on a long one; the Housekeeping ticket then names, in a line, the commit it reached, and each next Housekeeping ticket names the commit the latest scan reached. So no commit is skipped, however long Housekeeping did not run; the runs in between scan the same commits again, which a scanner does in seconds. It uses the secret scanner your project already runs, with that scanner's own list of known findings. Without one, the agent runs a scanner of its own (gitleaks, for instance) without adding anything to your project.
+Every run first scans the commits your default branch gained since the commit the Housekeeping ticket names. The first run after the setup scans the whole history once, which may take a while on a long one; the Housekeeping ticket then names, in a line, the commit it reached, and each next Housekeeping ticket names the commit the latest scan reached. So no commit is skipped, however long Housekeeping did not run; the runs in between scan the same commits again, which a scanner does in seconds. The scan uses the secret scanner your project already runs, with that scanner's own list of known findings. Without one, the agent runs a scanner of its own (gitleaks, for instance) without adding anything to your project.
 
 A finding is reported by place only — the scanner runs with the value masked, and the secret's value is written nowhere. One that already has a ticket, open or closed, is not reported again. Where people outside the project can read the tracker, the recommendation is to file no ticket for a finding and to tell you in the conversation; such a finding comes up again on every run until it has a ticket or stands in your scanner's file of known findings, since the line on the Housekeeping ticket does not move past it. One found outside the default branch keeps the whole history scanned on every run until then.
 
