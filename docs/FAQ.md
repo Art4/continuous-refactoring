@@ -329,6 +329,15 @@ baseline with entries leaves its level unfulfilled, and at level 5 that would re
 structural work. One level for both keeps one config and one chain:
 every later level raises the tests too.
 
+## My project uses Codecov — do I get a second coverage floor?
+
+No, not where Codecov, or a service like it, fails a merge request that lowers the project's coverage: that is the
+floor, and the suite writes no `.coverage-floor` beside it. Where the service only shows numbers and its check always
+passes, nothing stops coverage from falling, so the suite proposes a floor of its own and leaves the service as it is. Where the
+repository does not tell which it is, the suite asks on the ticket. It never sets such a service up: that takes an
+account and sends your data to a third party. It keeps measuring locally either way, since it needs the numbers per
+class.
+
 ## Why does the suite make PHPUnit stricter in three steps, after setting it up?
 
 Out of the box, PHPUnit passes a test that asserts nothing, prints, triggers a warning or a deprecation, or works

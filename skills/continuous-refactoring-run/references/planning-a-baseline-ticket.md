@@ -73,5 +73,5 @@ or, measured over the run its Stage names (`--group small,adapter,intent-unclear
    the part takes the stretches that do, and the plan names the lines left.
 
 *Done when*: the coverage-enabled run is green, the part's class is at 100 % or what is left is named as left or
-blocked, and `.coverage-floor` holds the value step 4 of `implement-point.md` measured locally, rounded down to the decimals the file holds; that commit is no slice of its own, step 4 makes it. `This merge request`
+blocked, and `.coverage-floor`, where there is one (`coverage-service.md`), holds the value step 4 of `implement-point.md` measured locally, rounded down to the decimals the file holds; that commit is no slice of its own, step 4 makes it. `This merge request`
 names the class, the lines left, the tickets filed, and the bugs filed (`implement-point.md`, step 3).

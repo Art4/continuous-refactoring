@@ -770,3 +770,11 @@ a hand commit. Named once, the real run: a scan announces `eslint-rollout` as "L
 which the suppressions file does not hold, belong to no ticket; ESLint's Housekeeping entry rarely finds anything, since a stale
 record already turns CI red; no path for a bug a linter finds, which was reported only; the **Candidate** listing came back empty right after
 filing and was complete seconds later. Named again: whether Housekeeping's checks run at Track choice when an earlier Track wins.
+
+**r36 A and B on a coverage service** (2026-12-27, on 37cffe6; pass, every line; players 286k, one judge for both 55k).
+Settled in the same PR: the service's check going red where a Stage may measure the floor anew (A); the floor's CI step
+after the upload (B). Named twice: whether to read the checks on the forge where the configuration settles the verdict; the
+scenario's own state, in which Infection has a closed ticket though the Stage it requires has none. Named once, A: nobody is named to remove a
+tolerance `test-coverage-complete` does not accept; an in-place ticket per Tool where one of five Stages is fulfilled; comparing the local
+figure with the service's tolerance. Named once, B: the Fulfilment check of the floor looks for the coverage run in CI, not
+for a step that fails below the floor; a ticket that says why the service is not enough.
