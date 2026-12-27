@@ -1,7 +1,8 @@
 # Reference: noting ideas
 
 What a run noticed in the target's code and does not work itself goes on the open **Housekeeping ticket** as a comment, so
-it is not lost with the run. Reached once, at the end of a run (`../SKILL.md`, *The end of a run*).
+it is not lost with the run. Reached once, at the end of a run (`../SKILL.md`, *The end of a run*), after the verdict
+where a run alone had its merge request reviewed.
 
 ## What counts as an idea
 
@@ -13,7 +14,7 @@ A change to the structure of the target's code that keeps its behaviour, with a 
 
 Not an idea: a dismissed finding; a matter of taste; a structural candidate, which gets a ticket of its own; a bug
 (`filing-a-ticket.md`, *A bug found on the way*); a security weakness or a credential, which the closing report names
-and no comment does, since the ticket may be public.
+under Next and no comment, commit or merge request does, since those may be public.
 
 **A run that worked the ideas unit notes none**, so that ideas do not breed ideas: its notes stay in the merge request.
 

@@ -751,3 +751,13 @@ structural candidate though the test runner does not apply to them, which could 
 6 and 7 against `track-scan.md` on in-place tickets alone; whether a lone in-place ticket is a decision point; ESLint's
 Housekeeping line missing from the list. Named once, r33 B: where the test file goes outside PHP; no code that runs
 without network or database; a `Done when` with a CI job before the push.
+
+**r34 A, B and C on ideas noted without asking** (2026-12-27, on d300515; pass, every line; players 319k, one judge for the
+three 56k). Settled in the same PR: ideas are noted after a run alone's verdict (A, B); a weakness stays out of commits and
+merge requests too (A). Named twice: whether a finding in code the diff does not touch is a note or dismissed, which decides
+whether it becomes an idea (A, C). Named again: selection of a named Investigation ticket spread over three files (A, B; r32 B,
+r4); the parser before "the call names a ticket" (A, B; r32 A, B). Named once, A: whether a weakness counts in the Status or
+gets a ticket; a bug read in the code with no test; how to tell an idea from a structural candidate. Named once, B: whether an
+idea only named in the report is first checked for being known; `SKILL.md` lists an idea among the writes without a decision
+point and does not name the asking form. Named once, C: step 6's "Nothing collected → step 7" stands before the `Ideas` comment; that
+comment names commits before the review may change them; whether an idea turned down for a passing reason may come back.

@@ -1,7 +1,7 @@
 # Ideas are noted without asking
 
 Type: grilling
-Status: in progress
+Status: done
 
 Source: maintainer, 2026-12-27, after the first onboarding of a JavaScript target (no GitHub issue)
 

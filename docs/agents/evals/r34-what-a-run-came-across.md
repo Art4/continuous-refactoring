@@ -66,3 +66,5 @@ Variant C:
       them.
 
 ## Results
+
+2026-12-27, on d300515, the first playing: pass, every line, every variant, as a walk-through.
