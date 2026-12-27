@@ -85,8 +85,8 @@ merge request is its own matter. Then go to step 4.
 written text, where the slices are likeliest to break it, and run the pin. It must go red at that
 value; a crash or a file that does not load proves nothing. Once is the least; whether more places need it, the agent
 judges. How well the tests check every detail is mutation testing's question, not this step's. Then take the change back; it is never committed. A pin that stays green does not hold that code: its
-assertion runs after the test has ended, say, or compares nothing. A new pin is reworked until it goes red. An existing test is no pin there: write a new one and commit it first, as if the plan
-had named none, and leave the old test as it is, named in the merge request. Where no pin can be made to fail at a
+assertion runs after the test has ended, say, or compares nothing. A new pin is reworked until it goes red. An existing test is no pin there: write a new one, commit it first,
+and leave the old test as it is, named in the merge request. Where no pin can be made to fail at a
 reasonable cost → stop building and go to `design-point.md`, *A pin that costs too much*.
 
 An equivalence script as pin runs the old side from the base commit, in a throwaway worktree outside the
