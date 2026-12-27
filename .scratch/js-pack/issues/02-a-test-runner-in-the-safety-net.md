@@ -1,7 +1,7 @@
 # A test runner in the JavaScript Pack's Safety Net
 
 Type: task
-Status: in progress
+Status: done
 
 Source: a walk-through of release 0.16.0 on a JavaScript target, 2026-12-27; maintainer discussion the same day (no
 GitHub issue)
