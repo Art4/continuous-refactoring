@@ -5,8 +5,8 @@ PHPStan and Psalm keep theirs on the PHP code. Three Stages: `eslint-adoption`
 sets ESLint up with its recommended rules and records what they find today, `eslint-suppressions` clears that record
 part by part, and `eslint-rollout` takes in stricter rules one by one.
 
-**Why this order.** All three are Guardrails Stages: no structural work on PHP needs the frontend linted, and an
-unlinted frontend must not hold the Safety Net back. `eslint-adoption` waits until `editorconfig` is decided, as the
+**Why this order.** All three are Guardrails Stages: tests hold behaviour and a linter does not, so unlinted
+JavaScript must not hold the Safety Net back. `eslint-adoption` waits until `editorconfig` is decided, as the
 other code-style and lint Tools do. `eslint-rollout` waits until the suppressions are decided, so a new rule never
 lands on code whose old findings are still suppressed.
 
@@ -20,21 +20,26 @@ lands on code whose old findings are still suppressed.
     (`@eslint/js`) and names the project's own JavaScript paths, leaving out minified files and build output;
   - `npx eslint .` exits 0, with the suppressions file where there is one (*Suppressions*);
   - once `ci-runner` is fulfilled, a CI job runs it. Without CI, the local run fulfils it.
-- **An existing config.** A target that already runs ESLint keeps its config, whatever it extends: its rules are its
-  own choice. A legacy `.eslintrc*` fulfils the Stage as well; moving it to a flat config is Housekeeping's, when the
-  target's ESLint version needs it.
+- **An existing config.** A target whose ESLint runs keeps its config, whatever it extends: its rules are its
+  own choice. That holds for a legacy `.eslintrc*` too, as long as the installed ESLint reads it; its move then belongs to the
+  major upgrade of ESLint that stops reading it. What counts is the run, not the file: ESLint 9 and newer end with an error
+  where there is no flat config, and the Stage is not fulfilled (*Moving a legacy config*).
+- **A type check is no linter.** `tsc` with `checkJs` finds other defects than ESLint, and neither stands for the other.
 - **MR scope** of a fresh adoption, one commit each:
   1. `package.json` (created where there is none, `"private": true`) with `eslint`, `@eslint/js` and `globals` as dev
      dependencies, the lock file, and `node_modules/` in `.gitignore`.
   2. The flat config: `js.configs.recommended`, the globals of where the code runs (`globals.browser` for a frontend,
-     `globals.node` for scripts), `sourceType` as the files are written (`script` where they are loaded by a
-     `<script>` tag without `type="module"`), `ignores` for minified files, vendored copies and build output, and the
+     `globals.node` for code that runs in Node.js, the test runner's for the tests), `sourceType` as the files are written
+     (`commonjs` for `require` and `module.exports`, `module` for `import`, `script` where they are loaded by a
+     `<script>` tag without `type="module"`), in a block per path where they differ, `ignores` for minified files, vendored copies and build output, and the
      rollout's rules that find something switched off, each marked `Not yet:` with its count and `Recommended: "error".`
      (`eslint-rollout`).
      A rule that finds nothing is on from here, `prefer-const` aside.
   3. The suppressions file, written by `npx eslint . --suppress-all`, so the run is green from this merge request on
-     (*Suppressions*). A target with no findings has none.
-  4. Once `ci-runner` is fulfilled, the CI job.
+     (*Suppressions*). A target with no findings has none. A parse error cannot be suppressed: the `sourceType` or
+     `ecmaVersion` of that path is wrong.
+  4. Once `ci-runner` is fulfilled, the CI job; in a matrix, on one system. On Windows Git may check out CRLF, which
+     `linebreak-style` reports in every line.
   5. The Housekeeping line below, in the target's Housekeeping list, as a commit of its own before the changelog
      entry.
 - The merge request reads in its description the paths it lints, the globals and `sourceType` with their reason, and
@@ -42,6 +47,19 @@ lands on code whose old findings are still suppressed.
 - **Node.js:** the version ESLint needs is the `engines` field of the release installed, read from the lock file,
   never from memory. That is the developer's and CI's runtime, not the browser's; where neither has it, the run names
   that and the Stage is not set up.
+
+**Moving a legacy config.** Where the installed ESLint no longer reads the target's `.eslintrc*`, the adoption moves it
+instead of starting afresh; its merge request is titled as a move.
+
+- The target's rules, levels and options go over as they are, formatting rules too, on top of `js.configs.recommended`
+  for `eslint:recommended`. `env` becomes `globals`, in the version of that package the
+  installed ESLint brings along (`npm ls globals`), since another knows other names; `.eslintignore` becomes `ignores`, and both old files are deleted. An
+  `ecmaVersion` older than the syntax the code uses is dropped for ESLint's default.
+- No rule of `eslint-rollout` is added or marked `Not yet:`: the rules stay the target's choice, and that Stage is
+  fulfilled with the move.
+- `npx @eslint/migrate-config` may write a first draft. It counts once `npx eslint .` loads it and each old rule is in it.
+- What the run finds goes into the suppressions file as in a fresh adoption, and the scripts and CI jobs that call ESLint run
+  again.
 
 ### `eslint-suppressions`
 
@@ -59,7 +77,7 @@ lands on code whose old findings are still suppressed.
 
 - **Purpose:** take in stricter rules, one by one, in merge requests a person can review.
 - **Applies when:** the code may use the syntax the rules bring (ES2015: `let`, `const`). It
-  does where the code is built or transpiled, where the project names its browsers (a `browserslist`) and they all
+  does where the code is built or transpiled, where it runs in Node.js, where the project names its browsers (a `browserslist`) and they all
   have it, or where the code already uses that syntax. Where none of this is known, the adoption's ticket and merge
   request ask which browsers the code runs in, as a note, not an open question: the adoption goes on as for
   current browsers, `ecmaVersion` at ESLint's default. Browsers without ES2015 → the Stage does not apply: the
@@ -78,6 +96,11 @@ lands on code whose old findings are still suppressed.
 - **A part** is one path step of one rule: an override block in the config that turns the rule on for the paths done
   so far, or a rollout file of that shape. The fix is the tool's `--fix` run, with no code typed by hand, in the commit that turns
   the rule on, so that every commit leaves `npx eslint .` green; a rule one part takes in whole needs no block.
+- **What `--fix` leaves** it leaves because the change could alter behaviour: a `var` declared twice in a function, or the
+  counter of a `for` that a closure reads, of which `let` gives each round its own. Fix these by hand in a commit of their own before
+  the tool's, each read for whether the code relies on the old meaning. Where it does, or a closure outside the `for` reads the
+  counter, one `let` before the `for` keeps it. No `eslint-disable` comment. What only a change of behaviour could remove
+  leaves its file out of the rule, and the merge request names it.
 
 ### Suppressions
 

@@ -761,3 +761,12 @@ gets a ticket; a bug read in the code with no test; how to tell an idea from a s
 idea only named in the report is first checked for being known; `SKILL.md` lists an idea among the writes without a decision
 point and does not name the asking form. Named once, C: step 6's "Nothing collected → step 7" stands before the `Ideas` comment; that
 comment names commits before the review may change them; whether an idea turned down for a passing reason may come back.
+
+**r35 B, and a real run on a JavaScript target, on ESLint that runs** (2026-12-27, on b1a6693; pass, every line; player 113k,
+judge 47k; the real run 205k, its reviewer 88k). Settled in the same PR: an `eslint-disable` comment against the rule that only a
+human allows an ignore (r35 B); the version of `globals` in a move; ESLint in a CI matrix with Windows (real run). Named once,
+r35 B: whether the hand commit types `let` or only clears the way; `implement-point.md`'s "the tool's own run is the commit" beside
+a hand commit. Named once, the real run: a scan announces `eslint-rollout` as "Later" though the move fulfils it; warnings,
+which the suppressions file does not hold, belong to no ticket; ESLint's Housekeeping entry rarely finds anything, since a stale
+record already turns CI red; no path for a bug a linter finds, which was reported only; the **Candidate** listing came back empty right after
+filing and was complete seconds later. Named again: whether Housekeeping's checks run at Track choice when an earlier Track wins.
