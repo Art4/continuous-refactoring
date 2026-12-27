@@ -18,7 +18,7 @@ Used by `/continuous-refactoring-run`.
 - **Done**: an issue closed as completed: `gh api repos/{owner}/{repo}/issues/<n> --jq .state_reason` gives `completed`. Mark one finished with `gh issue close <n> --reason completed`.
 - **Merge requests**: pull requests on this GitHub repository, via `gh pr`.
 - **Candidate**: the label `refactoring`, set with `gh issue edit <n> --add-label refactoring` or `--label refactoring` on `gh issue create`. List the open ones with `gh issue list --state open --label refactoring --json number,title,labels,updatedAt`. Missing on the repository → `gh label create refactoring --description "Worked by the skill suite"` once.
-- **Linked merge request**: the pull request's description carries `Closes #<issue>`. From the issue: `gh issue view <n> --json closedByPullRequestsReferences`.
+- **Linked merge request**: the pull request's description carries `Closes #<issue>`. From the issue: `gh api graphql -F owner='{owner}' -F repo='{repo}' -F n=<n> -f query='query($owner:String!,$repo:String!,$n:Int!){repository(owner:$owner,name:$repo){issue(number:$n){closedByPullRequestsReferences(first:20,includeClosedPrs:true){nodes{number state url}}}}}'`.
 - **Claim**: `gh issue edit <n> --add-assignee @me`.
 - **Rejected**: an issue closed as not planned, the reason in its closing comment: `gh issue close <n> --reason "not planned" --comment "<reason>"`. Found again with **Search**, its query extended by `reason:"not planned"`.
 - **Blocked by**: a line `Blocked by: #<n>, #<n>` in the issue's description. The issue is unblocked when every issue on that line is done.

@@ -319,6 +319,7 @@ The closing report's **Status** line always says why. The usual reasons:
 |---|---|---|
 | No Git repository | The suite's only hard requirement is missing | `git init` in the target, call again |
 | The onboarding ran and ended | The tracker file had no section for the suite, or lacked a required operation — once for a project onboarded before its tickets' mark was required; you stopped the interview, or a required answer was missing — in a run on its own also a **Search** or merge-request command that failed with no working variant found | Call again and answer; commit your tracker file once it is written, then call again to start a run |
+| The report names a command to put into the tracker file | The version of `gh` or `glab` installed does not know a command written there; the run got the answer another way | Replace the command in the bullet the report names |
 | A run ends because of the tracker file | Your `AGENTS.md` or `CLAUDE.md` names a tracker file outside the repository, a URL or a path; the report names it | Name a file inside the repository, or remove the line to use the default path |
 | A decision point is laid out and nothing was written | The run was interactive and nobody answered | Call again and answer, or say "do it yourself" in the call |
 | Safety Net is unfinished | An autonomous run found nothing workable in Safety Net while it is unfinished; the report lists the Safety Net's tickets that hold it up | Merge, unblock or answer what the report lists, or name another Track |
