@@ -29,3 +29,7 @@ default is automatic.
 - Q11: a comment that names the idea turns it down; it is left alone with the reason and not noted again.
 - Q12: no open Housekeeping ticket → none is created, the ideas stand in the report.
 - Q13: ADR-0112, playbook, FAQ, and a scenario with three variants.
+
+## Resolution
+
+PR #373, ADR-0112. The rule stands in `noting-ideas.md`. Played: r34 A, B and C, pass, every line.
