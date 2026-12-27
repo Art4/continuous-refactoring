@@ -120,7 +120,7 @@ Run all of these on the branch, after the last commit:
 
 **The floor.** Where the target has a coverage floor in a file and the coverage-enabled run measured above it, one more
 commit sets the floor to the value measured, rounded down to the decimals the file holds, the way its Tool's `details` file says (PHP: `packs/php/code-coverage.md`,
-*The Ratchet*); it changes nothing a check reads but the floor, so the checks need not run again for it. A run that
+*The Ratchet*; JavaScript: `packs/js/js-coverage.md`); it changes nothing a check reads but the floor, so the checks need not run again for it. A run that
 did not run locally leaves the floor as it is.
 
 A red check → fix it on the branch and run them all again; the fix changes the code, never the check

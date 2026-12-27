@@ -2,7 +2,8 @@
 
 A target may send its coverage to a service, Codecov, Coveralls or SonarQube say, that measures the project's coverage per
 merge request. The service may already be the floor a coverage Stage asks for (PHP:
-`packs/php/code-coverage.md`, *`test-coverage-floor`*), so read what it does before proposing `.coverage-floor`. The suite recognises a
+`packs/php/code-coverage.md`, *`test-coverage-floor`*; JavaScript: `packs/js/js-coverage.md`), so read what it does before proposing one. `.coverage-floor`
+below stands for the floor in the target, in JavaScript the number in the coverage tool's config. The suite recognises a
 service and never sets one up, nor proposes to: an account, a token and the target's data at a third party are the human's
 decision.
 

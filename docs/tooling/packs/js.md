@@ -12,11 +12,16 @@ flowchart TD
     s_js_test_runner["JavaScript Test Runner"]
   end
   subgraph t_guardrails["Guardrails"]
+    s_js_tests_assert["JavaScript Tests: an assertion in each"]
+    s_js_coverage_floor["JavaScript Coverage Floor"]
     s_eslint_adoption["ESLint"]
     s_eslint_suppressions["ESLint: clear the suppressions"]
     s_eslint_rollout["ESLint: take in the remaining rules"]
   end
   x_editorconfig[".editorconfig (generic)"]
+  s_js_test_runner --> s_js_tests_assert
+  s_js_test_runner --> s_js_coverage_floor
+  s_js_tests_assert -.-> s_js_coverage_floor
   x_editorconfig -.-> s_eslint_adoption
   s_eslint_adoption --> s_eslint_suppressions
   s_eslint_adoption --> s_eslint_rollout
@@ -30,14 +35,17 @@ Solid arrow: requires · dashed arrow: waits for · solid outline: recommended �
 
 | Tool | Status | Roles | Uses | Minimum runtime | Details |
 | --- | --- | --- | --- | --- | --- |
-| JavaScript Test Runner (`js-test-runner`) | recommended | Testing | Jasmine / Jest / Vitest / Mocha / node:test | – | [packs/js/js-test-runner.md](../../../skills/continuous-refactoring-run/references/packs/js/js-test-runner.md) |
+| JavaScript Test Runner (`js-testing`) | recommended | Testing | Jasmine / Jest / Vitest / Mocha / node:test | – | [packs/js/js-test-runner.md](../../../skills/continuous-refactoring-run/references/packs/js/js-test-runner.md) |
+| JavaScript Code Coverage (`js-coverage`) | recommended | Test Coverage | c8 / Jest / Vitest / nyc | – | [packs/js/js-coverage.md](../../../skills/continuous-refactoring-run/references/packs/js/js-coverage.md) |
 | ESLint (`eslint`) | recommended | Static Analysis | ESLint | – | [packs/js/eslint.md](../../../skills/continuous-refactoring-run/references/packs/js/eslint.md) |
 
 ## Stages
 
 | Stage | Tool | Track | Requires | Waits for | Applies when |
 | --- | --- | --- | --- | --- | --- |
-| JavaScript Test Runner (`js-test-runner`) | `js-test-runner` | Safety Net | – | – | The project's own JavaScript is a program of its own (an app, a server, a command-line tool, a package or a single-page application), or already has tests of its own. Scripts that only add to the pages another program renders do not count, nor does a package.json that only builds or lints them. |
+| JavaScript Test Runner (`js-test-runner`) | `js-testing` | Safety Net | – | – | The project's own JavaScript is a program of its own (an app, a server, a command-line tool, a package or a single-page application), or already has tests of its own. Scripts that only add to the pages another program renders do not count, nor does a package.json that only builds or lints them. |
+| JavaScript Tests: an assertion in each (`js-tests-assert`) | `js-testing` | Guardrails | `js-test-runner` | – | The tests run on Jasmine, Jest, Vitest or AVA and assert with what the runner brings, not with a library of their own. |
+| JavaScript Coverage Floor (`js-coverage-floor`) | `js-coverage` | Guardrails | `js-test-runner` | `js-tests-assert` | – |
 | ESLint (`eslint-adoption`) | `eslint` | Guardrails | – | `editorconfig` | – |
 | ESLint: clear the suppressions (`eslint-suppressions`) | `eslint` | Guardrails | `eslint-adoption` | – | – |
 | ESLint: take in the remaining rules (`eslint-rollout`) | `eslint` | Guardrails | `eslint-adoption` | `eslint-suppressions` | The code may use ES2015 syntax: it is built or transpiled, runs in Node.js, uses that syntax already, or its browserslist holds only browsers that have it. Not known: it applies. A human's answer that older browsers must run the code: it does not. |

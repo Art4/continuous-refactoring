@@ -882,7 +882,7 @@ class SuiteDataTests(unittest.TestCase):
     def test_the_tracks_hold_the_stages_a_ticket_is_filed_for(self):
         out = self.compute({})
         self.assertEqual(len(out["tracks"]["Safety Net"]["nodes"]), 20)
-        self.assertEqual(len(out["tracks"]["Guardrails"]["nodes"]), 31)
+        self.assertEqual(len(out["tracks"]["Guardrails"]["nodes"]), 33)
         listed = {n["node"] for t in out["tracks"].values() for n in t["nodes"]}
         self.assertNotIn("psalm", listed)
 
@@ -1215,6 +1215,27 @@ class JsPackTests(unittest.TestCase):
         self.assertEqual(out["tracks"]["Guardrails"]["workable"], [])
         seed["fulfilled"].append("js-test-runner")
         self.assertTrue(self.compute(seed)["safety_net_fulfilled"])
+
+    def js_guardrails(self, fulfilled=(), not_applicable=()):
+        out = self.compute({"packs": ["generic", "js"], "not_applicable": list(not_applicable),
+                            "fulfilled": ["ci-runner", "editorconfig", "js-test-runner", *fulfilled]})
+        return out["tracks"]["Guardrails"]["workable"]
+
+    def test_the_coverage_floor_waits_for_tests_that_assert(self):
+        self.assertIn("js-tests-assert", self.js_guardrails())
+        self.assertNotIn("js-coverage-floor", self.js_guardrails())
+        self.assertIn("js-coverage-floor", self.js_guardrails(fulfilled=["js-tests-assert"]))
+
+    def test_a_runner_without_the_switch_goes_on_to_the_coverage_floor(self):
+        workable = self.js_guardrails(not_applicable=["js-tests-assert"])
+        self.assertNotIn("js-tests-assert", workable)
+        self.assertIn("js-coverage-floor", workable)
+
+    def test_scripts_without_tests_get_no_coverage_floor(self):
+        out = self.compute({"packs": ["generic", "js"], "not_applicable": ["js-test-runner"],
+                            "fulfilled": ["ci-runner", "editorconfig"]})
+        self.assertNotIn("js-tests-assert", out["tracks"]["Guardrails"]["workable"])
+        self.assertNotIn("js-coverage-floor", out["tracks"]["Guardrails"]["workable"])
 
     def test_scripts_beside_php_hold_the_safety_net_back_in_nothing(self):
         fulfilled = [s for s in self.safety_net() if s != "roave-bc-check"]
