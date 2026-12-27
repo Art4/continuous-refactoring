@@ -1,0 +1,28 @@
+# npm in the Safety Net and in Housekeeping
+
+Type: task
+Status: open
+
+Source: measurements on a copy of a JavaScript target, npm 10.8.2 on Node.js 20, 2026-12-27 (no GitHub issue)
+
+## Issue
+
+The JavaScript Pack leaves the Role Package Management open, so Housekeeping builds npm's entries by itself. Measured:
+
+- `npm audit` lists 89 packages. `npm audit fix` leaves 66; 9 of them have an advisory of their own, reached through 8 direct packages.
+  "What is left becomes a ticket" would read as up to 66 tickets.
+- For 4 of the 8 direct packages left the offered fix is an older version (`c8` 12 → 9, `sass-loader` 13 → 7, `node-sass` 9 → 3, `electron-builder`
+  26 → 24), marked `isSemVerMajor` like an upgrade. `npm audit fix --force` takes them.
+- `npm audit fix` and `npm update` install packages that need Node.js 22 under Node.js 20, with a warning only. `npm ci --engine-strict` was green before
+  and fails after.
+- One `npm audit fix` is not enough: a second run changed the lock file again, a third did not. `npm update` behaves alike.
+- `npm outdated` lists 22 direct packages; with `--all`, 12 entries stay after `npm update`, so that check never comes back empty. `npm update --dry-run` does.
+- `npm audit --omit=dev` shows 6 packages and leaves out Electron, which ships with the app.
+
+## Decided
+
+- One Tool `npm` for npm, pnpm and Yarn, one Stage in the Safety Net under the condition of `js-test-runner`, which waits for it: scripts beside PHP hold
+  no Safety Net back. The Housekeeping entries hold wherever there are dependencies.
+- No version older than the installed one counts as a fix, nor one whose `engines` leaves out the project's Node.js.
+- What is left is one ticket per direct package. `overrides` is proposed there at most, never set by the unit.
+- The commands of pnpm and Yarn are not written down, since none was measured.

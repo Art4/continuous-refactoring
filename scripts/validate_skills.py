@@ -755,7 +755,7 @@ def scenario_covers_issues(repo_root):
 WORD_BUDGET = {
     "skills/continuous-housekeeping/SKILL.md": 400,
     "skills/continuous-housekeeping/references/housekeeping-setup.md": 1600,
-    "skills/continuous-housekeeping/references/housekeeping-track.md": 4030,
+    "skills/continuous-housekeeping/references/housekeeping-track.md": 4060,
     "skills/continuous-refactoring/SKILL.md": 1690,
     "skills/continuous-refactoring/references/merging.md": 320,
     "skills/continuous-refactoring/references/ready.md": 270,
@@ -783,6 +783,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring-run/references/packs/js/eslint.md": 1510,
     "skills/continuous-refactoring-run/references/packs/js/js-coverage.md": 520,
     "skills/continuous-refactoring-run/references/packs/js/js-test-runner.md": 840,
+    "skills/continuous-refactoring-run/references/packs/js/npm.md": 720,
     "skills/continuous-refactoring-run/references/packs/php/code-coverage.md": 3730,
     "skills/continuous-refactoring-run/references/packs/php/ecs.md": 100,
     "skills/continuous-refactoring-run/references/packs/php/infection.md": 610,

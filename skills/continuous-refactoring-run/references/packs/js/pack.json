@@ -6,6 +6,24 @@
   "follows": ["php"],
   "tools": [
     {
+      "tool": "npm",
+      "name": "npm",
+      "uses": "npm / pnpm / Yarn",
+      "roles": ["package-management"],
+      "status": "recommended",
+      "details": "npm.md",
+      "stages": [
+        {
+          "slug": "npm",
+          "name": "npm",
+          "track": "Safety Net",
+          "requires": [],
+          "waits_for": [],
+          "applies_when": "The project's own JavaScript is a program of its own, as for the Stage js-test-runner, and a package.json names dependencies. Scripts that only add to the pages another program renders do not count."
+        }
+      ]
+    },
+    {
       "tool": "js-testing",
       "name": "JavaScript Test Runner",
       "uses": "Jasmine / Jest / Vitest / Mocha / node:test",
@@ -18,7 +36,7 @@
           "name": "JavaScript Test Runner",
           "track": "Safety Net",
           "requires": [],
-          "waits_for": [],
+          "waits_for": ["npm"],
           "applies_when": "The project's own JavaScript is a program of its own (an app, a server, a command-line tool, a package or a single-page application), or already has tests of its own. Scripts that only add to the pages another program renders do not count, nor does a package.json that only builds or lints them."
         },
         {

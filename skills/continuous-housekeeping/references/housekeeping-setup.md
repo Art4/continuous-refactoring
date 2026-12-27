@@ -27,7 +27,7 @@ or branch (`worklist.md`, *A ticket's merge request*):
   proposed as entries of the list, each with a check and a cut.
 - **The package managers** — told by their files: `composer.json`, `package.json`, and the lock files beside them.
   For each, its entries come from the **Housekeeping** field of its Tool (`tooling-parser.md` says where the
-  `details` file is; PHP: Composer). One no Pack knows gets entries built from its own audit and outdated
+  `details` file is; PHP: Composer; JavaScript: npm). One no Pack knows gets entries built from its own audit and outdated
   commands, laid out for the human to confirm. Where the target commits no lock file, the package manager gets no
   updates entry, and its major entry widens the constraint instead of replacing it.
 - **The Housekeeping lines** of the fulfilled tooling-tree Tools: each Tool's **Housekeeping** field, reworded for the
