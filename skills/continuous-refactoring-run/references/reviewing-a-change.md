@@ -18,7 +18,7 @@ For a coverage ticket, a dependency-breaking change stands because a test of the
 reader load: one that no test of the branch needs, or one outside its catalogue, is a finding, and the way out is to
 take it off. So is a test that asserts what the code should do where it does otherwise: it holds what the code does,
 and the bug is filed. A collaborator that such a change hands in is no internal one: a fake of it is no finding.
-The commit that raises `.coverage-floor` is asked for by the plan's `Done when`, on any ticket, though no slice names it.
+The commit that raises the coverage floor is asked for by the plan's `Done when`, on any ticket, though no slice names it.
 
 ## Standards
 

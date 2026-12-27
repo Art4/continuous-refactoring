@@ -6,7 +6,7 @@
   "follows": ["php"],
   "tools": [
     {
-      "tool": "js-test-runner",
+      "tool": "js-testing",
       "name": "JavaScript Test Runner",
       "uses": "Jasmine / Jest / Vitest / Mocha / node:test",
       "roles": ["testing"],
@@ -20,6 +20,31 @@
           "requires": [],
           "waits_for": [],
           "applies_when": "The project's own JavaScript is a program of its own (an app, a server, a command-line tool, a package or a single-page application), or already has tests of its own. Scripts that only add to the pages another program renders do not count, nor does a package.json that only builds or lints them."
+        },
+        {
+          "slug": "js-tests-assert",
+          "name": "JavaScript Tests: an assertion in each",
+          "track": "Guardrails",
+          "requires": ["js-test-runner"],
+          "waits_for": [],
+          "applies_when": "The tests run on Jasmine, Jest, Vitest or AVA and assert with what the runner brings, not with a library of their own."
+        }
+      ]
+    },
+    {
+      "tool": "js-coverage",
+      "name": "JavaScript Code Coverage",
+      "uses": "c8 / Jest / Vitest / nyc",
+      "roles": ["test-coverage"],
+      "status": "recommended",
+      "details": "js-coverage.md",
+      "stages": [
+        {
+          "slug": "js-coverage-floor",
+          "name": "JavaScript Coverage Floor",
+          "track": "Guardrails",
+          "requires": ["js-test-runner"],
+          "waits_for": ["js-tests-assert"]
         }
       ]
     },

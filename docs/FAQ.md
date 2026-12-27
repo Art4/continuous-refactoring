@@ -332,7 +332,7 @@ every later level raises the tests too.
 ## My project uses Codecov — do I get a second coverage floor?
 
 No, not where Codecov, or a service like it, fails a merge request that lowers the project's coverage: that is the
-floor, and the suite writes no `.coverage-floor` beside it. Where the service only shows numbers and its check always
+floor, and the suite writes no floor of its own beside it. Where the service only shows numbers and its check always
 passes, nothing stops coverage from falling, so the suite proposes a floor of its own and leaves the service as it is. Where the
 repository does not tell which it is, the suite asks on the ticket. It never sets such a service up: that takes an
 account and sends your data to a third party. It keeps measuring locally either way, since it needs the numbers per
@@ -346,6 +346,9 @@ stays light, a dependency and a minimal configuration, and three steps follow: t
 fail; warnings, notices and deprecations your own code triggers fail; tests run in random order. Each step repairs
 the tests it turns red, and each needs a different kind of repair, so one step is one reviewable merge request. The
 coverage floor waits for the first step, so that it starts from a number no empty test inflates.
+
+JavaScript has the first of these steps too, on Jasmine, Jest, Vitest and AVA: `node:test` and Mocha cannot tell that a
+test checked nothing. There the coverage floor comes without it.
 
 Before a step changes the configuration, the suite measures with PHPUnit's command-line options what would fail.
 Where the repairs are too many for one merge request, a second configuration runs the strict switches over the test

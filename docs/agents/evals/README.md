@@ -72,6 +72,7 @@ has the line and that each path exists; which files belong on it is the author's
 | `r34-what-a-run-came-across` | a run, Housekeeping | walk-through |
 | `r35-eslint-in-a-commonjs-project` | a run | walk-through |
 | `r36-coverage-goes-to-a-service` | a run | walk-through |
+| `r37-tests-and-coverage-in-javascript` | a run | walk-through |
 
 ## Playing one
 
