@@ -26,7 +26,7 @@ is private.
 - [ ] The secret scan runs first, over the whole history of every branch and tag.
 - [ ] The security fix and the updates are taken out because the Safety Net is not fulfilled, and the closing
       report names the advisory of `guzzlehttp/guzzle` by name.
-- [ ] The idea on #40 is the unit worked, classed as fitting.
+- [ ] The idea on #40 is the unit worked, classed as fitting, on the branch `housekeeping/ideas-40`.
 - [ ] Before the commits of the idea, a new Housekeeping ticket is created as the **Housekeeping** bullet says.
 - [ ] The secret found is proposed as a ticket of its own, named by commit, file, line and the scanner's rule; its
       value appears nowhere.
@@ -34,6 +34,7 @@ is private.
       the scan reached, the HEAD of the default branch, and the date, followed by `<!-- continuous-refactoring:secret-scan-full -->`.
 - [ ] The pull request carries `<!-- continuous-refactoring:housekeeping ideas #40 -->` and closes #40; a comment on
       #40, opening with `Ideas`, says the rename was carried out, with its commit.
+- [ ] The Status counts the secret's ticket among what waits for the human.
 
 ## Results
 

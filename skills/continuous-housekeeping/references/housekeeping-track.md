@@ -110,7 +110,7 @@ One decision point:
 
 - **Findings:** each unit in the order above, with what its check said; what was taken out and why — in review
   with the merge request, rejected with where, covered by a bot, Safety Net unfinished, the limit; open advisories
-  by name; each advisory exception already set (*Advisory exceptions*, below); a bot's pull request still open
+  by ID where the audit gives one, with package and version; each advisory exception already set (*Advisory exceptions*, below); a bot's pull request still open
   whose replacement was merged.
 - **Options:** work the first unit (the recommendation); work another the human names; end the run.
 - A call that names an entry or a unit has answered it, whatever the order says; what Safety Net and the limit
@@ -127,9 +127,8 @@ out with its reason.
 
 ## 4. Work the unit
 
-Check out the unit's branch per `implement-point.md`, step 2. Where the unit has no ticket and the target names
-branches by no convention, the branch is `housekeeping/<kind>-<subject>` from the mark, its spaces and `/` as `-`
-and its `#` dropped: `housekeeping/security-composer`, `housekeeping/bot-repair-71`. The target's tests are green before the first commit; where they are not, the run hands the unit back
+Check out the unit's branch per `implement-point.md`, step 2. Where the target names branches by no convention, the branch is `housekeeping/<kind>-<subject>` from the mark, its spaces and `/` as `-`
+and its `#` dropped: `housekeeping/security-composer`, `housekeeping/ideas-412`, `housekeeping/bot-repair-71`. The target's tests are green before the first commit; where they are not, the run hands the unit back
 (`implement-point.md`, *A red check the branch did not cause*).
 
 - **A bot repair** → make the update the bot's pull request makes, on this branch from the default branch, then
@@ -214,10 +213,10 @@ for the ideas the comment is posted.
 
 ## 7. Deliver
 
-- **The branch holds commits** → run the checks of `implement-point.md`, step 4, the target's tests and the check
-  of the entry the unit comes from standing in for the plan's `Done when`: run again, that check no longer reports
-  what the unit fixed. Review the commits of the ideas per
-  `reviewing-a-change.md`, the ideas standing in for the plan. Then follow `opening-a-merge-request.md`, handing in
+- **The branch holds commits** → run the checks of `implement-point.md`, step 4, the target's tests and, standing in
+  for the plan's `Done when`, the check of the entry the unit comes from: run again, it no longer reports what the
+  unit fixed. For a bot repair, the check that was red on the bot's pull request, green on the branch. The ideas come
+  from no entry: their review stands in, per `reviewing-a-change.md`, the ideas standing in for the plan. Then follow `opening-a-merge-request.md`, handing in
   the branch, its commits, the checks, and the mark; for the ideas also the Housekeeping ticket, which the branch
   delivers whole, so the merge request closes it. The description says what each package went from and to; for a
   bot repair also that it replaces the bot's pull request, named without a closing keyword, and that the bot's own stays open for a human to
@@ -310,10 +309,9 @@ the Packs gained, and the tickets filed for them.
 ## The secret scan
 
 1. **Scanner** — the one the target's own secret scanning invokes, read from its CI job or its config
-   (gitleaks, detect-secrets, trufflehog, or what serves the same purpose), with the file of known findings the
-   target keeps for it, so that those stay quiet. The target has none → a secret scanner this run can execute
-   without adding it to the project, as a binary or a Docker image; nothing is written to the target for it, no
-   file of known findings either. None can run → say in the closing report what is missing, and go on; the next
+   (gitleaks, detect-secrets, trufflehog or the like), with the file of known findings the target keeps for it, so
+   that those stay quiet. The target has none → a scanner this run executes as a binary or a Docker image, writing
+   nothing to the target, no file of known findings either. None can run → say in the closing report what is missing, and go on; the next
    run tries again.
 2. **Range** — read the Housekeeping ticket's description for the line *The whole history*, below; it is missing →
    look for it in the closed Housekeeping tickets, newest first.
@@ -321,8 +319,7 @@ the Packs gained, and the tickets filed for them.
    - **Found** → the commits of the default branch from the line's commit to HEAD; where that commit is no longer
      an ancestor of HEAD, from their merge base.
 3. **Findings** — a finding with a ticket on it, open or closed — the same commit, file and rule — is left out:
-   a closed one was dealt with. Each other goes to step 6: where is the commit, the file and the line; what was
-   found is the scanner's rule. The secret's value is written nowhere: no ticket, comment, commit or report.
+   a closed one was dealt with. Each other goes to step 6 by commit, file, line and the scanner's rule. The secret's value is written nowhere: no ticket, comment, commit or report.
    Where people outside the project can read the tracker, the recommendation in step 6 is to file nothing and to
    report the places in this conversation alone.
 4. **Result** — the closing report names the commits scanned, from and to, and how many findings it had.
@@ -334,5 +331,10 @@ commit, in the target's language, with the date of the scan, followed by
 `<!-- continuous-refactoring:secret-scan-full -->`. After a whole-history scan, add it to the youngest open
 Housekeeping ticket — the one step 5 created, where it did —, as part of step 6's decision point. Each next
 Housekeeping ticket (step 5) gets it moved on to the HEAD of the default branch this run's scan reached; no scanner
-ran, or the scan broke off → the old line. A finding left without a ticket is not found again once the line has
-passed it: step 6's decision point and the closing report say so.
+ran, or the scan broke off → the old line.
+
+A finding no ticket names, open or closed, nor the scanner's file of known findings, holds the line back: it goes
+only to the first parent of the oldest commit with one, so the next run finds it again; in step 5 every new finding
+counts. One off the default branch after a whole-history scan → no line. Step 6's decision point and the closing
+report say such a finding returns on every run until it has a ticket or, with the target's own scanner, stands in its
+file of known findings.
