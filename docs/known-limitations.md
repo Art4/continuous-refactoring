@@ -93,8 +93,8 @@ every package manager the project uses.
 
 ## A bot's pull request stays open after the suite replaced it
 
-Neither bot documents that it closes its own pull request once the update reached the default branch
-another way. The closing report names each one still open after its replacement was merged.
+Neither bot documents that it closes its own pull request once the update has reached the default
+branch another way. The closing report names each one still open after its replacement was merged.
 
 **What to do:** close it yourself.
 
@@ -129,17 +129,17 @@ is not found, and the tool is not offered.
 
 GitHub Apps scope **Actions** (workflow-run access) separately from **Checks** (the Checks API
 that `gh pr checks`, PR merge-state, and check-runs rely on). Granting only "Actions: Read/Write"
-in the App's repo-settings permissions does not grant Checks API read access — reading the CI
-result of a merge request will 403 or return nothing usable, even though the human granted what
+in the App's repository permissions does not grant Checks API read access — reading the CI
+result of a merge request fails with 403 or returns nothing usable, even though the human granted what
 looked like the right permission.
 
-**Fix:** grant the GitHub App **Checks: Read** (repository permission), distinct from Actions.
+**What to do:** grant the GitHub App **Checks: Read** (repository permission), distinct from Actions.
 One-time, per target repo, via the App's installation settings in GitHub's UI — no suite-side
-automation for this; it's an admin-only action the bot can't perform on itself.
+automation for this; it is an admin-only action the bot cannot perform on itself.
 
-**If this isn't fixed:** the run still ends with an open merge request; its closing report says that
+**Otherwise:** the run still ends with an open merge request; its closing report says that
 the CI result could not be read and names the checks that ran locally, rather than claiming a status
-it couldn't confirm.
+it could not confirm.
 
 ## No remote or forge: nothing gets pushed
 
@@ -155,14 +155,14 @@ Reconciling merged and closed merge requests, and telling which tickets are in r
 the tool named under **Merge requests** (`gh`, `glab`). Onboarding checks once that it answers, before
 it shows you the summary to confirm.
 
-**Fix:** keep that tool installed and authenticated for the target.
+**What to do:** keep that tool installed and authenticated for the target.
 
-## The suite follows your tracker's conventions, it doesn't set them
+## The suite follows your tracker's conventions, it does not set them
 
 Which status a ticket gets when work starts, how a merge request refers to its ticket, and the language and
 markup of ticket texts are your project's conventions. The suite follows what your tracker file and
-your contribution guide say and asks for little of it during onboarding. A convention those files don't state is
-one a run won't follow.
+your contribution guide say and asks for little of it during onboarding. A convention those files do not state is
+one a run will not follow.
 
 ## Another agent's comment counts as yours
 
@@ -197,7 +197,7 @@ the next round is due. It sets up no schedule.
 
 ## The Driver does not know when it last ran
 
-It reads no time of the last round. A call below the cadence starts a round at once, two Drivers side by side both
+It reads no time of the last round. A call sooner than the cadence starts a round at once, two Drivers side by side both
 work, and each call counts its rounds from one: called once a day with an end of five rounds, each call ends after
 the rounds it can hold.
 
@@ -225,7 +225,7 @@ in the merge request.
 
 Whether your project promises stability to code outside it — your package's users, your application's
 addons — decides whether an old API may be deleted. Until your tracker file records the promise, the suite
-treats code outside the project could reach as covered: restructurings keep old APIs beside new ones where a
+treats what code outside the project could reach as covered: restructurings keep old APIs beside new ones where a
 deletion would have been fine. The first time a plan does so only for that reason, the next scan files a
 ticket that asks you to set the promise up, with a draft. An autonomous run never answers it for you.
 
@@ -327,7 +327,7 @@ The closing report's **Status** line always says why. The usual reasons:
 | Nothing is workable in what was asked for | The Track or ticket you named has nothing to work on; a run that was told where to work does not move on | Call without naming it, or name another |
 | An open question is on the ticket | The design met a decision it does not make alone, or found that the work would change behaviour; or a ticket was filed with a question the scan could not settle | Reply as a comment on the ticket; the next run reads it |
 | An open question says behaviour cannot be held in a test | The design found no way to pin down what a structural ticket must keep, at a reasonable cost | Reply on the ticket: name another seam, accept a coarser test, or decline the ticket |
-| A run ended with no merge request after the review | The review found that no change made the code easier to follow, so the run took them all off | Read the ticket's comment; decline the ticket, or reword what it asks for |
+| A run ended with no merge request after the review | The review found that no change made the code easier to follow, so the run removed them all | Read the ticket's comment; decline the ticket, or reword what it asks for |
 | A run ended on a failing check or a review finding | The same check or finding came back after a fix and a second attempt; the branch stays local and the ticket carries the account as an open question | Reply on the ticket: how to go on, or take the branch over yourself |
 | A branch was handed over | No forge, or you chose to push yourself | Merge it, or push and open the merge request |
 | A merge request was brought onto the default branch | The forge reported it blocked: a conflict, a branch it refuses to merge while behind, or CI red from an outdated base | Nothing; where a conflict was resolved, its comment says how |

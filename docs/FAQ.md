@@ -185,7 +185,7 @@ recurring Housekeeping entry re-checks the tooling, and you can ask for a scan i
 
 Because their worth depends on the project, and the suite cannot tell it reliably. A security scanner such
 as Semgrep finds a lot in code that grew for years without guardrails and almost nothing in a young project
-that had them from the start; there, its ticket is only noise. A minimum mutation score is costly in another way: it runs the whole test suite hundreds of times, and whether such a gate pays off is still open; mutation testing itself is set up without asking, so that the tests written towards full coverage can be checked against it. A gate against committed secrets adds little on top of Housekeeping, which scans the recent Git history on every call, with a scanner of its own where your project has none; and a pipeline only sees a secret once it is pushed, when it has to be rotated anyway. Such a tool is never set up unasked, and
+that had them from the start; there, its ticket is only noise. A minimum mutation score is costly in another way: it runs the whole test suite hundreds of times, and whether such a gate pays off is still open; mutation testing itself is set up without asking, so that the tests written towards full coverage can be checked against it. A gate against committed secrets adds little on top of Housekeeping, which scans every new commit of the default branch on every call, with a scanner of its own where your project has none; and a pipeline only sees a secret once it is pushed, when it has to be rotated anyway. Such a tool is never set up unasked, and
 never blocks a Track. Every scan report names what is available on request; name one in the call and it is
 proposed and worked like any other tool.
 
@@ -198,8 +198,8 @@ starts the work; a no keeps the tool from being offered again.
 
 Because its value is in repeating it. A pipeline check fails only on advisories known at the moment the
 code changes; an advisory published next month against the same lockfile is never seen, and Composer
-already audits on every update. Housekeeping audits your dependencies on every run and opens a merge request
-for each package that has a patched version. A pipeline job that already runs the audit stays as it is.
+already audits on every update. Housekeeping audits your dependencies on every run and opens one merge request
+per package manager for the packages that have a patched version. A pipeline job that already runs the audit stays as it is.
 
 ## Why is Housekeeping a list instead of a Stage of the tooling tree?
 
@@ -400,7 +400,7 @@ works the classes that fall short, one per merge request.
 
 Size is what a test uses, not where it lives: a test in `tests/Integration/` can be small. The first merge request
 gives every test its size, proposed from what the test uses and checked by a CI job that runs the small tests with no
-database or network; in doubt a test is medium. Your own tests count as tests of what the code should do. The suite
+database or network; when in doubt, a test is medium. Your own tests count as tests of what the code should do. The suite
 replaces a characterization test only where the intent is written down somewhere: in docs, a ticket, an interface, or
 a name that allows one reading. Where it is not, the merge request asks you and marks the tests `intent-unclear`.
 The test of an adapter, a repository or a controller say, where a small test would only check test doubles, stays
@@ -459,7 +459,7 @@ tool does what a tool can do, work happens on its own branch, a test pins behavi
 helps with a call that depends on the code — whether a migration needs the old and new side by side,
 whether a change makes the code easier to follow. An agent weighs it and says in the plan or the review
 which one changed a decision. Treating such calls as rules produces changes that are correct and make
-nothing better, which is why a change that makes the code no easier to follow is taken off.
+nothing better, which is why a change that makes the code no easier to follow is removed.
 
 ## Why are not all of the review's findings fixed?
 
@@ -509,7 +509,7 @@ answer on the ticket decides; decline it and the suite stays careful without ask
 Yes. The **BC promise** bullet in your tracker file may name a page on your website instead of a file, and it
 may list several promises, each with what it covers: a folder such as `packages/client/`, or a surface such as
 the PHP API, an HTTP API or the command line. Where two cover the same code, the suite follows the stricter one;
-code none of them covers it treats as covered. A website that keeps one page per release line gets the page of
+code that none of them covers, it treats as covered. A website that keeps one page per release line gets the page of
 the line your default branch is on, and a Housekeeping entry points it at the next line after such a release. A
 page the run cannot open leaves that part unsettled for the run, and the run says so.
 
@@ -608,7 +608,8 @@ onboarding offers three ways: use it as that file already describes it, describe
 interview, or keep refactoring tickets as local Markdown files while everything else stays where it is.
 
 The suite asks for a handful of operations instead of knowing each tracker by name, because that is all it
-needs: how tickets are searched, how a finished one is recognised, where merge requests live. Tickets and
+needs: how tickets are searched, how a finished one is recognised, where merge requests live, and how its own
+tickets are marked. Tickets and
 merge requests may also live in two systems; the suite then finds a ticket's merge request by searching the
 forge for it.
 
@@ -616,7 +617,7 @@ forge for it.
 
 Say so in your `AGENTS.md`, in your own words, the way you would tell a colleague: which file describes the
 issue tracker. Without a line there the suite looks in `CLAUDE.md`, and then at `docs/agents/issue-tracker.md`.
-The file you name counts even if it does not exist yet, the onboarding then writes there, and it beats a file at
+The file you name counts even if it does not exist yet — the onboarding then writes there — and it beats a file at
 the default path. If `AGENTS.md` and `CLAUDE.md` name different files, `AGENTS.md` wins and the run tells you.
 Paths inside the section stay relative to the repository root.
 
