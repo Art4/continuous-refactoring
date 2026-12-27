@@ -55,6 +55,15 @@ tracker. Its three shapes:
 - `origin` on `gitlab.com` → `merge requests on this GitLab project, via glab mr`
 - another host → what the human names; no `origin` → `none — the prepared branch is handed to the human`
 
+## A command the installed tool refuses
+
+The section is shared; the version of `gh` or `glab` differs from machine to machine. A command that ends with
+an error about itself — an unknown field, flag or subcommand — says nothing about the ticket: never read it as an
+empty result. Get the same answer another way: through the forge's or tracker's API (`gh api`, `glab api`), which does not depend
+on the tool's version, else through a variant from the tool's own `--help`. The run goes on with it, leaves the bullet as it
+is, and the closing report names the bullet and the command that answered, for the human to put in. Nothing
+answers → an optional operation counts as absent for this run; a required one ends the run, naming the error.
+
 ## Tickets in the repository
 
 Where tickets are files in the repository, a write to one goes into the run's next commit on its branch and
