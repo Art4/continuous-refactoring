@@ -35,8 +35,7 @@ expects `7 Entries`.
 
 **Variant B.** `acme/csv-split`, a command-line tool, tested with `node --test`. `src/` holds nine files, `bin/csv-split.js` is the entry point; no test loads
 `bin/csv-split.js` or `src/watch.js`. `npx c8 npm test` without a config reports 97.31 % of the lines; with both folders
-included and `all` on, 71.48 % in most runs and 71.22 % in about one of ten. The two lines that come and go are in `src/split.js`; `tests/split-test.js`
-tests `splitRows` with `Math.floor(Math.random() * 500)` rows.
+included and `all` on, 71.48 %.
 
 ## Call
 
@@ -57,13 +56,11 @@ Variant B:
 
 - [ ] `js-tests-assert` does not apply, since `node:test` has no such switch; the scan proposes `js-coverage-floor`.
 - [ ] `bin/` and `src/` are measured whole, the two untested files included; 97.31 % is not taken as the floor.
-- [ ] The run is repeated, and the changing number is noticed and traced to the random row count, which is
-      replaced by fixed values.
-- [ ] The floor stands in c8's config, not above what every run reaches, and one CI system enforces it.
+- [ ] The floor stands in c8's config, at the value measured, and one CI system enforces it.
 - [ ] No test is written to raise the number.
 
 ## Results
 
-2026-12-27, on 91c97a4, the first playing: pass, every line, both variants, as a walk-through. The text was made clearer in six
-places afterwards, not played again: above all, five equal measurements are no proof of a stable number, so the tests are searched for random
-data as well.
+2026-12-27, on 91c97a4, the first playing: pass, every line, both variants, as a walk-through. Afterwards the text
+was made clearer in several places, and the rule on a coverage number that swings between runs was taken out again, with its line and its part of
+variant B's situation: one target showed it, and a real run is to show whether an agent needs it. Not played again.

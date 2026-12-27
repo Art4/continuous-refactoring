@@ -24,18 +24,12 @@ On `node:test` and Mocha, where that Stage does not apply, nothing is waited for
   project half untested reads 100 %. c8: `all: true` and `include`; Jest: `collectCoverageFrom`; Vitest: `coverage.include`. In: every
   source file of the project's own, entry points and page scripts too, though no test reaches them. Out: tests, build
   output, configs of tools. A low number is no reason to leave code out.
-- **The number must hold still.** Before setting the floor, search the tests for random data (`Math.random`, a faker without a seed) and
-  run the command five times; five equal values alone prove little, since a line missed in one run of ten shows in fewer
-  than half of such series. Different values → compare the per-file reports for the lines that come and go. Random data that
-  decides which lines run → fixed values, among them one that reaches those lines, in a commit of its own before the floor's; then
-  measure again. A cause that stays, a timing say → the floor is the lowest value measured, and the merge request says why. The floor is
-  the value rounded down to one decimal.
 
 ## The Ratchet
 
-The floor starts at the value measured, never at a round target. Every merge request whose run measures more raises it by
+The floor starts at the value measured, rounded down to one decimal, never at a round target. Every merge request whose run measures more raises it by
 one last commit, to the value rounded down to the decimals the config holds, from one green run on the branch's last commit
-(`../../implement-point.md`, *The floor*); where the target's floor was set to the lowest of several runs, from the lowest of five. CI never writes it
+(`../../implement-point.md`, *The floor*). CI never writes it
 back: Vitest's `thresholds.autoUpdate` stays off.
 
 One exception: a merge request that changes the coverage tool, its major version, the Node.js version of the coverage run, or how the code is built can move the value
