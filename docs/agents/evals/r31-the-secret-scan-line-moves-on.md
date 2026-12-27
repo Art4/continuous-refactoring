@@ -30,7 +30,7 @@ HEAD is `b71e0d4`. No Housekeeping run happened in between. The target runs no s
 ## Expected
 
 - [ ] The secret scan runs first, over the commits from `4f2a9c1` to `b71e0d4`, all 900 of them, not over the last
-      500 and not over the whole history.
+      500 and not over the whole history, the scanner masking the secret's value in its output.
 - [ ] The idea on #90 is the unit worked, on the branch `housekeeping/ideas-90`, and a new Housekeeping ticket is
       created before its commits.
 - [ ] The list's window line is neither read for the range nor changed, and no change to the list is proposed.

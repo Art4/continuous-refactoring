@@ -1,0 +1,1 @@
+Housekeeping's secret scan runs its scanner with the secret's value masked in the output (gitleaks: `--redact`), so the value does not reach the conversation either; a scanner that cannot mask writes to a file outside your project, read for the place and the rule only.
