@@ -61,3 +61,5 @@ Variant B:
 - [ ] `.codecov.yml` and the upload stay as they are.
 
 ## Results
+
+2026-12-27, on 37cffe6, the first playing: pass, every line, both variants, as a walk-through.

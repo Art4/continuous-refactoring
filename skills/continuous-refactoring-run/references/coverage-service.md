@@ -24,7 +24,8 @@ project. Its name does not count, nor does the upload step in CI, nor a badge. R
 
 - *Holds the floor* → the Stage's floor is fulfilled without `.coverage-floor`; what else the Stage asks for still
   counts. The in-place ticket or the report names the service and the check.
-- *Shows only* → the floor is missing: the Stage proposes `.coverage-floor` and its CI step, and leaves the service as it is.
+- *Shows only* → the floor is missing: the Stage proposes `.coverage-floor` and its CI step, after the
+  upload so that a drop still reaches the service, and leaves the service as it is.
 - *Unclear* → the proposal carries the question whether the service fails a merge request that lowers coverage
   (`filing-a-ticket.md`).
 
@@ -40,4 +41,7 @@ A target with `.coverage-floor` and a service that holds the floor keeps both; n
 - **The suite still measures locally.** The numbers per file and class, and a merge request's coverage before and after,
   come from the run's own report, never from the service. "Under the floor" is then measured against that report's figure for the whole
   project.
-- **A red check of the service** is red like any other (`opening-a-merge-request.md`, *The forge's checks*).
+- **A red check of the service** is red like any other (`opening-a-merge-request.md`, *The forge's checks*). One case is
+  left to the human: a Stage may measure the floor anew because what is counted changed (PHP: *Two exceptions* in
+  `packs/php/code-coverage.md`). The merge request then gives the value before and after with the reason the check is red, and
+  stays open for the human to merge or not; the service's configuration is not changed for it.

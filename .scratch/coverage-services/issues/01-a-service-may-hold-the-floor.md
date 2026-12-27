@@ -1,7 +1,7 @@
 # A coverage service may hold the floor
 
 Type: task
-Status: in progress
+Status: done
 
 Source: maintainer, 2026-12-27, before the coverage slice of the JavaScript Pack (no GitHub issue)
 
