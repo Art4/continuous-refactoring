@@ -716,3 +716,9 @@ Named once, r24: "in review" for security by the package manager alone, without 
 security and the updates unit, one `composer.lock`; a transitive package's constraint; whether the line's own commit
 is scanned again; a Major unit for 11 where `composer outdated` reports only 12. Named once, r28: how the bot
 repair's check is run, locally or on the forge; whether green bot pull requests go under Next.
+
+**r31 B on the Status counting an unfiled secret** (2026-12-27, on d07df5a; pass, every line; player 92k, judge
+about 45k). Named once: no redaction asked of the run's own scanner, whose output may print the secret's value into
+the conversation; nothing says to point the human to rotating the secret or to a private record of it; the new
+Housekeeping ticket gives no reason for a held-back line; the target's language for the line when the fixture names
+none. Named again: which date a held-back line carries; step 5 holding the line back for a finding step 6 then files.

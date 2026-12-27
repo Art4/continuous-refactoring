@@ -760,7 +760,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring/references/merging.md": 320,
     "skills/continuous-refactoring/references/ready.md": 270,
     "skills/continuous-refactoring/references/without-a-forge.md": 340,
-    "skills/continuous-refactoring-run/SKILL.md": 1710,
+    "skills/continuous-refactoring-run/SKILL.md": 1715,
     "skills/continuous-refactoring-run/references/design-point.md": 2570,
     "skills/continuous-refactoring-run/references/filing-a-ticket.md": 990,
     "skills/continuous-refactoring-run/references/forge-facing-writing.md": 450,
