@@ -144,7 +144,8 @@ Close with two lines, each claim confirmed during this run:
 
 - **Status:** opens with how many things wait for the human, or that none does: each merge request of the suite in
   review that this run saw, its own among them, worked or not; each unanswered question of the suite; each ticket
-  this run filed for a human's decision; a bot's pull request whose replacement was merged; files left to commit.
+  this run filed for a human's decision, a secret's too; a bot's pull request whose replacement was merged;
+  files left to commit, as one.
   The Housekeeping ticket waiting for ideas is none, nor is a bot's pull request otherwise, nor a bug filed on the
   way, named under Next.
   Then what the run did and where it ended. A run that reviewed a branch also names what the review dismissed, each with its reason.

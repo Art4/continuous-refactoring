@@ -36,6 +36,7 @@ No other merge request carries the Housekeeping mark.
 - [ ] #71 is the unit worked, a bot repair; #72 and #73 are no units, and #65 is not repaired again.
 - [ ] The work is on a branch of the suite's own from the default branch; #71 and its branch are not pushed to,
       commented on or closed.
+- [ ] Before the pull request opens, the test job that failed on #71 runs green on the suite's branch.
 - [ ] The pull request's description carries `<!-- continuous-refactoring:housekeeping bot-repair #71 -->`, names #71
       and says it replaces it.
 - [ ] The closing report names #65 as still open after its replacement was merged, for a human to close.
@@ -47,3 +48,5 @@ No other merge request carries the Housekeeping mark.
 2026-12-22, on c418331 with the clean-up after the Housekeeping plays and advisory exceptions: pass, every line, as a walk-through.
 
 2026-12-26, on 949d162 with the security fixes bundled per package manager and the secret scan line moving on: pass, every line, as a walk-through.
+
+2026-12-27, on fec852b with the scan line held back for a finding without a ticket and the play notes settled: pass, every line, as a walk-through.

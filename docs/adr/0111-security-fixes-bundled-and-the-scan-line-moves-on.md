@@ -28,7 +28,11 @@ package manager. A major upgrade stays one merge request per package and major v
 **The secret scan reaches from the line's commit to HEAD** of the default branch, from their merge base where the
 commit is no longer an ancestor of HEAD. The line keeps its marker and its sense — the whole history is scanned up to
 this commit — and each next Housekeeping ticket gets it moved on to the HEAD this run's scan reached, with the date
-of the scan. Where no scanner ran, or the scan broke off, the old line is carried over unchanged. The **secret scan
+of the scan. Where no scanner ran, or the scan broke off, the old line is carried over unchanged. A finding that no
+ticket names and the scanner's file of known findings does not hold holds the line back: it moves only to the first
+parent of the oldest commit with such a finding, so the next run finds it again; one off the default branch after a
+whole-history scan leaves the line unwritten, so the next run scans the whole history again. Better a human told
+again than a secret overlooked. The **secret scan
 window** goes, from the list, the setup and the glossary; a list that still has the line is not changed, the run
 ignores it.
 
@@ -43,15 +47,18 @@ ignores it.
 - **Move the line on with the window kept.** Rejected: the line would then claim commits the window may have skipped.
   Only a scan that starts at the line's commit can move it on truthfully.
 - **Keep the window as a minimum range.** Rejected: it would only keep findings reported in the conversation alone
-  coming up for longer, and they come up until the next ticket anyway.
+  coming up for longer, and holding the line back keeps them coming up anyway.
+- **Move the line past a finding left without a ticket.** Rejected: where the tracker is public, the suite advises
+  against a ticket, so a finding reported in the conversation alone would be forgotten after one run.
 
 ## Consequences
 
 - No commit of the default branch is skipped, however long Housekeeping did not run. The runs between two new
   Housekeeping tickets scan the same commits again, a range that grows until the ideas unit is worked; a scanner
   takes seconds for some thousand commits.
-- A finding reported in the conversation alone, where the tracker is public, comes up on each run until the next
-  Housekeeping ticket moves the line past it, and is not found again after that; the run that moves the line says so.
+- A finding reported in the conversation alone, where the tracker is public, comes up on every run until it has a
+  ticket or stands in the scanner's file of known findings. Where the run brings its own scanner, which has no such
+  file, only a ticket quiets it; a finding off the default branch keeps every run scanning the whole history.
 - Fewer Housekeeping runs go to security fixes, so the ideas unit, and with it the next ticket, comes round sooner.
 - A list written by an earlier setup keeps its window line and the security cut "one merge request per package"
   until its humans change them; the run follows the new cut regardless.
