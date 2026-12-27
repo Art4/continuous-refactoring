@@ -27,3 +27,8 @@ Fulfilment check above asked for a green run. Three agents stumbled over it. Fur
 - `globals` in the version the installed ESLint brings: in the real run version 17 knew other names than the old config did,
   which the independent review found.
 - A type check does not stand for ESLint, nor the other way round. `tsc` gets a Tool of its own later.
+
+## Resolution
+
+PR #374. A real run on a target with a dead `.eslintrc.js` moved it; r35 B passed. The text was changed after both in three
+places, named in the pull request.
