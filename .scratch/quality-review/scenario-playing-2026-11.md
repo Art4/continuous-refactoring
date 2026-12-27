@@ -731,7 +731,7 @@ the credential; which scanner or image to take and how to trust it; pointing new
 while the old one is in review.
 
 **r32 A and B and r4 on a pin seen to fail** (2026-12-27, on b386cf4; pass, every line; players 323k, judges about
-134k). Named by all three: how many breaks a file needs, since one per file may miss the other functions the slices change.
+134k). Named by all three: how many breaks a file needs, since one per file may miss the other functions the slices change (settled in the same PR: at least one, more by the agent's judgement).
 Named twice: "write one failing test" per slice does not fit a slice that only restructures (r32 A, B); whether the
 run alone's second review repeats the break (r32 B, r4); `selection.md` step 1's "step 3" and "step 2" mean its own
 steps (r32 B, r4); whether the parser runs for a named ticket without a Stage (r32 A, B); "run them the same way" for

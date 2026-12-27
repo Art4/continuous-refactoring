@@ -766,7 +766,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring-run/references/forge-facing-writing.md": 450,
     "skills/continuous-refactoring-run/references/foundational-refactoring-rules.md": 320,
     "skills/continuous-refactoring-run/references/glossary.md": 6315,
-    "skills/continuous-refactoring-run/references/implement-point.md": 3170,
+    "skills/continuous-refactoring-run/references/implement-point.md": 3180,
     "skills/continuous-refactoring-run/references/investigation-track.md": 1190,
     "skills/continuous-refactoring-run/references/local-issue-tracker-template.md": 120,
     "skills/continuous-refactoring-run/references/onboarding-setup-interview.md": 2510,

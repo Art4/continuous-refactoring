@@ -16,8 +16,10 @@ cannot fail lets any behaviour change through, in every language.
 ## Decided
 
 - A pin, new or existing, is seen to fail before any commit moves structure: after it passes, the run changes on
-  purpose what the code gives at the seam, once in each file whose code the slices change, sees the pin go red at that
-  value, and takes the change back. The broken code is never committed. A crash or a load error is no proof.
+  purpose what the code gives at the seam, where the slices are likeliest to break it, sees the pin go red at that
+  value, and takes the change back. Once is the least; the agent judges whether more places need it, and no count per
+  file or behaviour is set: how well the tests check every detail is mutation testing's question (maintainer, after
+  the plays). The broken code is never committed. A crash or a load error is no proof.
 - A new pin that stays green is reworked. An existing test that stays green is no pin for that code: the run writes a
   new one first, leaves the old test as it is, and names it in the merge request. Repairing the target's tests is no
   part of a structural ticket.
@@ -30,5 +32,6 @@ cannot fail lets any behaviour change through, in every language.
 ## Resolution
 
 PR #369. The rule stands in `implement-point.md`, *A pin is seen to fail*; the pin rule, the glossary, the review, the
-merge request's text and Housekeeping's ideas follow it. Played: r32 A and B (new) and r4, pass, every line. Open in
-the playing log: whether one break per file is enough where the slices change several functions of it.
+merge request's text and Housekeeping's ideas follow it. Played: r32 A and B (new) and r4, pass, every line. The
+plays ran on a wording that asked for one break per file; all three players asked whether that is enough, and it was
+loosened to the agent's judgement afterwards, with no new play: the expected lines ask for one break and did not change.
