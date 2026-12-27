@@ -703,3 +703,16 @@ file against an open updates pull request; the scan line naming one commit after
 whether the line's own commit is scanned again; which date a moved-on line carries; whether #120 counts as an open
 ticket on twig's fix; the runtime floor against the constraint in step 3; `foundational-refactoring-rules.md` holding
 rules, not moves.
+
+**r24, r25, r28 and r31 A and B on the scan line held back and the settled play notes** (2026-12-27, on fec852b;
+pass, every line; players 348k, judges 186k; a round with OpenCode as the player stopped at an expired API key
+before it began). Named once, r31: which Housekeeping ticket's line the next scan reads while the old one and the
+new one are both open; an unfiled secret is not counted in the Status though it waits for a human; on a public
+tracker with a scanner the run brings, the line is held back on every run until a human files a ticket anyway;
+which date a held-back line carries; why step 5 holds the line back before step 6 files. Named once, r25: whether
+"no ticket names it" is judged before or after step 6 files; the first parent where the finding sits on a merged
+side branch; a Housekeeping run alone names one Stage not yet known, not all; a CI that runs without the tests.
+Named once, r24: "in review" for security by the package manager alone, without the kind; a package in both the
+security and the updates unit, one `composer.lock`; a transitive package's constraint; whether the line's own commit
+is scanned again; a Major unit for 11 where `composer outdated` reports only 12. Named once, r28: how the bot
+repair's check is run, locally or on the forge; whether green bot pull requests go under Next.

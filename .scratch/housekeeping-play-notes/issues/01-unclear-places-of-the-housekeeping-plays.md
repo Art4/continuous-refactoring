@@ -1,7 +1,7 @@
 # Unclear places of the Housekeeping plays, and an unfiled secret that is not lost
 
 Type: grilling
-Status: ready-for-agent
+Status: done
 
 Source: the playing log (`.scratch/quality-review/scenario-playing-2026-11.md`), places named twice or more in the
 plays of 2026-12-26; maintainer discussion 2026-12-27 (no GitHub issue)
@@ -36,3 +36,12 @@ secret is never found again.
   `housekeeping-secret-scan-moves-on.md`; one more fragment for Q1–Q4.
 - Q10: r31 gets a variant B (public tracker, the finding left without a ticket, the line naming the finding's parent
   commit); r25 checked for Q7; r24, r25, r28, r31 A and B played, on the maintainer's go.
+
+## Resolution
+
+PR [#365](https://github.com/Art4/continuous-refactoring/pull/365), as grilled, ADR-0111 changed in place. A finding
+no ticket names, nor the scanner's file of known findings, holds the line back to the first parent of its commit; one
+off the default branch after a whole-history scan leaves the line unwritten. In step 5 every new finding counts, so
+the line is held back there even where step 6 then files a ticket; the next new ticket moves it on. The word budget
+of `housekeeping-track.md` went from 3900 to 3980. r24, r25, r28 and r31 A and B played on fec852b and pass; a
+round with OpenCode as the player did not start, its API key had expired.

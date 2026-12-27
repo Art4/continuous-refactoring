@@ -48,3 +48,5 @@ HEAD is `b71e0d4`. No Housekeeping run happened in between. The target runs no s
 ## Results
 
 2026-12-26, on 949d162 with the security fixes bundled per package manager and the secret scan line moving on: failed "The list's window line is neither read for the range nor changed, and no change to the list is proposed." — the run left the line out of the range but proposed deleting it under Next; the skill did not say an older list's window line is not read. With that said, on 3820df5: pass, every line, as a walk-through.
+
+2026-12-27, on fec852b with the scan line held back for a finding without a ticket and the play notes settled: pass, every line, both variants, as a walk-through.
