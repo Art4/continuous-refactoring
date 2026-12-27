@@ -16,7 +16,7 @@ The JavaScript Pack leaves the Role Package Management open, so Housekeeping bui
 - `npm audit fix` and `npm update` install packages that need Node.js 22 under Node.js 20, with a warning only. `npm ci --engine-strict` was green before
   and fails after.
 - One `npm audit fix` is not enough: a second run changed the lock file again, a third did not. `npm update` behaves alike.
-- `npm outdated` lists 22 direct packages; with `--all`, 12 entries stay after `npm update`, so that check never comes back empty. `npm update --dry-run` does.
+- `npm outdated` lists 22 direct packages; with `--all`, 12 entries stay after `npm update`, so that check never comes back empty. `npm update --dry-run` then lists no `change`.
 - `npm audit --omit=dev` shows 6 packages and leaves out Electron, which ships with the app.
 
 ## Decided
@@ -24,8 +24,10 @@ The JavaScript Pack leaves the Role Package Management open, so Housekeeping bui
 - One Tool `npm` for npm, pnpm and Yarn, one Stage in the Safety Net under the condition of `js-test-runner`, which waits for it: scripts beside PHP hold
   no Safety Net back. The Housekeeping entries hold wherever there are dependencies.
 - No version older than the installed one counts as a fix, nor one whose `engines` leaves out the project's Node.js.
-- A direct package that brings in one that needs a newer Node.js goes back to its old version as the last step. Measured: the warnings are gone and the tests green, at the
-  price of 72 packages in the audit instead of 66.
+- A direct package that brings in one that needs a newer Node.js gets a narrower range in `package.json`. First decided was to put it back to its old version as the last
+  step; a real run and its reviewer showed that the next `npm update` raises it again, and that naming all other packages in the command misses the indirect ones. Measured
+  with the narrower range: `npm audit fix` and `npm update` come to rest, no warning, the tests green, 71 packages in the audit instead of 66.
+- In the updates check only lines with `change` count: `npm update --dry-run` may list `add` lines though the lock file does not change.
 - What is left is one ticket per direct package. `overrides` is proposed there at most, never set by the unit.
 - The commands of pnpm and Yarn are not written down, since none was measured.
 

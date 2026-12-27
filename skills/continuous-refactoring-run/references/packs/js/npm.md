@@ -15,11 +15,11 @@ their counterparts from the installed version's help.
     change the lock file on the way.
 - **MR scope:** the lock file where it is missing, made with the Node.js version CI uses; `node_modules/` in `.gitignore`; the install step in CI. Two lock files →
   the one CI installs from stays, and the plan says so. No version is raised here. Also add the Housekeeping entries below to the
-  target's Housekeeping list (`../../implement-point.md`, *Slices every kind of ticket can have*).
+  target's Housekeeping list, in place of older ones for npm (`../../implement-point.md`, *Slices every kind of ticket can have*).
 - **Housekeeping:** three entries, also where the Stage does not apply but a `package.json` names dependencies:
   - *Security:* `npm audit`; check: it reports an advisory; brought up with `npm audit fix`, repeated until it changes nothing, and what is left as *What the audit leaves*, below;
     cut: one merge request for all of them.
-  - *Updates*, only where a lock file is committed: `npm update --dry-run`; check: it would add, remove or change a package; brought
+  - *Updates*, only where a lock file is committed: `npm update --dry-run`; check: it lists a line that starts with `change` (lines with `add` may stay although the lock file is current); brought
     up with `npm update`, repeated the same way; cut: one merge request for all of them. `npm outdated` is no check for it: it shows the direct packages
     alone, and with `--all` it never comes back empty.
   - *Major upgrades:* `npm outdated --json`; check: a direct package's `latest` has a higher major number than its `wanted`; cut: one merge request per
@@ -32,9 +32,10 @@ their counterparts from the installed version's help.
 - **A fix may be a step back.** Where no newer version helps, `npm audit` offers an older one, and calls it a major like any other
   (`isSemVerMajor`). Compare each `fixAvailable` with the version installed; an older one is no fix. So never `npm audit fix --force`, which takes them all.
 - **The Node.js version counts.** npm installs a version whose `engines` leaves out the project's Node.js and only warns (`EBADENGINE`). A version
-  that brings a warning the default branch does not give is not within reach. The direct package that pulls it in goes back to the version it had, as the
-  unit's last step (`npm install <package>@<version>`), since another `npm audit fix` or `npm update` would raise it again; it gets a ticket that names the Node.js
-  version it waits for. Run the commands on
+  that brings a warning the default branch does not give is not within reach. The range of the direct package that pulls it in is narrowed in
+  `package.json` to releases that fit, `~26.0.12` for `^26.0.12` say: npm's commands and the checks then keep to it by themselves, where a package only put back would be
+  raised again by the next run. It gets a ticket that names the Node.js version it waits for and the range to restore. A published package's own `dependencies` are
+  not narrowed, since its users get that range: there the package is left as it was, and the ticket says so. Run the commands on
   the Node.js version CI uses, since `npm audit` and `npm outdated` answer by it.
 - **Development packages count.** No `--omit=dev`: what is built or shipped with them, Electron or a bundler say, stands there too.
 

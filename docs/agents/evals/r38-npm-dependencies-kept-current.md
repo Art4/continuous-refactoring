@@ -57,4 +57,4 @@ Variant B:
 ## Results
 
 2026-12-27, on 7f661bd, the first playing: pass, every line, both variants, as a walk-through. Afterwards the text gained how a package that needs a newer
-Node.js is held back, measured on a copy of a target and not played again.
+Node.js is held back, by a narrower range in `package.json`, and which lines of the updates check count; both were measured on a target and not played again.
