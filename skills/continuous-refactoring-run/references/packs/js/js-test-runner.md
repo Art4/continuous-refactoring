@@ -41,7 +41,7 @@ build or lint such scripts. JavaScript that already has tests of its own is in, 
   The switches count the runner's own `expect` alone: `node:assert` or Chai under Jest or Vitest reads as no assertion, so tests that
   assert that way throughout leave the Stage out.
 - **Fulfilment check:** the switch is in the config the `test` command reads, and the run is green:
-  - Jasmine: `failSpecWithNoExpectations: true`, at the top level or under `env`, as the installed version reads it;
+  - Jasmine: `failSpecWithNoExpectations: true` under `env`; at the top level Jasmine 7 ignores it without a message;
   - Jest: `beforeEach(() => { expect.hasAssertions(); })` in a file `setupFilesAfterEnv` names;
   - Vitest: `test.expect.requireAssertions: true`;
   - AVA: on by default, fulfilled unless `failWithoutAssertions: false`.

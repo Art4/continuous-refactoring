@@ -201,6 +201,14 @@ code changes; an advisory published next month against the same lockfile is neve
 already audits on every update. Housekeeping audits your dependencies on every run and opens one merge request
 per package manager for the packages that have a patched version. A pipeline job that already runs the audit stays as it is.
 
+## Why are vulnerable npm packages left after the security merge request?
+
+Because no newer version helps them yet. In npm most of the packages an audit lists only depend on a vulnerable one, and the
+fix has to come from the package that pulls it in. Where that one has no fixed release, or only one that needs a newer
+Node.js than yours, npm often suggests going back to an old version instead. The suite does not take such a step back. It files
+one ticket per package of yours that pulls the advisories in, with the reason, and does not bring them up again while that ticket is
+open.
+
 ## Why is Housekeeping a list instead of a Stage of the tooling tree?
 
 A Stage of the tree is a one-time adoption with a stable test for "done". Maintenance never is: an

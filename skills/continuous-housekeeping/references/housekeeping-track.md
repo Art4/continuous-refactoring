@@ -83,7 +83,7 @@ into units, in this order:
 3. *Security* — per package manager whose audit reports an advisory: one unit holding every package it reports,
    each to the newest version the constraint allows, where that has every advisory fixed; the constraint is raised
    only where it allows no fixed version. A fix that needs a new major version is still this unit, not a major one.
-   A package with an open ticket on its fix stays out.
+   A package with an open ticket on its fix, or on the package that pulls it in, stays out.
 4. *Updates* — per package manager the list has an updates entry for: one unit holding every package its check
    reports with a patch or minor update. A package with an open ticket on its update to that version stays out.
 5. *Ideas* — the Housekeeping ticket, where a comment on it proposes a change to the code.
@@ -201,7 +201,8 @@ Write each ticket chosen:
 
 - **An idea** → as `investigation-track.md`, step 3, writes a ticket: it is a refactoring candidate.
 - **Anything else** → an ordinary ticket, created the way the tracker file says: the title says what is wrong,
-  the text where it is and what was found — for a package, its name and the version. It is no refactoring and
+  the text where it is and what was found — for a package, its name and the version; one ticket may hold several
+  packages with one cause, as the Tool's **Housekeeping** field says. It is no refactoring and
   carries no **Candidate** mark; what happens to it is the human's.
 
 Then, for the ideas, post one comment on the Housekeeping ticket this unit works. It opens with the word `Ideas`

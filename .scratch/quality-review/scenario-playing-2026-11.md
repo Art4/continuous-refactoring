@@ -796,3 +796,18 @@ a bug read in the code that no test shows (`filing-a-ticket.md`; r34 A named it 
 build and no push (`reviewing-a-merge-request.md`); the line between an idea and a structural candidate (r34 A too); a Stage's Name that says no
 action, used as a title; whether a Stage without named repairs may change a test; which of several fitting releases of a tool to take; where the
 project's review skill is looked for; how a restriction in plain words maps to Roles.
+
+**r38 A and B on npm** (2026-12-27, on 7f661bd; pass, every line; players 241k, one judge for both 54k). Settled in the same PR: how a package that needs a
+newer Node.js is held back, that the fix is not repeated after it, that it gets a ticket, and what shares one (A); a lock file that is there is not made anew (B).
+Named again: whether `bc-promise`, met by its bullet, gets an in-place ticket (B; r33, r37); judged again at pick-up or once per run (B; r37 B). Named once, A: a red audit
+after the unit for the packages with a ticket; `engines` for a major unit; which majors to look at, all or the newest; whether a security unit gets a review of
+the run's own diff; whether the secret scan's line alone opens a decision point in step 6. Named once, B: where the scan runs `npm ci`; a lock file that does not match
+`package.json`; how much of a Tool's text belongs in a Housekeeping entry; "merge request" in the list's template against the forge's own word; the search word `npm` hits nearly
+every ticket; a new security entry waits behind all of Guardrails, and no report says so.
+
+**Two real runs on a JavaScript target, on npm** (2026-12-27, on 9e04748, 1442b21; both merged; runs 496k, their reviewers 304k). Settled in the same PR: holding a package
+back so that it lasts, which lines of the updates check count, `npm audit fix` again after a major, an advisory with an open ticket in the check, the overlap with an
+update bot, where Jasmine 7 reads its switch. Named again: "request changes" on a text alone, a description or a ticket, still ends the run with a draft after one rework
+(`reviewing-a-merge-request.md`; both runs, and one on 5bc7ce2): in the second run no finding ever touched the commits; whether one subagent may do both reviews; where the project's review
+skill is looked for. Named once: a `Plan` comment overtaken by a rework; a fix in part, 33 of 45 advisories gone two majors up, which belongs to no unit; `via` goes by package name and not
+by installed copy; tickets filed before the pull request describe the state after it.

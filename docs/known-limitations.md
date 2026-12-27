@@ -102,7 +102,7 @@ branch another way. The closing report names each one still open after its repla
 
 The suite proposes an exception for a single advisory only where the package manager can ignore one advisory by
 its ID, as Composer's `config.audit.ignore` can. Without such a list there is no exception: the update that needs
-the vulnerable version is proposed as a ticket for you to decide about.
+the vulnerable version is proposed as a ticket for you to decide about. npm has no such list.
 
 **What to do:** decide on the ticket, or add the exception by hand where your tooling allows it.
 
