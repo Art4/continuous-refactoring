@@ -13,7 +13,7 @@ their counterparts from the installed version's help.
   - `node_modules/` is ignored by Git;
   - an install from the lock file succeeds, and once `ci-runner` is fulfilled, CI installs that way: `npm ci`, not `npm install`, which may
     change the lock file on the way.
-- **MR scope:** the lock file, made with the Node.js version CI uses; `node_modules/` in `.gitignore`; the install step in CI. Two lock files →
+- **MR scope:** the lock file where it is missing, made with the Node.js version CI uses; `node_modules/` in `.gitignore`; the install step in CI. Two lock files →
   the one CI installs from stays, and the plan says so. No version is raised here. Also add the Housekeeping entries below to the
   target's Housekeeping list (`../../implement-point.md`, *Slices every kind of ticket can have*).
 - **Housekeeping:** three entries, also where the Stage does not apply but a `package.json` names dependencies:
@@ -32,7 +32,9 @@ their counterparts from the installed version's help.
 - **A fix may be a step back.** Where no newer version helps, `npm audit` offers an older one, and calls it a major like any other
   (`isSemVerMajor`). Compare each `fixAvailable` with the version installed; an older one is no fix. So never `npm audit fix --force`, which takes them all.
 - **The Node.js version counts.** npm installs a version whose `engines` leaves out the project's Node.js and only warns (`EBADENGINE`). A version
-  that brings a warning the default branch does not give is not within reach: the package that brings it leaves the unit, the reason with it. Run the commands on
+  that brings a warning the default branch does not give is not within reach. The direct package that pulls it in goes back to the version it had, as the
+  unit's last step (`npm install <package>@<version>`), since another `npm audit fix` or `npm update` would raise it again; it gets a ticket that names the Node.js
+  version it waits for. Run the commands on
   the Node.js version CI uses, since `npm audit` and `npm outdated` answer by it.
 - **Development packages count.** No `--omit=dev`: what is built or shipped with them, Electron or a bundler say, stands there too.
 
@@ -43,7 +45,7 @@ own, and `effects` up to the direct packages (`isDirect`) that pull them in. The
 
 - a newer major version of it brings none of its advisories, and `engines` allows it → it belongs to this unit, as any fix that needs a major;
 - none does → one ticket per direct package, not one per line of the audit: its title names the package, its text the advisories it pulls in, by ID, and
-  why no version helps. Two direct packages behind the same cause, one a plugin of the other say, share a ticket. A package no longer maintained is named as such with its successor, and an
+  why no version helps. Two direct packages behind the same cause, one a plugin of the other or both waiting for the same Node.js version say, share a ticket. A package no longer maintained is named as such with its successor, and an
   `overrides` entry that forces a newer indirect version is at most proposed there: the unit sets none, since the package was never tested with it.
 
 A later run reads that ticket as open for every package it explains: they stay out of the unit.

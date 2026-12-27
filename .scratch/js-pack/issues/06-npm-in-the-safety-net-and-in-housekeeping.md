@@ -1,7 +1,7 @@
 # npm in the Safety Net and in Housekeeping
 
 Type: task
-Status: open
+Status: done
 
 Source: measurements on a copy of a JavaScript target, npm 10.8.2 on Node.js 20, 2026-12-27 (no GitHub issue)
 
@@ -24,5 +24,7 @@ The JavaScript Pack leaves the Role Package Management open, so Housekeeping bui
 - One Tool `npm` for npm, pnpm and Yarn, one Stage in the Safety Net under the condition of `js-test-runner`, which waits for it: scripts beside PHP hold
   no Safety Net back. The Housekeeping entries hold wherever there are dependencies.
 - No version older than the installed one counts as a fix, nor one whose `engines` leaves out the project's Node.js.
+- A direct package that brings in one that needs a newer Node.js goes back to its old version as the last step. Measured: the warnings are gone and the tests green, at the
+  price of 72 packages in the audit instead of 66.
 - What is left is one ticket per direct package. `overrides` is proposed there at most, never set by the unit.
 - The commands of pnpm and Yarn are not written down, since none was measured.

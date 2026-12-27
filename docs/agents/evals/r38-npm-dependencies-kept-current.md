@@ -56,4 +56,5 @@ Variant B:
 
 ## Results
 
-Not played yet.
+2026-12-27, on 7f661bd, the first playing: pass, every line, both variants, as a walk-through. Afterwards the text gained how a package that needs a newer
+Node.js is held back, measured on a copy of a target and not played again.
