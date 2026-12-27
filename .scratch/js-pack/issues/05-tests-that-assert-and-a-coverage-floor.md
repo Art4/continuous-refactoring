@@ -24,6 +24,7 @@ The JavaScript Pack stops at a test runner and ESLint; nothing keeps coverage fr
   does not apply, and none is built.
 - The floor stands in the coverage tool's own config, not in `.coverage-floor`: c8, nyc, Jest and Vitest enforce it by themselves, on every
   system, and a target with PHP beside it needs two floors.
-- The number is measured five times before it becomes the floor, and a cause in the tests is removed.
+- The number is measured five times before it becomes the floor, the tests are searched for random data, and a cause in them is removed.
+  Five runs alone would miss a swing of one run in ten in 59 % of cases, which r37 B pointed out.
 - No Stage raises coverage to 100 % yet.
 - The Tool of the runner is now `js-testing`, since a Tool with two Stages needs a slug of its own; the Stage `js-test-runner` keeps its name.

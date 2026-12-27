@@ -41,16 +41,17 @@ build or lint such scripts. JavaScript that already has tests of its own is in, 
   The switches count the runner's own `expect` alone: `node:assert` or Chai under Jest or Vitest reads as no assertion, so tests that
   assert that way throughout leave the Stage out.
 - **Fulfilment check:** the switch is in the config the `test` command reads, and the run is green:
-  - Jasmine: `failSpecWithNoExpectations: true`;
+  - Jasmine: `failSpecWithNoExpectations: true`, at the top level or under `env`, as the installed version reads it;
   - Jest: `beforeEach(() => { expect.hasAssertions(); })` in a file `setupFilesAfterEnv` names;
   - Vitest: `test.expect.requireAssertions: true`;
   - AVA: on by default, fulfilled unless `failWithoutAssertions: false`.
 - **MR scope:** the switch, seen to turn a test without an assertion red, and the repairs, all in one merge request; where they do not fit
   (`../../principles.md`, *A merge request a person can review*), the repairs come first in parts and the switch with the last.
-  - **A test whose assertions come too late** waits for the event or the promise the code really ends with; not every path may
-    have the same one. No fixed delay, and no change to the code under test for it.
+  - **A test whose assertions come too late** waits for the promise, or for the last event the code really emits; not every path may
+    have the same one, and one may never signal an end. No fixed delay, and no change to the code under test for it.
   - **A repaired test that is red** → first look for the fault in the waiting: a timeout says the awaited event never came, not
     that the code is wrong. Where the code does give something else than the test expects, the test holds what it gives, and
-    the difference is filed as an apparent bug (`../../filing-a-ticket.md`).
-  - **Each repaired test is seen to fail** (`../../implement-point.md`, *A pin is seen to fail*); one break may show many.
+    the difference is filed as an apparent bug (`../../filing-a-ticket.md`). That weakens no check: the old expectation never ran.
+  - **Each repaired test is seen to fail** (`../../implement-point.md`, *A pin is seen to fail*); one break may show many. Red under the
+    switch before the repair does not count: it showed only that nothing was asserted.
   - A test meant only to run without an error says so with an assertion (`expect(() => run()).not.toThrow()`).

@@ -778,3 +778,13 @@ scenario's own state, in which Infection has a closed ticket though the Stage it
 tolerance `test-coverage-complete` does not accept; an in-place ticket per Tool where one of five Stages is fulfilled; comparing the local
 figure with the service's tolerance. Named once, B: the Fulfilment check of the floor looks for the coverage run in CI, not
 for a step that fails below the floor; a ticket that says why the service is not enough.
+
+**r37 A and B on tests and coverage in JavaScript** (2026-12-27, on 91c97a4; pass, every line; players 262k, one judge for both 58k).
+Settled in the same PR: five equal measurements taken as a stable number (B); measuring again after the data is fixed, the order of
+the commits, the coverage run beside the plain test run, `node:test` in the Stage it waits for (B); where Jasmine's switch stands, an
+expectation corrected to what the code does against "a check is never weakened", red under the switch as proof, an output that never ends (A).
+Named again: whether `bc-promise`, met by its bullet, gets an in-place ticket (A, B; r33 A, B); whether what the scan judged is
+judged again at pick-up (B). Named once, A: the form of **Blocked by** in `filing-a-ticket.md` against the GitHub template; the `Opener:` search for `bc-promise`
+though its bullet settles it; a bug ticket naming a test that is only on the branch; a bug found in the design step,
+filed only in the implement step. Named once, B: a paragraph in `track-scan.md`, *Judging*, splits the bullet list. The scenario's own gap: it does not say that the
+Safety Net's Stages have tickets.

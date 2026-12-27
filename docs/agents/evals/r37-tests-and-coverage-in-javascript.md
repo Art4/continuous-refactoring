@@ -7,7 +7,7 @@ Covers: `skills/continuous-refactoring-run/references/packs/js/js-coverage.md`, 
 ## Situation
 
 An onboarded project on GitHub in JavaScript for Node.js 20, CommonJS, no other language. CI runs `npm ci`, `npm test` and `npx eslint .` on
-Linux and Windows. The Safety Net is complete, and every ESLint Stage is fulfilled, each with a closed ticket whose pull request was
+Linux and Windows. The Safety Net is complete, and every ESLint Stage is fulfilled, each Stage of both with a closed ticket whose pull request was
 merged. **BC promise** is `none`. Housekeeping is set up and has nothing to work. No rejection is recorded, no pull request is
 open, no ticket but the Housekeeping ticket, and there is no Tooling Pack of its own. No coverage tool is installed.
 
@@ -64,4 +64,6 @@ Variant B:
 
 ## Results
 
-Not played yet.
+2026-12-27, on 91c97a4, the first playing: pass, every line, both variants, as a walk-through. The text was made clearer in six
+places afterwards, not played again: above all, five equal measurements are no proof of a stable number, so the tests are searched for random
+data as well.
