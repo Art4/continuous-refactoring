@@ -38,7 +38,8 @@ lands on code whose old findings are still suppressed.
   3. The suppressions file, written by `npx eslint . --suppress-all`, so the run is green from this merge request on
      (*Suppressions*). A target with no findings has none. A parse error cannot be suppressed: the `sourceType` or
      `ecmaVersion` of that path is wrong.
-  4. Once `ci-runner` is fulfilled, the CI job.
+  4. Once `ci-runner` is fulfilled, the CI job; in a matrix, on one system. On Windows Git may check out CRLF, which
+     `linebreak-style` reports in every line.
   5. The Housekeeping line below, in the target's Housekeeping list, as a commit of its own before the changelog
      entry.
 - The merge request reads in its description the paths it lints, the globals and `sourceType` with their reason, and
@@ -51,7 +52,8 @@ lands on code whose old findings are still suppressed.
 instead of starting afresh; its merge request is titled as a move.
 
 - The target's rules, levels and options go over as they are, formatting rules too, on top of `js.configs.recommended`
-  for `eslint:recommended`. `env` becomes `globals`, `.eslintignore` becomes `ignores`, and both old files are deleted. An
+  for `eslint:recommended`. `env` becomes `globals`, in the version of that package the
+  installed ESLint brings along (`npm ls globals`), since another knows other names; `.eslintignore` becomes `ignores`, and both old files are deleted. An
   `ecmaVersion` older than the syntax the code uses is dropped for ESLint's default.
 - No rule of `eslint-rollout` is added or marked `Not yet:`: the rules stay the target's choice, and that Stage is
   fulfilled with the move.
@@ -96,8 +98,9 @@ instead of starting afresh; its merge request is titled as a move.
   the rule on, so that every commit leaves `npx eslint .` green; a rule one part takes in whole needs no block.
 - **What `--fix` leaves** it leaves because the change could alter behaviour: a `var` declared twice in a function, or the
   counter of a `for` that a closure reads, of which `let` gives each round its own. Fix these by hand in a commit of their own before
-  the tool's, each read for whether the code relies on the old meaning; one that does keeps its `var` under an
-  `eslint-disable-next-line` comment with the reason, and the merge request names it.
+  the tool's, each read for whether the code relies on the old meaning. Where it does, or a closure outside the `for` reads the
+  counter, one `let` before the `for` keeps it. No `eslint-disable` comment. What only a change of behaviour could remove
+  leaves its file out of the rule, and the merge request names it.
 
 ### Suppressions
 

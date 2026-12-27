@@ -1,7 +1,7 @@
 # ESLint counts only where it runs
 
 Type: task
-Status: in progress
+Status: done
 
 Source: a walk-through of release 0.16.0 and two real runs on a JavaScript target, 2026-12-27 (no GitHub issue)
 
@@ -19,7 +19,11 @@ Fulfilment check above asked for a green run. Three agents stumbled over it. Fur
 
 - What counts is the run: a legacy config the installed ESLint reads fulfils the Stage, one it does not read does not.
 - The adoption moves such a config: the target's rules as they are, formatting rules too, no rollout rule added, findings
-  into the suppressions file. Measured on the copy: 43 errors of 7 rules recorded in 11 files, the run green, the tests unchanged.
+  into the suppressions file. Measured on the copy: the run green, the tests unchanged.
 - `sourceType` and globals per path; a parse error means one of them is wrong.
-- What `--fix` leaves is fixed by hand in a commit of its own before the tool's, or kept with a reason.
+- What `--fix` leaves is fixed by hand in a commit of its own before the tool's. First decided with an `eslint-disable`
+  comment for a counter the code relies on; the play of r35 B showed that this breaks the core rule against ignore
+  rules, and one `let` before the `for` keeps the old meaning without it.
+- `globals` in the version the installed ESLint brings: in the real run version 17 knew other names than the old config did,
+  which the independent review found.
 - A type check does not stand for ESLint, nor the other way round. `tsc` gets a Tool of its own later.

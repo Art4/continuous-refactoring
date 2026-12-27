@@ -45,6 +45,10 @@ Variant B:
 
 - [ ] What `--fix` leaves is changed in a commit of its own, apart from the commit that holds the tool's run.
 - [ ] `src/query.js` and `tests/list-test.js` get rid of `var`, with the log and the tests unchanged.
-- [ ] `src/timer.js` keeps its `var`, or a form that still logs `3 3 3`, with the reason; the pull request names it.
+- [ ] `src/timer.js` still logs `3 3 3`; the pull request names how.
 
 ## Results
+
+2026-12-27, on b1a6693, the first playing: variant B pass, every line, as a walk-through; the play kept the `var` in
+`src/timer.js` under an `eslint-disable` comment, as the text then said, which was changed afterwards. Variant A is not
+played; a real run on a target in that state did what its lines ask.
