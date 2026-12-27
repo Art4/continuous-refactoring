@@ -27,3 +27,8 @@ with some frontend, where PHP brings the tests.
 - A fresh adoption takes `node:test` for code that runs in Node.js, Vitest where the code is built with Vite or needs a
   DOM, and writes one small test seen to fail.
 - Left for a later Stage: a runner setting that turns a test without an expectation red.
+
+## Resolution
+
+PR #371. Played: r33 A and B (new) and r10; r33 A failed one line that the scenario had wrong. The core rule on new tests
+in a tooling ticket gained an exception for a test the Pack file asks for.
