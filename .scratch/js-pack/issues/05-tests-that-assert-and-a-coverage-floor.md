@@ -1,7 +1,7 @@
 # Tests that assert, and a coverage floor
 
 Type: task
-Status: open
+Status: done
 
 Source: measurements on a copy of a JavaScript target, 2026-12-27 (no GitHub issue)
 
@@ -28,3 +28,7 @@ The JavaScript Pack stops at a test runner and ESLint; nothing keeps coverage fr
   Five runs alone would miss a swing of one run in ten in 59 % of cases, which r37 B pointed out.
 - No Stage raises coverage to 100 % yet.
 - The Tool of the runner is now `js-testing`, since a Tool with two Stages needs a slug of its own; the Stage `js-test-runner` keeps its name.
+
+## Resolution
+
+PR #380. r37 A and B passed; the text was made clearer afterwards, as named in the pull request.
