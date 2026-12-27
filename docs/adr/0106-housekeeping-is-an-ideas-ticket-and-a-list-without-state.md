@@ -4,6 +4,9 @@
 > request per package manager, and the secret scan reaches from the commit its line names, which moves on with each
 > next Housekeeping ticket, instead of covering a window.
 
+> Amended by [ADR-0112](0112-ideas-are-noted-without-asking.md): agents note ideas on the Housekeeping ticket without
+> asking each time, and the suite's own runs do so too.
+
 > Supersedes in part [ADR-0076](0076-standing-housekeeping-ticket-from-a-template.md): the ticket holds no tasks, the
 > template carries no rhythm and no "create the next ticket", several templates give way to one list, and Housekeeping
 > is due by what its checks find, not by a date. The template as a file of the target, the ideas as comments on the

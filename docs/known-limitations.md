@@ -63,7 +63,7 @@ Any other draft counts as yours, and the suite leaves it alone until you mark it
 
 ## On a tracker strangers can write to, their comments on the Housekeeping ticket are weighed like anyone's
 
-A Housekeeping run reads the comments on its ticket as refactoring ideas, whoever wrote them. On a
+A Housekeeping run reads the comments on its ticket as refactoring ideas, whoever wrote them, agents included. On a
 public tracker an autonomous run therefore takes up a stranger's comment as a proposal. What limits
 this is the kind of change, not the author: an idea is carried out only as a behaviour-keeping
 change of structure in code that tests or a tool cover. A comment asking for anything else — a
