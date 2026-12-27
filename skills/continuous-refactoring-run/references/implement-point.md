@@ -68,7 +68,7 @@ merge request is its own matter. Then go to step 4.
   - rules marked `Not yet:`: the tool's own run is the commit, where the tool fixes; PHPMD's findings are fixed
     by hand, file by file.
 - **Any other ticket** → first the pin: where the plan's pin is new, write it (its tests marked as characterization tests, as above), run it on the code as it
-  stands and see it pass, and commit it before any commit moves structure; where it names existing tests,
+  stands and see it pass, see it fail (*A pin is seen to fail*, below), and commit it before any commit moves structure; where it names existing tests,
   run them the same way. Then slice by slice, test-first at the plan's seam: write one failing test through the
   seam's public interface, watch it fail for the expected reason, write the code that makes it pass,
   commit. A slice that brings in a new type reachable from outside its file — a class, an interface, an
@@ -80,6 +80,13 @@ merge request is its own matter. Then go to step 4.
   keeping*. After a rename or a move, search the whole repository for the old name — strings, docs,
   configuration and tests too, not only the references a tool found; a hit is fixed, or named in the
   merge request because it stays on purpose.
+
+**A pin is seen to fail.** Once it passes, change on purpose what the code gives at the seam, a returned value or a
+written text, in each file whose code the slices change, one file at a time, and run the pin. It must go red at that
+value; a crash or a file that does not load proves nothing. Then take the change back; it is never committed. A pin that stays green does not hold that code: its
+assertion runs after the test has ended, say, or compares nothing. A new pin is reworked until it goes red. An existing test is no pin there: write a new one and commit it first, as if the plan
+had named none, and leave the old test as it is, named in the merge request. Where no pin can be made to fail at a
+reasonable cost → stop building and go to `design-point.md`, *A pin that costs too much*.
 
 An equivalence script as pin runs the old side from the base commit, in a throwaway worktree outside the
 tree, and the new side from the branch, on the same inputs. The outputs are equal. It runs again with every

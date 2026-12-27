@@ -52,7 +52,7 @@ same → make it a draft now.
    and uses no closing reference, and says what stays. A branch with no ticket leaves this point out.
 3. What changed, which checks ran and passed — and a gate that could not run locally, left to CI — and for
    code changes which tests cover it. For a structural
-   ticket: the pin, and that it passed before the change (for an equivalence script: on how many inputs old
+   ticket: the pin, that it passed before the change, and what was broken on purpose to see it fail (for an equivalence script: on how many inputs old
    and new gave the same output, or that no usable input was found and another pin was used), and in plain words where the code became
    easier to follow. The review's notes, each in a sentence: what was seen and why it was left.
 4. Where the implement point named one: why the change is safe, in plain words — the one fact, and how
