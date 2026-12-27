@@ -28,3 +28,7 @@ The JavaScript Pack leaves the Role Package Management open, so Housekeeping bui
   price of 72 packages in the audit instead of 66.
 - What is left is one ticket per direct package. `overrides` is proposed there at most, never set by the unit.
 - The commands of pnpm and Yarn are not written down, since none was measured.
+
+## Resolution
+
+PR #381. r38 A and B passed; how a package is held back was added afterwards, as named in the pull request.
