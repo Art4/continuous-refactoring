@@ -67,6 +67,7 @@ has the line and that each path exists; which files belong on it is the author's
 | `r27-housekeeping-set-up-at-onboarding` | a run, onboarding | walk-through |
 | `r28-housekeeping-beside-dependabot` | Housekeeping | walk-through |
 | `r31-the-secret-scan-line-moves-on` | Housekeeping | walk-through |
+| `r32-a-plan-names-existing-specs` | a run | walk-through |
 
 ## Playing one
 

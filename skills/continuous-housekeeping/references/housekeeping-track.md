@@ -177,7 +177,7 @@ there.
 
 Each fitting idea is one or more commits that hold this idea and nothing else, each a move of
 `foundational-refactoring-rules.md`; the target's tests are green before the first and after each, and one of them
-reaches the code the idea touches (the pin; none does → the idea is not workable, and the comment of step 6 says
+reaches the code the idea touches and is seen to fail (the pin; `implement-point.md`, *A pin is seen to fail*; none does → the idea is not workable, and the comment of step 6 says
 so). A commit that makes the code no easier to follow comes off the branch (`principles.md`, *Reader load*). An
 idea that renames, moves or deletes something referred to from outside the seam names the one fact it is safe
 because of (`implement-point.md`, step 4). An idea that turns out too big or no refactoring while it is built:

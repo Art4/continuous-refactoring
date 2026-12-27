@@ -532,6 +532,14 @@ yours: it answers an open question, and on a merge request it is never dismissed
 own earlier note, which a later run may set aside once it no longer holds. Plans and open questions keep their
 visible first words as well, so you can see them for what they are.
 
+## Why does a run break my code on purpose?
+
+Before a run restructures code, a test holds what the code does today. A test that passes shows little by
+itself: some tests stay green whatever the code does, because their assertion runs after the test has ended or
+compares nothing. So the run changes a result the code gives, sees the test fail, and takes the change back. The
+broken code is never committed. Where one of your own tests stays green, the run writes a new test for that code,
+leaves yours as it is, and names it in the merge request.
+
 ## Why does a merge request say why a change is safe?
 
 The test that pins behaviour covers what a user of the code sees. A rename, a move or a deletion can still
