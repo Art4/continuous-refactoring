@@ -70,6 +70,7 @@ has the line and that each path exists; which files belong on it is the author's
 | `r32-a-plan-names-existing-specs` | a run | walk-through |
 | `r33-javascript-that-is-a-program` | a run | walk-through |
 | `r34-what-a-run-came-across` | a run, Housekeeping | walk-through |
+| `r35-eslint-in-a-commonjs-project` | a run | walk-through |
 
 ## Playing one
 

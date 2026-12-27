@@ -779,7 +779,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring-run/references/packs/generic/secret-detection.md": 420,
     "skills/continuous-refactoring-run/references/packs/php/README.md": 380,
     "skills/continuous-refactoring-run/references/packs/php/composer.md": 260,
-    "skills/continuous-refactoring-run/references/packs/js/eslint.md": 1100,
+    "skills/continuous-refactoring-run/references/packs/js/eslint.md": 1440,
     "skills/continuous-refactoring-run/references/packs/js/js-test-runner.md": 450,
     "skills/continuous-refactoring-run/references/packs/php/code-coverage.md": 3700,
     "skills/continuous-refactoring-run/references/packs/php/ecs.md": 100,

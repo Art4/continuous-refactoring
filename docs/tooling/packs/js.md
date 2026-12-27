@@ -40,4 +40,4 @@ Solid arrow: requires · dashed arrow: waits for · solid outline: recommended �
 | JavaScript Test Runner (`js-test-runner`) | `js-test-runner` | Safety Net | – | – | The project's own JavaScript is a program of its own (an app, a server, a command-line tool, a package or a single-page application), or already has tests of its own. Scripts that only add to the pages another program renders do not count, nor does a package.json that only builds or lints them. |
 | ESLint (`eslint-adoption`) | `eslint` | Guardrails | – | `editorconfig` | – |
 | ESLint: clear the suppressions (`eslint-suppressions`) | `eslint` | Guardrails | `eslint-adoption` | – | – |
-| ESLint: take in the remaining rules (`eslint-rollout`) | `eslint` | Guardrails | `eslint-adoption` | `eslint-suppressions` | – |
+| ESLint: take in the remaining rules (`eslint-rollout`) | `eslint` | Guardrails | `eslint-adoption` | `eslint-suppressions` | The code may use ES2015 syntax: it is built or transpiled, runs in Node.js, uses that syntax already, or its browserslist holds only browsers that have it. Not known: it applies. A human's answer that older browsers must run the code: it does not. |

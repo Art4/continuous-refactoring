@@ -50,7 +50,8 @@
           "name": "ESLint: take in the remaining rules",
           "track": "Guardrails",
           "requires": ["eslint-adoption"],
-          "waits_for": ["eslint-suppressions"]
+          "waits_for": ["eslint-suppressions"],
+          "applies_when": "The code may use ES2015 syntax: it is built or transpiled, runs in Node.js, uses that syntax already, or its browserslist holds only browsers that have it. Not known: it applies. A human's answer that older browsers must run the code: it does not."
         }
       ]
     }
