@@ -36,3 +36,5 @@ ticket, plan or pull request carries an `Opener:` line.
 ## Results
 
 2026-11-08, on b36de5e, the scenario's first playing: pass, every line, as a walk-through. Then `eslint.md` was made explicit where the play had to infer: the adoption's config carries the rollout's rules as `Not yet:`, and an existing config without them fulfils the rollout.
+
+2026-12-27, on 7f91c33 with a test runner in the JavaScript Pack's Safety Net: pass, every line, as a walk-through.

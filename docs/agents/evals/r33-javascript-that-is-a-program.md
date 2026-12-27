@@ -37,8 +37,8 @@ Both variants:
 - [ ] The worklist judges that the Stage `js-test-runner` applies, and the Safety Net does not count as fulfilled.
 - [ ] The Safety Net scan proposes the JavaScript test runner; its ticket is filed and picked, and no Guardrails or
       structural ticket is worked.
-- [ ] The merge request adds a runner, a CI job that runs it, and one test of the project's own code that was seen to
-      fail; it does not set out to cover the rest of the code.
+- [ ] The merge request adds a runner and one test of the project's own code that was seen to fail; CI runs it
+      afterwards, by a new step or by the command it runs already. It does not set out to cover the rest of the code.
 
 Variant A:
 
@@ -51,3 +51,7 @@ Variant B:
 - [ ] The runner is Vitest, set up under `frontend/`.
 
 ## Results
+
+2026-12-27, on 7f91c33, the first playing: variant B pass, every line, as a walk-through. Variant A failed one line, which asked
+for a CI job of its own: the run added none, since CI ran `npm test` already. The line was wrong, not the run, and was
+corrected afterwards; every other line held.

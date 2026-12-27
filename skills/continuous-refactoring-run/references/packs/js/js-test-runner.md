@@ -21,13 +21,14 @@ build or lint such scripts. JavaScript that already has tests of its own is in, 
 
   A type check, a linter or a build in the same command is no test.
 - **MR scope** of a fresh adoption, one commit each:
-  1. The runner, the `test` script in `package.json` and, where the runner needs one, its config. Code that runs in
+  1. The runner, the `test` script in the `package.json` the code belongs to (`frontend/package.json`, say) and, where the
+     runner needs one, its config. A `test` script that lints or checks types keeps doing so and runs the tests as well. Code that runs in
      Node.js → `node:test`, which needs no dependency. Code built with Vite → Vitest. Code that needs a browser's DOM
      and is built otherwise → Vitest with `jsdom`. The plan names the choice and its reason.
   2. One small test of code of the target's that needs neither network nor a database, holding what the code gives
      today and seen to fail (`../../implement-point.md`, *A pin is seen to fail*). No other tests: covering the code is
      no part of this Stage.
-  3. Once `ci-runner` is fulfilled, the CI job.
+  3. Once `ci-runner` is fulfilled, a step or job in CI that runs the command, where none does yet.
 - **Runner in place, CI job missing** → the job alone.
 - **Node.js:** the version the runner needs is the `engines` field of the release installed, never from memory;
   `node:test` is stable from Node.js 20. An older Node.js in CI or in `engines` → a runner that supports it.
