@@ -18,7 +18,7 @@ How the suite is put together, for someone who wants to understand or extend it.
          ├── design point, implement point, review, opening the merge request
          └── the tooling tree: its parser, the model, the Packs, one file per tool
 
-/continuous-housekeeping           ← the Housekeeping Track alone, no Track choice
+/continuous-housekeeping               ← the Housekeeping Track alone, no Track choice
    └── references/
          ├── the Housekeeping Track
          └── setting Housekeeping up
@@ -76,7 +76,7 @@ One sentence when a step starts and one with its result; one line per write, as 
 | Work in review | the ticket's merge request, found through the tracker's link or by searching the forge |
 | A ticket waiting for your answer | an open question on it has no answer after it — a comment that is neither the suite's plan nor another open question |
 | Declined work | a closed ticket or a file with the reason, where the project's operations say |
-| Housekeeping: what is due, what is in review or turned down, whether the whole history was scanned | the Housekeeping list's checks, the merge requests that carry its hidden line, the Housekeeping ticket |
+| Housekeeping: what is due, what is in review or turned down, how far the secret scan has reached | the Housekeeping list's checks, the merge requests that carry its hidden line, the Housekeeping ticket |
 | Focus areas, refactoring goal | two lines in `AGENTS.md`/`CLAUDE.md`, written by you only |
 | Domain language, decisions | the project's own glossary and ADRs |
 
@@ -84,7 +84,7 @@ A ticket the suite files names its subject in plain words — the tool's name �
 
 ### Tracker and forge
 
-The suite never asks which tracker a project uses. It reads named operations from the `## Refactoring operations` section of the tracker file: the file the project's `AGENTS.md` names for its issue tracker, else the one its `CLAUDE.md` names, else `docs/agents/issue-tracker.md`. Three are required: how tickets are searched, how a finished one is recognised, and where merge requests live. The others are optional — how refactoring tickets and priority ones are marked, how a merge request and its ticket refer to each other, how a ticket is assigned, how it is marked ready once the suite has posted its plan, how declined work is recorded, how a ticket states what blocks it, and where the Housekeeping template lives. A project whose tracker lacks one leaves it out and the suite takes the plainer route; for some of them it proposes an answer at the moment it is first needed and writes it into the section.
+The suite never asks which tracker a project uses. It reads named operations from the `## Refactoring operations` section of the tracker file: the file the project's `AGENTS.md` names for its issue tracker, else the one its `CLAUDE.md` names, else `docs/agents/issue-tracker.md`. Four are required: how tickets are searched, how a finished one is recognised, where merge requests live, and how the suite's own tickets are marked. The others are optional — how priority tickets are marked, how a merge request and its ticket refer to each other, how a ticket is assigned, how it is marked ready once the suite has posted its plan, how declined work is recorded, how a ticket states what blocks it, where the Housekeeping list lives, where the BC promise is written, how CI runs where it does not start by itself, how a ref is checked in isolation, and where a Pack of the project's own lives. A project whose tracker lacks one leaves it out and the suite takes the plainer route; for some of them it proposes an answer at the moment it is first needed and writes it into the section.
 
 The tracker and the **forge** — the system that hosts the repository and its merge requests — are two things. They are the same system on a GitHub or GitLab project, and different ones where tickets live in Redmine and the code on GitLab. Onboarding writes the section: from a template for GitHub, GitLab and local Markdown files, from your answers for anything else.
 
@@ -92,7 +92,7 @@ Where tickets are files in the repository, the suite's writes to them travel on 
 
 ## The tooling tree
 
-Safety Net and Guardrails work through the **tooling tree**: the tools a project can adopt, described as **Roles** (what a tool is for: static analysis, code style, testing …) filled by **Tools** (PHPStan, Psalm, PHP CS Fixer …) that have **Stages** — one degree of a tool, such as a PHPStan level, and the unit a ticket is filed for. Tools come in **Packs** with a condition under which they apply: every project, a project with PHP code, one with JavaScript of its own, a Pack of the project's own ([tooling-model.md](../skills/continuous-refactoring-run/references/tooling-model.md) holds the rules). A Stage requires others first (a Stage, a Role, or one of several alternatives) and may wait until others are decided — fulfilled or declined.
+Safety Net and Guardrails work through the **tooling tree**: the tools a project can adopt, described as **Roles** (what a tool is for: static analysis, code style, testing …) filled by **Tools** (PHPStan, Psalm, PHP CS Fixer …) that have **Stages** — one degree of a tool, such as a PHPStan level, and the unit a ticket is filed for. Tools come in **Packs** with a condition under which they apply: every project, a project with PHP code, a PHP project that uses Twig, one with JavaScript of its own, a Pack of the project's own ([tooling-model.md](../skills/continuous-refactoring-run/references/tooling-model.md) holds the rules). A Stage requires others first (a Stage, a Role, or one of several alternatives) and may wait until others are decided — fulfilled or declined.
 
 - **Fulfilment is judged, not detected.** Each Stage has a Fulfilment check, each Role a Purpose; an agent judges whether the project already serves the Purpose — so a tool set up by hand, or an equivalent under another name, counts. There is no list of dependency names. A Role another tool already fills takes the place of the recommended one: a project on Psalm is not offered PHPStan. A few tools are *on request*: never set up unasked, worked like any other once asked for. Such a tool may name an *Opener*, the situation in which it would have paid off; a plan that meets it notes it, and the next scan files a ticket that asks the human, once.
 - **The parser only does graph logic.** `tooling_tree.py` is handed which Packs apply, which Stages are fulfilled, which Roles, Tools or Stages were declined and the runtime the project allows, and answers what that means: the Stages per Track, their order, what holds each one back, which Stages a rejection closes, and which declined one can come back because its runtime version is now reached. It reads the Packs and the project's tracker file, whose path the agent hands in because finding it means reading prose, and keeps no file.
@@ -105,7 +105,7 @@ The parser and the Packs ship together inside `continuous-refactoring-run`, so a
 
 ## Self-containment
 
-The suite works in a project with none of the engineering skills installed: planning, test-first implementation (a test that holds today's behaviour comes before any restructuring) and review each have a procedure of the suite's own, used when the project offers nothing fitting. Likewise, no forge or remote is not an error: the branch is prepared, named in a comment on its ticket, and handed to you.
+The suite works in a project with none of the engineering skills installed: planning, test-first implementation (a test that holds today's behaviour comes before any restructuring) and review each have a procedure of the suite's own, used when the project offers nothing fitting. Likewise, a missing forge or remote is no error: the branch is prepared, named in a comment on its ticket, and handed to you.
 
 ## Rules and principles
 
