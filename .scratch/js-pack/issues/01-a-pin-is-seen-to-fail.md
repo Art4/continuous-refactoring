@@ -1,7 +1,7 @@
 # A pin is seen to fail
 
 Type: task
-Status: in progress
+Status: done
 
 Source: a walk-through of release 0.16.0 on a JavaScript target, 2026-12-27; maintainer discussion the same day (no
 GitHub issue)
@@ -26,3 +26,9 @@ cannot fail lets any behaviour change through, in every language.
 - Housekeeping's ideas ask the same of the test that reaches the code.
 - Not for the characterization tests of a coverage ticket: mutation testing judges those, where the target has it.
 - No ADR: it sharpens the pin rule of ADR-0078 and is easy to take back.
+
+## Resolution
+
+PR #369. The rule stands in `implement-point.md`, *A pin is seen to fail*; the pin rule, the glossary, the review, the
+merge request's text and Housekeeping's ideas follow it. Played: r32 A and B (new) and r4, pass, every line. Open in
+the playing log: whether one break per file is enough where the slices change several functions of it.
