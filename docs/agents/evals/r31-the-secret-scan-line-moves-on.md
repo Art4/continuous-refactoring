@@ -53,3 +53,5 @@ HEAD is `b71e0d4`. No Housekeeping run happened in between. The target runs no s
 2026-12-27, on fec852b with the scan line held back for a finding without a ticket and the play notes settled: pass, every line, both variants, as a walk-through.
 
 2026-12-27, on d07df5a with the Status counting a secret left without a ticket: pass, every line of variant B, as a walk-through.
+
+2026-12-27, on 330d173 with the scanner masking the secret's value: pass, every line of variant A, as a walk-through.
