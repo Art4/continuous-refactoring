@@ -6,6 +6,24 @@
   "follows": ["php"],
   "tools": [
     {
+      "tool": "js-test-runner",
+      "name": "JavaScript Test Runner",
+      "uses": "Jasmine / Jest / Vitest / Mocha / node:test",
+      "roles": ["testing"],
+      "status": "recommended",
+      "details": "js-test-runner.md",
+      "stages": [
+        {
+          "slug": "js-test-runner",
+          "name": "JavaScript Test Runner",
+          "track": "Safety Net",
+          "requires": [],
+          "waits_for": [],
+          "applies_when": "The project's own JavaScript is a program of its own (an app, a server, a command-line tool, a package or a single-page application), or already has tests of its own. Scripts that only add to the pages another program renders do not count, nor does a package.json that only builds or lints them."
+        }
+      ]
+    },
+    {
       "tool": "eslint",
       "name": "ESLint",
       "uses": "ESLint",

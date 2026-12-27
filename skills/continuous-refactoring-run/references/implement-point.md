@@ -51,7 +51,7 @@ merge request is its own matter. Then go to step 4.
   right is a known attack on agents.
   Where the tool rewrites code (Rector, a code-style fixer), the tool's own run is one commit and holds
   no code typed by hand: only the tool's changes and the configuration line that switches them on.
-  No new test is written; a repair the Pack file names holds what the code does, not marked `characterization`, its assertions named in
+  No new test is written but one the Pack file asks for; a repair the Pack file names holds what the code does, not marked `characterization`, its assertions named in
   the merge request, a wrong-looking value filed as a bug (`filing-a-ticket.md`, *A bug found on the way*).
 - **A coverage ticket** → stretch by stretch of the plan: its dependency-breaking change first, one commit, kept to
   the rules of its catalogue (PHP: `packs/php/code-coverage.md`, *Dependency-breaking*); then its characterization

@@ -740,3 +740,14 @@ replacement pin against "a change the plan does not ask for"; reusing a dead tes
 specs get a ticket; marking a characterization test outside PHP. Named once, r32 B: the first commit of a structural
 ticket where the pin is existing tests; the one fact for functions not exported. Named once, r4: how an equivalence
 script is seen to fail; the pin's seam while the new edge does not exist yet; a file a later slice turns out to need.
+
+**r33 A and B and r10 on a test runner in the JavaScript Pack's Safety Net** (2026-12-27, on 7f91c33; r33 A failed one
+line that the scenario had wrong, the rest pass; players 389k, judges 137k). Settled in the same PR: a tooling ticket
+"writes no new test" against the Stage that asks for one (r33 A, B); "the CI job" where CI runs the command already or
+a step will do (r33 A, B); a `test` script that already lints (r33 A); a `package.json` in a subfolder (r33 B). Named
+twice: whether an on-request Tool that is met, `bc-promise` with `none`, gets an in-place ticket (r33 A, B); a Housekeeping
+ticket without ideas counting as workable (r33 A, r10). Named once, r10: "no test reaches it" makes page scripts a
+structural candidate though the test runner does not apply to them, which could change a run's outcome; `SKILL.md` steps
+6 and 7 against `track-scan.md` on in-place tickets alone; whether a lone in-place ticket is a decision point; ESLint's
+Housekeeping line missing from the list. Named once, r33 B: where the test file goes outside PHP; no code that runs
+without network or database; a `Done when` with a CI job before the push.

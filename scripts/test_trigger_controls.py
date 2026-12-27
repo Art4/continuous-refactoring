@@ -67,7 +67,7 @@ class PacksThatDoNotApplyTests(unittest.TestCase):
     def test_without_a_judgement_every_pack_applies(self):
         tmp, root = make_target(onboarded=True)
         self.addCleanup(tmp.cleanup)
-        self.assertEqual(workable(root), LANGUAGE_NEUTRAL | {"composer"})
+        self.assertEqual(workable(root), LANGUAGE_NEUTRAL | {"composer", "js-test-runner"})
 
 
 class NothingBelowTheSafetyNetTests(unittest.TestCase):

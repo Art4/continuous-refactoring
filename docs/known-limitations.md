@@ -290,6 +290,17 @@ only tests of what it does today.
 suite can read it and remove the group from the tests: the class then counts as short of small tests again, and a
 later run replaces them.
 
+## Whether your JavaScript needs tests of its own is judged
+
+A project whose JavaScript is a program of its own (an app, a server, a command-line tool, a package, a single-page
+application) gets a test runner proposed as part of the Safety Net, beside PHP too, and Guardrails and structural
+work wait for it. Scripts that only add to pages PHP renders do not hold the Safety Net back. Between the two, a page
+with a lot of script say, the agent judges, and two runs may judge differently.
+
+**What to do:** decline the test runner when a run proposes it, with your reason; the suite records that and does not
+propose it again. Where a run left it out and you want it, add a first test: JavaScript with tests of its own is
+always in.
+
 ## A frontend linter waits for the PHP Safety Net
 
 Every Guardrails step waits until the Safety Net is in place, and the PHP Safety Net counts wherever the project has
