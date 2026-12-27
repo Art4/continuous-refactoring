@@ -1,7 +1,7 @@
 # Tracker commands work whatever version of the tool is installed
 
 Type: task
-Status: in progress
+Status: done
 
 Source: the first real run of the suite on a JavaScript target, 2026-12-27 (no GitHub issue)
 
@@ -20,3 +20,8 @@ when a command of the section fails.
 - For any tool and any bullet, those in tracker files already written too: an error about the command itself is never
   an empty result; the run gets the answer another way, the API first, and reports the corrected command.
 - The run does not change the tracker file by itself: it is the target's.
+
+## Resolution
+
+PR #372. The template command was run on a real repository with `gh` 2.46.0, for an issue with a pull request and one
+without. No scenario played; the rule for a refused command is tested by the next real run on a target with the old bullet.
