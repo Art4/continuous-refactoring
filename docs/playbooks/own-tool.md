@@ -12,7 +12,7 @@ The rest of this playbook is what it builds, for reading its merge request or wr
 
 Three things in the project, all committed:
 
-1. **A directory** for the Pack, recommended a folder `tooling-pack` beside your tracker file: `docs/agents/tooling-pack/` at the default path.
+1. **A directory** for the Pack; the recommendation is a folder `tooling-pack` beside your tracker file: `docs/agents/tooling-pack/` at the default path.
 2. **`pack.json`** in it: the Pack, its Tools and their Stages.
 3. **One Markdown file per Tool**, named in the Tool's `details` field, relative to the directory: what the suite checks to call a Stage fulfilled (the *Fulfilment check*) and what a merge request for it contains (the *MR scope*).
 
