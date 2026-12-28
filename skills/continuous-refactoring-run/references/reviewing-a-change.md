@@ -12,7 +12,8 @@ each finding is checked against. Three kinds of finding: a slice missing or half
 does not ask for; a slice that looks done and does something else; for a structural ticket, a pin that
 is missing, that was not seen to fail, or whose commit comes after the first commit that moves structure (read the order from `git log`);
 a new type reachable from outside its file with no test of its own. A change in what the target observably
-does is always a finding, whatever the plan says.
+does is always a finding, whatever the plan says, but for one a new major version brings and the description puts to the merge
+(`../../continuous-housekeeping/references/housekeeping-track.md`, step 4).
 
 For a coverage ticket, a dependency-breaking change stands because a test of the same branch needs it, not by
 reader load: one that no test of the branch needs, or one outside its catalogue, is a finding, and the way out is to

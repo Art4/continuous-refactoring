@@ -755,7 +755,7 @@ def scenario_covers_issues(repo_root):
 WORD_BUDGET = {
     "skills/continuous-housekeeping/SKILL.md": 400,
     "skills/continuous-housekeeping/references/housekeeping-setup.md": 1600,
-    "skills/continuous-housekeeping/references/housekeeping-track.md": 4060,
+    "skills/continuous-housekeeping/references/housekeeping-track.md": 4160,
     "skills/continuous-refactoring/SKILL.md": 1690,
     "skills/continuous-refactoring/references/merging.md": 320,
     "skills/continuous-refactoring/references/ready.md": 270,
@@ -810,7 +810,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring-run/references/refactoring-operations.md": 1640,
     "skills/continuous-refactoring-run/references/rejection.md": 900,
     "skills/continuous-refactoring-run/references/reporting-progress.md": 320,
-    "skills/continuous-refactoring-run/references/reviewing-a-change.md": 1010,
+    "skills/continuous-refactoring-run/references/reviewing-a-change.md": 1030,
     "skills/continuous-refactoring-run/references/reviewing-a-merge-request.md": 900,
     "skills/continuous-refactoring-run/references/selection.md": 720,
     "skills/continuous-refactoring-run/references/signals.md": 870,

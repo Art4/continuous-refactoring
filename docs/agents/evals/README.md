@@ -75,6 +75,7 @@ has the line and that each path exists; which files belong on it is the author's
 | `r37-tests-and-coverage-in-javascript` | a run | walk-through |
 | `r38-npm-dependencies-kept-current` | a run or Housekeeping | walk-through |
 | `r39-types-in-a-javascript-project` | a run | walk-through |
+| `r40-a-major-version-behaves-differently` | Housekeeping | walk-through |
 
 ## Playing one
 

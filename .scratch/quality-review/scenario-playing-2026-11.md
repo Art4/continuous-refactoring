@@ -829,3 +829,15 @@ coverage value and its floor (r39 A and B had named it). Named again: the line b
 once: whether the Safety Net question counts every Stage under a restriction; `track-scan.md` judges outside a restriction only what a covered Stage requires, not what it waits for; a defect the first
 Stage shows and does not repair gets no ticket, only the closing report; a wrong sentence in a ticket's comment under a mergeable verdict; whether a type says what the program passes or what the code
 accepts; which small files belong together; a merge request that only mentions a baseline ticket matches the search for its parts (`worklist.md`).
+
+**Two real runs on a JavaScript target, tests for one file and a red bot pull request** (2026-12-28, on 785aeb8; both merged; runs 444k, their reviewers 268k). Settled in the PR of ticket js-pack 08: what a new major version
+changes under green tests; the bot's own pull request, which Dependabot closed itself. Named again: a call in plain words, `tests for <file>`, fits a goal and a restriction (`SKILL.md`, *The call*). Named once: through which Track the next step
+of a goal is filed and worked; a ticket that only writes tests has no kind outside PHP, so *Any other ticket* asks for a deepened module and for slices after the pin (`design-point.md`, `implement-point.md`); the JavaScript
+Pack says nothing on marking characterization tests, where tests go, or a stand-in for a module that exists only inside its runtime; whether a bot repair's diff gets the run's own review before the pull request opens
+(`housekeeping-track.md`, step 7, against `opening-a-merge-request.md`); whether the new review after a rework goes to the same subagent (`reviewing-a-merge-request.md`, *A run alone*); that review expects a ticket, which a
+bot repair has not.
+
+**r40, a red update that behaves differently** (2026-12-28, on bc17e15): pass. Settled in the same PR: the review references called every change in behaviour a finding, against a difference put to the merge. Open for a
+decision: whether the Driver with `merge` may take such a decision by merging. Named again: whether a bot repair gets the run's own review (the real run of the same day). Named once: whether the test gets a commit of its own before the
+update; where the old version is run; whether a unit of dependencies raises the coverage floor; the line on the scanned history as an item of *Tickets of their own*; the place of the new heading in the
+description's order.
