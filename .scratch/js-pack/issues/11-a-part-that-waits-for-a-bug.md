@@ -24,5 +24,5 @@ Noted and left out: how to show that a `null` cannot occur (trying it is not eno
 
 ## Resolution
 
-PR #NNN. r42 passed five of six lines; the sixth and two more places the player named are fixed in the text and were not played again: a floor that goes down is rounded like one that goes up, a plan for a
+PR #387. r42 passed five of six lines; the sixth and two more places the player named are fixed in the text and were not played again: a floor that goes down is rounded like one that goes up, a plan for a
 blocked part does not stand, and an unmarked bug does not join the worklist.
