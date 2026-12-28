@@ -82,6 +82,7 @@ has the line and that each path exists; which files belong on it is the author's
 | `r38-npm-dependencies-kept-current` | a run or Housekeeping | walk-through |
 | `r39-types-in-a-javascript-project` | a run | walk-through |
 | `r40-a-major-version-behaves-differently` | Housekeeping | walk-through |
+| `r41-a-build-no-check-runs` | a run | walk-through |
 
 ## Playing one
 

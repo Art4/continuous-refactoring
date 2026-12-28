@@ -845,3 +845,13 @@ description's order.
 **d23, a decision left to the merge** (2026-12-28, on fab99c8): pass. Named again: a review of a Housekeeping unit is handed no ticket (the real run and r40 of the same day). Named once: a merged merge request carries no comment of
 its review; whether the Driver with `merge` merges once the human answers "fine, merge it" on such a merge request; whether one left to the human counts toward the limit of three, which holds for `review only` alone; the closing
 base updates come after the last Status and its notification.
+
+**r41, a build no check runs** (2026-12-28, on c316517): pass. Named once: in which file the broken import goes, and where the step stands beside a
+linter that runs over the whole folder (`packs/js/npm.md`); whether a Tool on request that is in place gets an in-place ticket (`track-scan.md`); *A Stage that went missing* speaks of the Housekeeping re-check
+alone, though a scan the call asks for meets the same case, and of evidence that is gone where the check now asks for more (`track-scan.md`); selection's decision point repeats the filing one step before in an
+autonomous run (`selection.md`); a `Done when` that names CI cannot be met before the push (`implement-point.md`, step 4); a call that asks for a scan again has no row in *The call* (`SKILL.md`). Settled in
+the same PR, since the real run named it too: the build is seen to fail locally.
+
+**A real run on a JavaScript target, the Safety Net checked again** (2026-12-28, on 22bb812; merged; run 181k, its reviewer 68k). Named once: which build CI runs where a script builds for development and the
+production build is only a part of the release script, and whether a matrix builds on every system (`packs/js/npm.md`); judging that an install from the lock file succeeds writes files, before the first decision
+point, which only reads (`SKILL.md`); a condition a Stage gains later is found only by a scan asked for or the re-check (`worklist.md`, intended).
