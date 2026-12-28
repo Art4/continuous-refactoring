@@ -28,6 +28,7 @@ What a tool is for (Roles), which tools can play them, and the Packs the tools c
 | Mutation Testing (`mutation-testing`) | Small faults are planted in the code one at a time, and the tests must notice each: they are judged by what they catch, not by what they reach. | – | Infection (recommended, php); Pest Mutation Testing (recognized, php) |
 | Mutation Score (`mutation-score`) | A minimum share of planted faults the tests must catch is enforced on every change and only rises. | Untested / hard-to-test | Infection Minimum (on-request, php) |
 | Static Analysis (`static-analysis`) | A tool reads the code without running it and reports defects, at a level of strictness the project raises step by step. | – | PHPStan (recommended, php); Psalm (recognized, php); ESLint (recommended, js); TwigStan (recommended, twig-php) |
+| Type Checking (`type-checking`) | The types of code written in a language without them are declared and checked without running it, one file after another. | – | TypeScript Type Check (recommended, js) |
 | Taint Analysis (`taint-analysis`) | A tool follows data from untrusted input to dangerous operations. | Security | Psalm Taint Analysis (on-request, php) |
 | API Compatibility (`api-compatibility`) | A check compares the code with the last release and fails on a break of what the project's BC promise covers. | – | Roave Backward Compatibility Check (recommended, php) |
 | Automated Refactoring (`automated-refactoring`) | Rule sets rewrite code mechanically, one reviewable set at a time. | – | Rector (recommended, php) |

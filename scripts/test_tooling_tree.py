@@ -882,7 +882,7 @@ class SuiteDataTests(unittest.TestCase):
     def test_the_tracks_hold_the_stages_a_ticket_is_filed_for(self):
         out = self.compute({})
         self.assertEqual(len(out["tracks"]["Safety Net"]["nodes"]), 21)
-        self.assertEqual(len(out["tracks"]["Guardrails"]["nodes"]), 33)
+        self.assertEqual(len(out["tracks"]["Guardrails"]["nodes"]), 35)
         listed = {n["node"] for t in out["tracks"].values() for n in t["nodes"]}
         self.assertNotIn("psalm", listed)
 
@@ -1243,6 +1243,18 @@ class JsPackTests(unittest.TestCase):
         workable = self.js_guardrails(not_applicable=["js-tests-assert"])
         self.assertNotIn("js-tests-assert", workable)
         self.assertIn("js-coverage-floor", workable)
+
+    def test_the_type_check_waits_for_eslint_and_plays_a_role_of_its_own(self):
+        self.assertNotIn("tsc-all-files", self.js_guardrails())
+        self.assertIn("tsc-all-files", self.js_guardrails(fulfilled=["eslint-adoption"]))
+        done = {"packs": ["generic", "js"], "fulfilled": ["eslint-adoption", "tsc-all-files"]}
+        filled = {(r["role"], r["scope"]): r["filled_by"] for r in self.compute(done)["roles"]}
+        self.assertEqual(filled[("static-analysis", "js")], "eslint")
+        self.assertEqual(filled[("type-checking", "js")], "tsc")
+
+    def test_a_project_without_a_type_check_is_not_offered_one(self):
+        workable = self.js_guardrails(fulfilled=["eslint-adoption"], not_applicable=["tsc-all-files", "tsc-unchecked-files"])
+        self.assertFalse([s for s in workable if s.startswith("tsc")])
 
     def test_scripts_without_tests_get_no_coverage_floor(self):
         out = self.compute({"packs": ["generic", "js"], "not_applicable": ["npm", "js-test-runner"],

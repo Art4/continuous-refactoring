@@ -97,6 +97,32 @@
           "applies_when": "The code may use ES2015 syntax: it is built or transpiled, runs in Node.js, uses that syntax already, or its browserslist holds only browsers that have it. Not known: it applies. A human's answer that older browsers must run the code: it does not."
         }
       ]
+    },
+    {
+      "tool": "tsc",
+      "name": "TypeScript Type Check",
+      "uses": "TypeScript (tsc, checkJs)",
+      "roles": ["type-checking"],
+      "status": "recommended",
+      "details": "tsc.md",
+      "stages": [
+        {
+          "slug": "tsc-all-files",
+          "name": "Type Check: cover every file",
+          "track": "Guardrails",
+          "requires": ["js-test-runner"],
+          "waits_for": ["eslint-adoption"],
+          "applies_when": "The project checks its JavaScript with TypeScript already, at least in part: a tsconfig.json or jsconfig.json sets checkJs, or a file carries // @ts-check. Or a human asked for a type check."
+        },
+        {
+          "slug": "tsc-unchecked-files",
+          "name": "Type Check: take in the unchecked files",
+          "track": "Guardrails",
+          "requires": ["tsc-all-files"],
+          "waits_for": [],
+          "applies_when": "The project checks its JavaScript with TypeScript already, at least in part: a tsconfig.json or jsconfig.json sets checkJs, or a file carries // @ts-check. Or a human asked for a type check."
+        }
+      ]
     }
   ]
 }
