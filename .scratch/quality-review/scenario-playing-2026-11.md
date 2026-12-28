@@ -842,6 +842,10 @@ decision: whether the Driver with `merge` may take such a decision by merging. N
 update; where the old version is run; whether a unit of dependencies raises the coverage floor; the line on the scanned history as an item of *Tickets of their own*; the place of the new heading in the
 description's order.
 
+**d23, a decision left to the merge** (2026-12-28, on fab99c8): pass. Named again: a review of a Housekeeping unit is handed no ticket (the real run and r40 of the same day). Named once: a merged merge request carries no comment of
+its review; whether the Driver with `merge` merges once the human answers "fine, merge it" on such a merge request; whether one left to the human counts toward the limit of three, which holds for `review only` alone; the closing
+base updates come after the last Status and its notification.
+
 **r41, a build no check runs** (2026-12-28, on c316517): pass. Named once: in which file the broken import goes, and where the step stands beside a
 linter that runs over the whole folder (`packs/js/npm.md`); whether a Tool on request that is in place gets an in-place ticket (`track-scan.md`); *A Stage that went missing* speaks of the Housekeeping re-check
 alone, though a scan the call asks for meets the same case, and of evidence that is gone where the check now asks for more (`track-scan.md`); selection's decision point repeats the filing one step before in an

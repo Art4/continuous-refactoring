@@ -46,7 +46,8 @@ A verdict always names the commit it read.
 
 One of four:
 
-- *mergeable* — nothing is left for the suite to do; the merge is the human's or the Driver's.
+- *mergeable* — nothing is left for the suite to do; the merge is the human's or the Driver's. A decision the
+  description puts to the merge is named with the verdict.
 - *request changes* — a finding the branch can fix, with the problem and its cause. A red check is one, unless
   the run left it waiting (`implement-point.md`, *A red check the branch did not cause*) and the review agrees.
 - *ask the human* — a decision only the human can make, put as a question.

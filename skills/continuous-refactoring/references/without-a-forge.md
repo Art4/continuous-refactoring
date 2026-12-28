@@ -13,7 +13,7 @@ Driver still writes no file.
 - **Verdict.** Nothing is posted. The verdict, the branch and the reviewed tip go into the Status and the Log:
   mergeable with `review only` as a branch for the human to merge, a question or what it waits for as such. Request
   changes → step 2 with a run that names the ticket, the findings in its call; after two reworks the Status asks
-  the human. Mergeable with `merge` → *Merging*. A goal counts a branch this session found mergeable as ready.
+  the human. Mergeable with `merge` → *Merging*, unless a decision is put to the merge (`merging.md`). A goal counts a branch this session found mergeable as ready.
 
 ## Merging
 
