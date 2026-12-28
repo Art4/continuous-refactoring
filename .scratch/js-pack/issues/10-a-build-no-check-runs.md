@@ -1,7 +1,7 @@
 # A build no check runs
 
 Type: task
-Status: in-progress
+Status: done
 
 Source: checking five green update pull requests on a target, 2026-12-28 (no GitHub issue)
 
@@ -20,3 +20,7 @@ pull request take effect in the build or the packaging alone. The JavaScript Pac
 - Scripts that only add to the pages another program renders stay out, as for the whole Stage.
 
 Noted and left for later: an update bot's green pull request with a new major version is looked at by nobody, though it may behave differently.
+
+## Resolution
+
+PR #386. r41 passed.

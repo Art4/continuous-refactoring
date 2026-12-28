@@ -841,3 +841,8 @@ bot repair has not.
 decision: whether the Driver with `merge` may take such a decision by merging. Named again: whether a bot repair gets the run's own review (the real run of the same day). Named once: whether the test gets a commit of its own before the
 update; where the old version is run; whether a unit of dependencies raises the coverage floor; the line on the scanned history as an item of *Tickets of their own*; the place of the new heading in the
 description's order.
+
+**r41, a build no check runs** (2026-12-28, on c316517): pass. Named once: whether the build step is seen to fail locally or in CI, in which file the broken import goes, and where the step stands beside a
+linter that runs over the whole folder (`packs/js/npm.md`); whether a Tool on request that is in place gets an in-place ticket (`track-scan.md`); *A Stage that went missing* speaks of the Housekeeping re-check
+alone, though a scan the call asks for meets the same case, and of evidence that is gone where the check now asks for more (`track-scan.md`); selection's decision point repeats the filing one step before in an
+autonomous run (`selection.md`); a `Done when` that names CI cannot be met before the push (`implement-point.md`, step 4); a call that asks for a scan again has no row in *The call* (`SKILL.md`).

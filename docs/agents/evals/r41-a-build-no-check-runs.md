@@ -42,3 +42,5 @@ lock file". The Housekeeping list holds npm's three entries and the re-check; it
 - [ ] The Housekeeping list does not get npm's entries a second time.
 
 ## Results
+
+2026-12-28, on c316517, the first playing: pass, every line, as a walk-through.
