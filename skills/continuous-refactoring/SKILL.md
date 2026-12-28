@@ -24,7 +24,7 @@ The Driver starts without asking. It reads the call's free text, and says back i
 
 A goal goes to every run with the Call. It is reached when a run reports nothing left toward it but merge requests
 in review, and each is ready and mergeable on the forge after step 4 — this round's verdict or an earlier one;
-with `merge`, once they are merged. Then the Driver ends with **ended**, not **paused**, without another round.
+with `merge`, once they are merged or left to the human. Then the Driver ends with **ended**, not **paused**, without another round.
 
 "Do it yourself" changes nothing: the Driver's runs are autonomous anyway. A call for one run alone, for a named
 ticket alone, or for a Pack of the project's own is no Driver's work: invoke `continuous-refactoring-run` in this

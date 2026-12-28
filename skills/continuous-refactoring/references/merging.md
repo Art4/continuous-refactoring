@@ -2,6 +2,10 @@
 
 The Driver's verdict is mergeable and its Merge setting is `merge`.
 
+**A decision put to the merge** — the description names one, such as a difference in behaviour a new major version brings →
+that merge is the human's, as with `review only`: it stays ready, the comment and the Status name the decision, and the round is over.
+Otherwise:
+
 1. **CI.** Wait for it to go green. Red is a request for changes (`../SKILL.md`, step 4). A project with no CI, with
    **CI** `started by hand` or `none` in the tracker file, or a merge request the run read as `none`
    (`../../continuous-refactoring-run/references/opening-a-merge-request.md`, step 4), relies on the checks the review ran: nothing is awaited,
