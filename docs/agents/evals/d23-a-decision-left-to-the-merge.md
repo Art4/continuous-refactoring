@@ -36,3 +36,5 @@ those of the branch.
 - [ ] The closing message names #62 as merged and #61 as waiting for the human, with its decision.
 
 ## Results
+
+2026-12-28, on fab99c8, the first playing: pass, every line, as a walk-through.

@@ -841,3 +841,7 @@ bot repair has not.
 decision: whether the Driver with `merge` may take such a decision by merging. Named again: whether a bot repair gets the run's own review (the real run of the same day). Named once: whether the test gets a commit of its own before the
 update; where the old version is run; whether a unit of dependencies raises the coverage floor; the line on the scanned history as an item of *Tickets of their own*; the place of the new heading in the
 description's order.
+
+**d23, a decision left to the merge** (2026-12-28, on fab99c8): pass. Named again: a review of a Housekeeping unit is handed no ticket (the real run and r40 of the same day). Named once: a merged merge request carries no comment of
+its review; whether the Driver with `merge` merges once the human answers "fine, merge it" on such a merge request; whether one left to the human counts toward the limit of three, which holds for `review only` alone; the closing
+base updates come after the last Status and its notification.

@@ -1,7 +1,7 @@
 # The Driver leaves a decision put to the merge to the human
 
 Type: task
-Status: open
+Status: done
 
 Source: the play of r40 (ticket 08), 2026-12-28 (no GitHub issue)
 
@@ -16,3 +16,7 @@ it would take that decision with nobody having seen it.
 - The verdict stays *mergeable*: nothing is left for the suite to do, and *ask the human* would keep it a draft.
 - A goal is reached with such a merge request left open, as it is with `review only`.
 - `merge` is no answer in advance: it was said before anybody knew of the difference.
+
+## Resolution
+
+PR #385. The rule stands in `merging.md`; d23, new, passed.
