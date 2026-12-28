@@ -24,7 +24,7 @@ lands on code whose old findings are still suppressed.
   own choice. That holds for a legacy `.eslintrc*` too, as long as the installed ESLint reads it; its move then belongs to the
   major upgrade of ESLint that stops reading it. What counts is the run, not the file: ESLint 9 and newer end with an error
   where there is no flat config, and the Stage is not fulfilled (*Moving a legacy config*).
-- **A type check is no linter.** `tsc` with `checkJs` finds other defects than ESLint, and neither stands for the other.
+- **A type check is no linter.** `tsc` with `checkJs` finds other defects than ESLint, and neither stands for the other (`tsc.md`).
 - **MR scope** of a fresh adoption, one commit each:
   1. `package.json` (created where there is none, `"private": true`) with `eslint`, `@eslint/js` and `globals` as dev
      dependencies, the lock file, and `node_modules/` in `.gitignore`.

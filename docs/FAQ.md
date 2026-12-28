@@ -346,6 +346,13 @@ repository does not tell which it is, the suite asks on the ticket. It never set
 account and sends your data to a third party. It keeps measuring locally either way, since it needs the numbers per
 class.
 
+## Will the suite move my JavaScript to TypeScript, or make me describe all its types?
+
+No to both. Where your project already checks its JavaScript with TypeScript, even only a few files, the suite widens that check: first every file is either checked
+or carries a visible mark that it is not yet, then one merge request after another takes marked files in. Only comments are added, and each merge request shows that the code
+without them is the same as before. A project without a type check is not offered one, since that is a lot of merge requests; ask for it if
+you want it.
+
 ## Why does the suite make PHPUnit stricter in three steps, after setting it up?
 
 Out of the box, PHPUnit passes a test that asserts nothing, prints, triggers a warning or a deprecation, or works

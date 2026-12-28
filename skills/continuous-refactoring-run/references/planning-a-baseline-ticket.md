@@ -33,6 +33,8 @@ PHPStan Strict Rules' rollout is planned the same way, with a strict rule in pla
 
 ESLint's suppressions and rollout are planned the same way, with a rule's suppressions or a rule's path step as the part (`packs/js/eslint.md`). *Done when* `npx eslint .` exits 0, the part's entries are gone from the suppressions file or its rule is on for the part's paths, and the test suite is green.
 
+The type check's unchecked files are planned the same way, with a file marked `// @ts-nocheck` as the part (`packs/js/tsc.md`). *Done when* `tsc` exits 0 without the part's marks, the code without its comments is the same as before, and the test suite is green.
+
 A group that only a behaviour change could remove is skipped and named in the plan under `Decisions`.
 When only such groups are left, the first of the *Two findings* applies (`design-point.md`, step 4): the baseline cannot become
 empty, so the level above cannot be raised. The open question names what follows from each answer. Where a

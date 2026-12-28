@@ -68,6 +68,12 @@
       "signal": null
     },
     {
+      "slug": "type-checking",
+      "name": "Type Checking",
+      "purpose": "The types of code written in a language without them are declared and checked without running it, one file after another.",
+      "signal": null
+    },
+    {
       "slug": "taint-analysis",
       "name": "Taint Analysis",
       "purpose": "A tool follows data from untrusted input to dangerous operations.",
