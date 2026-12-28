@@ -765,7 +765,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring-run/references/design-point.md": 2570,
     "skills/continuous-refactoring-run/references/filing-a-ticket.md": 990,
     "skills/continuous-refactoring-run/references/forge-facing-writing.md": 450,
-    "skills/continuous-refactoring-run/references/foundational-refactoring-rules.md": 320,
+    "skills/continuous-refactoring-run/references/foundational-refactoring-rules.md": 340,
     "skills/continuous-refactoring-run/references/glossary.md": 6330,
     "skills/continuous-refactoring-run/references/implement-point.md": 3190,
     "skills/continuous-refactoring-run/references/investigation-track.md": 1190,
@@ -783,7 +783,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring-run/references/packs/js/eslint.md": 1510,
     "skills/continuous-refactoring-run/references/packs/js/js-coverage.md": 520,
     "skills/continuous-refactoring-run/references/packs/js/js-test-runner.md": 840,
-    "skills/continuous-refactoring-run/references/packs/js/tsc.md": 720,
+    "skills/continuous-refactoring-run/references/packs/js/tsc.md": 740,
     "skills/continuous-refactoring-run/references/packs/js/npm.md": 950,
     "skills/continuous-refactoring-run/references/packs/php/code-coverage.md": 3730,
     "skills/continuous-refactoring-run/references/packs/php/ecs.md": 100,
@@ -811,7 +811,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring-run/references/rejection.md": 900,
     "skills/continuous-refactoring-run/references/reporting-progress.md": 320,
     "skills/continuous-refactoring-run/references/reviewing-a-change.md": 1030,
-    "skills/continuous-refactoring-run/references/reviewing-a-merge-request.md": 920,
+    "skills/continuous-refactoring-run/references/reviewing-a-merge-request.md": 940,
     "skills/continuous-refactoring-run/references/selection.md": 720,
     "skills/continuous-refactoring-run/references/signals.md": 870,
     "skills/continuous-refactoring-run/references/structural-candidate-search.md": 600,
@@ -821,7 +821,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring-run/references/track-scan.md": 1900,
     "skills/continuous-refactoring-run/references/tracker-file-templates.md": 930,
     "skills/continuous-refactoring-run/references/updating-the-base.md": 1300,
-    "skills/continuous-refactoring-run/references/worklist.md": 1270,
+    "skills/continuous-refactoring-run/references/worklist.md": 1280,
 }
 
 

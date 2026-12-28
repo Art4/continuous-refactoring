@@ -66,7 +66,7 @@ a draft. Following it:
   with no commit and no push, and hand it back to the same subagent (*After a rework*). This does not use up the one rework
   below and may follow it; at most two such corrections in a run, then the merge request stays a draft.
 - *request changes* otherwise → once: the findings go back to `implement-point.md`, step 3, then its steps 4 and 5, the
-  push, step 4 of opening the merge request, and a new review. Still not mergeable → it stays a draft.
+  push, step 4 of opening the merge request, and a new review. Still not mergeable → it stays a draft. Where the ticket's `details` file closes it instead (`packs/js/tsc.md`), no rework follows.
 - *ask the human* → the question is posted on the merge request; it stays a draft.
 - *waiting* → it stays a draft.
 
