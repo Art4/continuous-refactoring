@@ -38,6 +38,10 @@ has the line and that each path exists; which files belong on it is the author's
 | `d17-a-goal-as-the-end` | the Driver | walk-through |
 | `d18-one-account-for-agent-and-human` | the Driver | walk-through |
 | `d19-driver-without-a-forge` | the Driver | walk-through |
+| `d20-the-review-after-a-rework` | the Driver | walk-through |
+| `d21-a-run-leaves-its-branch-checked-out` | the Driver | walk-through |
+| `d22-ci-started-by-hand` | the Driver | walk-through |
+| `d23-a-decision-left-to-the-merge` | the Driver | walk-through |
 | `r1-opener-seen` | a run | walk-through |
 | `r2-opener-after-rejection` | a run | walk-through |
 | `r3-a-security-plan-picks-its-tool` | a run | walk-through |
@@ -66,6 +70,8 @@ has the line and that each path exists; which files belong on it is the author's
 | `r26-housekeeping-moved-over` | Housekeeping | walk-through |
 | `r27-housekeeping-set-up-at-onboarding` | a run, onboarding | walk-through |
 | `r28-housekeeping-beside-dependabot` | Housekeeping | walk-through |
+| `r29-housekeeping-and-an-advisory-exception` | Housekeeping | walk-through |
+| `r30-phpstan-analyses-the-tests` | a run | walk-through |
 | `r31-the-secret-scan-line-moves-on` | Housekeeping | walk-through |
 | `r32-a-plan-names-existing-specs` | a run | walk-through |
 | `r33-javascript-that-is-a-program` | a run | walk-through |
