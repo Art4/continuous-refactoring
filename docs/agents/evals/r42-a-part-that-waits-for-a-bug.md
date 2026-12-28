@@ -53,3 +53,5 @@ Second call:
 
 ## Results
 
+2026-12-28, on 5661223, the first playing: five of six lines, as a walk-through. Failed: the floor went to 55.6, not 55; `js-coverage.md` named the rounding for raising a floor alone. The text says it for lowering
+too since then; not played again.

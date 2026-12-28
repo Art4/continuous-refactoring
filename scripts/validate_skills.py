@@ -781,7 +781,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring-run/references/packs/php/README.md": 380,
     "skills/continuous-refactoring-run/references/packs/php/composer.md": 260,
     "skills/continuous-refactoring-run/references/packs/js/eslint.md": 1510,
-    "skills/continuous-refactoring-run/references/packs/js/js-coverage.md": 520,
+    "skills/continuous-refactoring-run/references/packs/js/js-coverage.md": 560,
     "skills/continuous-refactoring-run/references/packs/js/js-test-runner.md": 840,
     "skills/continuous-refactoring-run/references/packs/js/tsc.md": 740,
     "skills/continuous-refactoring-run/references/packs/js/npm.md": 950,
@@ -802,7 +802,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring-run/references/packs/php/semgrep.md": 520,
     "skills/continuous-refactoring-run/references/packs/twig-php/twig-cs-fixer.md": 250,
     "skills/continuous-refactoring-run/references/packs/twig-php/twigstan.md": 200,
-    "skills/continuous-refactoring-run/references/planning-a-baseline-ticket.md": 1520,
+    "skills/continuous-refactoring-run/references/planning-a-baseline-ticket.md": 1530,
     "skills/continuous-refactoring-run/references/prerequisites/git.md": 80,
     "skills/continuous-refactoring-run/references/prerequisites/onboarding-setup.md": 100,
     "skills/continuous-refactoring-run/references/principles.md": 1070,
@@ -821,7 +821,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring-run/references/track-scan.md": 1900,
     "skills/continuous-refactoring-run/references/tracker-file-templates.md": 930,
     "skills/continuous-refactoring-run/references/updating-the-base.md": 1300,
-    "skills/continuous-refactoring-run/references/worklist.md": 1280,
+    "skills/continuous-refactoring-run/references/worklist.md": 1290,
 }
 
 

@@ -1,7 +1,7 @@
 # A part that waits for a bug
 
 Type: task
-Status: ready-for-agent
+Status: done
 
 Source: a real run on a JavaScript target, 2026-12-28 (no GitHub issue)
 
@@ -21,3 +21,8 @@ The run took one file into the type check. The independent review found that the
 - The rule on checks names the one exception and leaves the cases to the Tools' `details` files.
 
 Noted and left out: how to show that a `null` cannot occur (trying it is not enough with timers), a bug no test holds, and how to withdraw a posted plan.
+
+## Resolution
+
+PR #NNN. r42 passed five of six lines; the sixth and two more places the player named are fixed in the text and were not played again: a floor that goes down is rounded like one that goes up, a plan for a
+blocked part does not stand, and an unmarked bug does not join the worklist.

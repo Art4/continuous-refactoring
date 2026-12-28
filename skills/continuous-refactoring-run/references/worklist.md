@@ -13,7 +13,7 @@ with step 2. A ticket it names as its blocker is read for the state, not added. 
 
 - **The marked tickets** → list the open tickets the **Candidate** operation marks. Every ticket the suite files
   is among them: filing sets the mark.
-- **Their blockers** → an open ticket a ticket of the worklist names as its blocker joins it, marked or not.
+- **Their blockers** → an open ticket a ticket of the worklist names as its blocker joins it, marked or not; a bug the suite filed without the mark does not: it is the human's.
 - **Housekeeping tickets.** With a **Housekeeping** operation, find the open ones the way it says.
 - **A goal in the call** → also run **Search** with the words that name the goal, narrowed to the open tickets.
 

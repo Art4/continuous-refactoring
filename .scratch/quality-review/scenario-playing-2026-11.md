@@ -855,3 +855,10 @@ the same PR, since the real run named it too: the build is seen to fail locally.
 **A real run on a JavaScript target, the Safety Net checked again** (2026-12-28, on 22bb812; merged; run 181k, its reviewer 68k). Named once: which build CI runs where a script builds for development and the
 production build is only a part of the release script, and whether a matrix builds on every system (`packs/js/npm.md`); judging that an install from the lock file succeeds writes files, before the first decision
 point, which only reads (`SKILL.md`); a condition a Stage gains later is found only by a scan asked for or the re-check (`worklist.md`, intended).
+
+**r42, a part that waits for a bug** (2026-12-28, on 5661223): five of six lines. Settled in the same PR: the rounding of a floor that goes down; a plan for a blocked part still stood by the wording of
+`planning-a-baseline-ticket.md`; an unmarked bug joined the worklist as a blocker (`worklist.md`). Named again, since the real run named it too: a bug a type check finds has no test that holds it
+(`filing-a-ticket.md`); nothing takes back a posted plan whose reason proved wrong. Named once: the end of a run whose merge request was closed (`SKILL.md`); whether verdict and closing comment are one, and whether the branch goes
+(`reviewing-a-merge-request.md`, `packs/js/tsc.md`); the call's restriction in `planning-a-baseline-ticket.md`, step 3; reconcile asks a decision point about the closed merge request where nothing is written, on each run
+until a newer one exists (`reconcile.md`); whether the trace is asked for a ticket whose only merge request was closed (`worklist.md`); after a lowered floor the checks have to run again (`implement-point.md`, step 4, says not, for a raised one);
+an open merge request for one part holds up the other parts of a baseline ticket.
