@@ -34,7 +34,7 @@ carry it are the list, and the list only shrinks.
 - **MR scope** of a part: the mark goes, and JSDoc comments say what the types are: `@param`, `@returns`, `@typedef`, `@type`, a cast (`/** @type {HTMLInputElement} */ (element)`). A
   finding a new type brings up in a file checked before is fixed in the same part.
 - **The code does not change, and the merge request shows it:** the file without its comments is the same before and after, printed by a tool both times (`terser` with
-  neither `compress` nor `mangle` and `comments: false`, say).
+  neither `compress` nor `mangle` and `comments: false`, say). A coverage floor the comments move: `js-coverage.md`, *The Ratchet*.
 - **A type says what is true.** A cast that drops `null` needs its reason in the plan: the element stands in the page that loads the script, say. No `any` where the type can be
   read from the code, and no `@ts-ignore` or `@ts-expect-error`.
 - **A finding that is a defect** — a name that does not exist, a `null` the code really can meet — is not typed away: a bug is filed (`../../filing-a-ticket.md`), the file keeps its mark and
