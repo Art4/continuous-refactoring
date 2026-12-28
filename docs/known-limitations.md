@@ -91,12 +91,12 @@ every package manager the project uses.
 
 **What to do:** remove the updates and major entries of that bot's package managers from the list.
 
-## A bot's pull request stays open after the suite replaced it
+## A bot's pull request may stay open after the suite replaced it
 
-Neither bot documents that it closes its own pull request once the update has reached the default
-branch another way. The closing report names each one still open after its replacement was merged.
+Dependabot was seen to close its own pull request within minutes once the replacement was merged, but
+neither bot promises it. The closing report names each one still open after its replacement was merged.
 
-**What to do:** close it yourself.
+**What to do:** nothing at first; close it yourself where the bot has not.
 
 ## An advisory exception needs an ignore list by advisory ID
 

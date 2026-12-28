@@ -231,8 +231,8 @@ open ones few.
 Because touching the bot's pull request breaks the bot. Renovate stops updating a branch someone else
 pushed to, and both Renovate and Dependabot treat a pull request closed without merging as "skip this
 version". So the suite makes the same update on a branch of its own, makes the code fit, and says in
-its merge request which bot pull request it replaces. The bot's pull request is left as it is, for you
-to close once the replacement is merged.
+its merge request which bot pull request it replaces. The bot's pull request is left as it is. Once
+the replacement is merged, the bot usually closes its own; where it does not, you do.
 
 ## Why does the suite never remove an advisory exception by itself?
 

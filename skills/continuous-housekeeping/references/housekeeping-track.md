@@ -144,6 +144,14 @@ and its `#` dropped: `housekeeping/security-composer`, `housekeeping/ideas-412`,
 - **An upgrade** → do what the entry says, one version.
 - **The ideas** → step 5. Every other unit skips it.
 
+**A new major version may behave differently under green tests.** Read the changelog of every major version in between, and run the
+target's code that uses the package on the old version and on the new one, with inputs no test holds: empty, damaged, left by an
+older release. A difference in what the application does:
+
+- a setting of the package or a few lines keep the old behaviour → keep it, with a test that passes on the old version
+  too and is seen to fail without them;
+- otherwise → the description names it under a heading of its own, as a decision for the merge.
+
 In a security or an updates unit, the tests go red → take the package that breaks them out of the unit, to step 6
 with what broke; go on with the rest. The description names each security fix that needed
 a new major version.
@@ -220,8 +228,8 @@ for the ideas the comment is posted.
   from no entry: their review stands in, per `reviewing-a-change.md`, the ideas standing in for the plan. Then follow `opening-a-merge-request.md`, handing in
   the branch, its commits, the checks, and the mark; for the ideas also the Housekeeping ticket, which the branch
   delivers whole, so the merge request closes it. The description says what each package went from and to; for a
-  bot repair also that it replaces the bot's pull request, named without a closing keyword, and that the bot's own stays open for a human to
-  close once this one is merged.
+  bot repair also that it replaces the bot's pull request, named without a closing keyword, which the bot closes
+  itself once this one is merged, or else a human.
 - **No commit was made** → no merge request.
 
 Where the target's instruction file lacks the line of `housekeeping-setup.md`, *The line in the instruction file*,

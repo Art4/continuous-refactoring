@@ -25,6 +25,8 @@ A run works one **unit** and opens at most one merge request for it. The units, 
 6. **A major upgrade** — one merge request per package and major version, always alone.
 7. **An upgrade your list asks for** — the PHP version, a Docker image, a CI action — one per upgrade, in the list's order.
 
+**A new major version can behave differently although your tests stay green.** So for a major upgrade, a red bot pull request it replaces, or a security fix that needs a new major version, the run reads the changelogs and tries your code on the old and the new version, also with inputs your tests leave out, such as a damaged file. What a setting or a few lines can keep as it was, it keeps and holds with a test. What it cannot keep stands in the description under a heading of its own: read it before you merge.
+
 The other units are named in the closing report; the next run takes the next one. Entries that open no merge request, such as the re-check of the tooling, run only when there is no unit left.
 
 A run with nothing to do ends quickly. Call `/continuous-housekeeping` as often as you like — daily, or several times a day; the more often, the sooner a fix arrives.
