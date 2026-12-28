@@ -1,7 +1,7 @@
 # A wrong sentence is no rework
 
 Type: task
-Status: open
+Status: done
 
 Source: three real runs on a JavaScript target, 2026-12-27 (no GitHub issue)
 
@@ -20,3 +20,7 @@ The path of a rework, build, checks and push, does not fit either: no commit cha
 - Findings about text on the forge alone are corrected there and checked by the same subagent, twice at most, without using up the one rework.
 - A finding on the commits beside them makes it an ordinary rework. Text in the repository, a list or a doc say, is part of the commits.
 - The Driver's two reworks stay as they are: no run under it has shown the problem yet.
+
+## Resolution
+
+PR #382. r13 B passed; what twice counts was made clearer afterwards, as named in the pull request.
