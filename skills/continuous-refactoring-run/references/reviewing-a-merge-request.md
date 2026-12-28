@@ -37,7 +37,7 @@ it, the review follows that verdict instead of starting over:
   and the verdict says so; a finding seen there all the same is still named.
 - **Each earlier finding is confirmed fixed by reproducing it** — the failing check run again, the mutant applied
   again —, never by reading the reply.
-- **What the rework changed is measured again**: a rework of the description alone needs only its text checked
+- **What the rework changed is measured again**: a rework of text alone, the description or a ticket, needs only that text checked
   against measurement.
 
 A verdict always names the commit it read.
@@ -63,7 +63,7 @@ a draft. Following it:
 - *mergeable* → mark it ready (*Draft and ready* there).
 - *request changes*, and every finding is about text on the forge — the description, a comment, a ticket the run wrote → correct it there,
   with no commit and no push, and hand it back to the same subagent (*After a rework*). This does not use up the one rework
-  below; it is done twice at most, then the merge request stays a draft.
+  below and may follow it; at most two such corrections in a run, then the merge request stays a draft.
 - *request changes* otherwise → once: the findings go back to `implement-point.md`, step 3, then its steps 4 and 5, the
   push, step 4 of opening the merge request, and a new review. Still not mergeable → it stays a draft.
 - *ask the human* → the question is posted on the merge request; it stays a draft.

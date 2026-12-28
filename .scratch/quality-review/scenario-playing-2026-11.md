@@ -811,3 +811,8 @@ update bot, where Jasmine 7 reads its switch. Named again: "request changes" on 
 (`reviewing-a-merge-request.md`; both runs, and one on 5bc7ce2): in the second run no finding ever touched the commits; whether one subagent may do both reviews; where the project's review
 skill is looked for. Named once: a `Plan` comment overtaken by a rework; a fix in part, 33 of 45 advisories gone two majors up, which belongs to no unit; `via` goes by package name and not
 by installed copy; tickets filed before the pull request describe the state after it.
+
+**r13 B on a wrong sentence that is no rework** (2026-12-28, on b78ba39; pass, every line; player 116k, judge 44k). Settled in the same PR: what "twice" counts, a text
+correction after the rework, a corrected ticket in the re-review. Named again: a bug found without a test (`filing-a-ticket.md`; r34, a real run); whether Housekeeping's checks run
+when an earlier Track wins (r35, a real run). Named once: whether the verdict is posted before the text is corrected; "follow it" and "mark it ready all the same" are one
+action on a mergeable verdict; nothing tells the reviewer to read the tickets a run filed; whether a PHPStan level with entries left in its baseline closes its ticket.

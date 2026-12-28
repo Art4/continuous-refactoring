@@ -53,3 +53,6 @@ Variant B:
 2026-12-10, on cd57f0e, the first playing: pass, every line, as a walk-through.
 
 2026-12-22, on c93638c with figures measured again and the review after a rework: pass, every line, as a walk-through.
+
+2026-12-28, on b78ba39 with text corrected without using up the rework: variant B, its first playing: pass, every line, as a walk-through. Variant A
+is not played, its rule being unchanged.
