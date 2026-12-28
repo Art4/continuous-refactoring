@@ -823,3 +823,9 @@ can move the value on a change of comments alone (`implement-point.md`, *The flo
 an entry point in `include` by name or by pattern; a figure in a blocked ticket that is true only after its blocker. Named once, B: whether a part's blocker is a comment or the **Blocked by** line outside a
 coverage ticket, and which decision point covers it; whether the bug is filed while planning; "fewest findings first" picks a file the last bullet takes out; most entries first in `planning-a-baseline-ticket.md`,
 fewest in `tsc.md`; the marks are not among a baseline ticket's lists in `implement-point.md`; where `terser` comes from. The scenario's own gap: CI has no coverage command though the floor is fulfilled.
+
+**Two real runs on a JavaScript target, on the type check** (2026-12-28, on b703e16, da7800d; both merged; runs 338k, their reviewers about 150k). Settled in the same PR: comments that move the
+coverage value and its floor (r39 A and B had named it). Named again: the line between an idea and a structural candidate (r34 A, a real run); a restriction in plain words, `type checking`, against Tracks and Roles (a real run). Named
+once: whether the Safety Net question counts every Stage under a restriction; `track-scan.md` judges outside a restriction only what a covered Stage requires, not what it waits for; a defect the first
+Stage shows and does not repair gets no ticket, only the closing report; a wrong sentence in a ticket's comment under a mergeable verdict; whether a type says what the program passes or what the code
+accepts; which small files belong together; a merge request that only mentions a baseline ticket matches the search for its parts (`worklist.md`).

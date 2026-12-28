@@ -27,4 +27,7 @@ A target checks its JavaScript with `tsc`, `checkJs` and `strict`, but only two 
 
 ## Resolution
 
-PR #383. r39 A and B passed. No real run has used the text yet; two follow after the merge.
+PR #383. r39 A and B passed.
+Two real runs on a target used this branch. The first took in all 23 files, 19 of them marked, and showed a gap: `c8` counts comment lines, so the marks alone raised the coverage floor from 49.8 % to
+50 %, and later type comments in files no test loads could fall below it. `js-coverage.md` now says that a change of comments alone does not raise the floor and may lower it. The second run, with that
+text, took in three small files, showed the code unchanged and left the floor alone; that a floor goes down has not come up yet.
