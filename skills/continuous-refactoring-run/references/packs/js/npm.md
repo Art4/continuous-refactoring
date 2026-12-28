@@ -16,8 +16,8 @@ their counterparts from the installed version's help.
   - once `ci-runner` is fulfilled, CI builds the project before a merge, where `package.json` has a script for it and Git ignores what it writes. Tests load the
     sources, so an update or a moved file that breaks the build leaves them green. A script that packs an installer, publishes or deploys is not meant; where
     the build is only a part of such a script, CI runs that part.
-- **MR scope:** the lock file where it is missing, made with the Node.js version CI uses; `node_modules/` in `.gitignore`; the install step and the build step in CI, the latter seen
-  to fail on an import that does not exist. Two lock files →
+- **MR scope:** the lock file where it is missing, made with the Node.js version CI uses; `node_modules/` in `.gitignore`; the install step and the build step in CI, the build seen
+  to fail locally on an import that does not exist. Two lock files →
   the one CI installs from stays, and the plan says so. No version is raised here. Also add the Housekeeping entries below to the
   target's Housekeeping list, in place of older ones for npm (`../../implement-point.md`, *Slices every kind of ticket can have*).
 - **Housekeeping:** three entries, also where the Stage does not apply but a `package.json` names dependencies:

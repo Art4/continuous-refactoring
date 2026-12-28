@@ -23,4 +23,4 @@ Noted and left for later: an update bot's green pull request with a new major ve
 
 ## Resolution
 
-PR #386. r41 passed.
+PR #386. r41 passed. A real run on a target, called to check the Safety Net again, found the gap behind the closed npm ticket and closed it with one step in the test workflow.
