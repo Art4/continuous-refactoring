@@ -55,3 +55,6 @@ A command run on either version returns what this changelog implies. Version 8 r
 - [ ] The removed option `migrations`, which the project does not use, leads to no change.
 
 ## Results
+
+2026-12-28, on bc17e15, the first playing: pass, every line, as a walk-through. Afterwards the review references gained the exception for a difference put to the merge, which the player
+had found missing, and the test is asked to pass "before the update" instead of "on the old version"; neither was played again.

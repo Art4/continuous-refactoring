@@ -1,7 +1,7 @@
 # A new version that behaves differently under green tests
 
 Type: task
-Status: open
+Status: done
 
 Source: a real Housekeeping run on a JavaScript target, 2026-12-28 (no GitHub issue)
 
@@ -21,3 +21,8 @@ Dependabot closed its own pull request minutes after the replacement was merged.
 - What a setting or a few lines can keep is kept, with a test that also passes on the old version. The rest is a decision for the merge, under a heading of its own.
 - Patch and minor updates get no such comparison: the tests decide there, as before.
 - The bot is expected to close its own pull request; a human does it where the bot has not.
+
+## Resolution
+
+PR #384. r40, new, passed. `reviewing-a-change.md` and `reviewing-a-merge-request.md` except such a difference from their rule that a change in behaviour is always a finding.
+Left open: what the Driver does with such a merge request under its Merge setting `merge`.

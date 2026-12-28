@@ -16,7 +16,7 @@ Without a forge the branch stands in: the review is handed its name, reads its t
 and returns it with the verdict. Nothing is pushed or posted.
 
 It uses the project's review skill where there is one; otherwise it judges as an engaged human reviewer: in scope
-of its ticket, behaviour kept, checks green (run them where there is no CI, or where **CI** is `started by hand`), the description says why the change is
+of its ticket, behaviour kept (exception: `reviewing-a-change.md`, *Spec*), checks green (run them where there is no CI, or where **CI** is `started by hand`), the description says why the change is
 safe. **Check a ref** in the tracker file → the checks run with it, on the merge request's tip, and its summary is
 what ran locally. Without it, the review builds what the checks need beside the working tree — a worktree, the
 services — and takes it down again: the worktree removed, what it started stopped, its copies deleted, the branch

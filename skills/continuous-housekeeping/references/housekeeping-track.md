@@ -148,7 +148,7 @@ and its `#` dropped: `housekeeping/security-composer`, `housekeeping/ideas-412`,
 target's code that uses the package on the old version and on the new one, with inputs no test holds: empty, damaged, left by an
 older release. A difference in what the application does:
 
-- a setting of the package or a few lines keep the old behaviour → keep it, with a test that passes on the old version
+- a setting of the package or a few lines keep the old behaviour → keep it, with a test that passes before the update
   too and is seen to fail without them;
 - otherwise → the description names it under a heading of its own, as a decision for the merge.
 

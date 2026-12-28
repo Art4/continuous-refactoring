@@ -836,3 +836,8 @@ of a goal is filed and worked; a ticket that only writes tests has no kind outsi
 Pack says nothing on marking characterization tests, where tests go, or a stand-in for a module that exists only inside its runtime; whether a bot repair's diff gets the run's own review before the pull request opens
 (`housekeeping-track.md`, step 7, against `opening-a-merge-request.md`); whether the new review after a rework goes to the same subagent (`reviewing-a-merge-request.md`, *A run alone*); that review expects a ticket, which a
 bot repair has not.
+
+**r40, a red update that behaves differently** (2026-12-28, on bc17e15): pass. Settled in the same PR: the review references called every change in behaviour a finding, against a difference put to the merge. Open for a
+decision: whether the Driver with `merge` may take such a decision by merging. Named again: whether a bot repair gets the run's own review (the real run of the same day). Named once: whether the test gets a commit of its own before the
+update; where the old version is run; whether a unit of dependencies raises the coverage floor; the line on the scanned history as an item of *Tickets of their own*; the place of the new heading in the
+description's order.
