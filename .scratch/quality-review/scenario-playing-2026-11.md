@@ -816,3 +816,10 @@ by installed copy; tickets filed before the pull request describe the state afte
 correction after the rework, a corrected ticket in the re-review. Named again: a bug found without a test (`filing-a-ticket.md`; r34, a real run); whether Housekeeping's checks run
 when an earlier Track wins (r35, a real run). Named once: whether the verdict is posted before the text is corrected; "follow it" and "mark it ready all the same" are one
 action on a mergeable verdict; nothing tells the reviewer to read the tickets a run filed; whether a PHPStan level with entries left in its baseline closes its ticket.
+
+**r39 A and B on types in JavaScript** (2026-12-28, on 015dab7; pass, every line; players 259k, one judge for both 56k). Named by both: a coverage tool that counts comment lines
+can move the value on a change of comments alone (`implement-point.md`, *The floor*). Named again: a bug found without a test, here by the compiler (`filing-a-ticket.md`; r34, a real run, r13 B); a bullet in
+`track-scan.md`, *Judging*, that stands outside its list (A; r37 B). Named once, A: the mark above a licence comment or below it; the files to mark are known only with the pattern in place, uncommitted;
+an entry point in `include` by name or by pattern; a figure in a blocked ticket that is true only after its blocker. Named once, B: whether a part's blocker is a comment or the **Blocked by** line outside a
+coverage ticket, and which decision point covers it; whether the bug is filed while planning; "fewest findings first" picks a file the last bullet takes out; most entries first in `planning-a-baseline-ticket.md`,
+fewest in `tsc.md`; the marks are not among a baseline ticket's lists in `implement-point.md`; where `terser` comes from. The scenario's own gap: CI has no coverage command though the floor is fulfilled.

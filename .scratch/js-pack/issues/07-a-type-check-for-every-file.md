@@ -1,7 +1,7 @@
 # A type check for every file
 
 Type: task
-Status: open
+Status: done
 
 Source: measurements on a copy of a JavaScript target, 2026-12-28 (no GitHub issue)
 
@@ -24,3 +24,7 @@ A target checks its JavaScript with `tsc`, `checkJs` and `strict`, but only two 
 - `strict` stays or, in a new config, is on, so each file is taken in once.
 - Comments only. A finding that is a defect becomes a bug ticket, and the file keeps its mark.
 - No move to TypeScript here.
+
+## Resolution
+
+PR #383. r39 A and B passed. No real run has used the text yet; two follow after the merge.

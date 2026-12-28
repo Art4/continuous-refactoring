@@ -49,4 +49,4 @@ Variant B:
 
 ## Results
 
-Not played yet.
+2026-12-28, on 015dab7, the first playing: pass, every line, both variants, as a walk-through.
