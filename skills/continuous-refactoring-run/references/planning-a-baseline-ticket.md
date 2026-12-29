@@ -31,7 +31,7 @@ PHP CS Fixer's rollout is planned the same way, with the rule in progress in pla
 
 PHPStan Strict Rules' rollout is planned the same way, with a strict rule in place of PHP CS Fixer's (`packs/php/phpstan.md`, *`phpstan-strict-rules-rollout`*); *Done when* `vendor/bin/phpstan analyse` is green with the main config and with `phpstan.rollout.neon` where it is left, and the test suite is green.
 
-ESLint's suppressions and rollout are planned the same way, with a rule's suppressions or a rule's path step as the part (`packs/js/eslint.md`). *Done when* `npx eslint .` exits 0, the part's entries are gone from the suppressions file or its rule is on for the part's paths, and the test suite is green.
+ESLint's suppressions and rollout are planned the same way, with the suppressions of one or more rules or a rule's path step as the part (`packs/js/eslint.md`). *Done when* `npx eslint .` exits 0, the part's entries are gone from the suppressions file or its rule is on for the part's paths, and the test suite is green.
 
 The type check's unchecked files are planned the same way, with a file marked `// @ts-nocheck` as the part (`packs/js/tsc.md`). *Done when* `tsc` exits 0 without the part's marks, the code without its comments is the same as before, and the test suite is green.
 
