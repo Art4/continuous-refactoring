@@ -13,7 +13,7 @@ with step 2. A ticket it names as its blocker is read for the state, not added. 
 
 - **The marked tickets** → list the open tickets the **Candidate** operation marks. Every ticket the suite files
   is among them: filing sets the mark.
-- **Their blockers** → an open ticket a ticket of the worklist names as its blocker joins it, marked or not.
+- **Their blockers** → an open ticket a ticket of the worklist names as its blocker joins it, marked or not; a bug the suite filed without the mark does not: it is the human's.
 - **Housekeeping tickets.** With a **Housekeeping** operation, find the open ones the way it says.
 - **A goal in the call** → also run **Search** with the words that name the goal, narrowed to the open tickets.
 
@@ -38,7 +38,7 @@ The first row that applies:
 | --- | --- |
 | **needs base update** | has an open merge request (below) that is blocked (`updating-the-base.md`, *A blocked merge request*) |
 | **in review** | has an open merge request |
-| **blocked** | names a blocker that is not done (one marked `(waits for its decision)`: neither done nor declined), or one that has no ticket yet: per **Blocked by**, or, without that operation, in the sentence `Blocked by: …` in its text. For a coverage ticket, a blocker a comment names blocks only its part; the ticket itself only through its `Blocked by` line, whose blockers block it only together: one of them done frees its part, whatever the tracker file says of when a ticket is unblocked, and the ticket's `Blocked by` line stays as it is |
+| **blocked** | names a blocker that is not done (one marked `(waits for its decision)`: neither done nor declined), or one that has no ticket yet: per **Blocked by**, or, without that operation, in the sentence `Blocked by: …` in its text. For a baseline ticket, coverage and type check too, a blocker a comment names blocks only its part; the ticket itself only through its `Blocked by` line, whose blockers block it only together: one of them done frees its part, whatever the tracker file says of when a ticket is unblocked, and the ticket's `Blocked by` line stays as it is |
 | **waiting** | its newest open question has no answer after it (`design-point.md`, *Open questions*); or, for this run, reconcile's question about its closed merge request went unanswered |
 | **workable** | none of the above |
 

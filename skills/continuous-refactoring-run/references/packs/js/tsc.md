@@ -38,4 +38,6 @@ carry it are the list, and the list only shrinks.
 - **A type says what is true.** A cast that drops `null` needs its reason in the plan: the element stands in the page that loads the script, say. No `any` where the type can be
   read from the code, and no `@ts-ignore` or `@ts-expect-error`.
 - **A finding that is a defect** — a name that does not exist, a `null` the code really can meet — is not typed away: a bug is filed (`../../filing-a-ticket.md`), the file keeps its mark and
-  the ticket names it as blocked by that bug. When only such files are left, the ticket is blocked by theirs.
+  a comment on the ticket names it as blocked by that bug; it is no part until the bug is done. When only such files are left, the ticket's **Blocked by** names their bugs.
+- **Such a defect found once the merge request is open**, by its review say → the same, and the rework puts the file's mark back. With no file left, the merge request is closed instead,
+  its comment naming the bug: a waiting draft would hold up the ticket's other files.

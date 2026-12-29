@@ -33,9 +33,9 @@ one last commit, to the value rounded down to the decimals the config holds, fro
 back: Vitest's `thresholds.autoUpdate` stays off.
 
 Two exceptions. A merge request that changes the coverage tool, its major version, the Node.js version of the coverage run, or how the code is built can move the value
-with no test lost. It measures again, sets the floor to that value, lower too, and names both values.
+with no test lost. It measures again, sets the floor to that value, lower too, rounded down the same way, and names both values.
 
 And one that changes only comments, as the type check's do (`tsc.md`): c8 counts comment lines, so the value moves with no test won or lost. It does not raise the floor. Where the
-value falls below it, the floor goes down to it, and the merge request names both values and the proof that the code is the same.
+value falls below it, the floor goes down to it, rounded down the same way (55.6 % measured, a floor of 56 in the config: 55), and the merge request names both values and the proof that the code is the same.
 
 Raising coverage to 100 % is no Stage of this Pack.
