@@ -67,9 +67,11 @@ instead of starting afresh; its merge request is titled as a move.
 - **Fulfilment check:** `eslint-adoption` is fulfilled and no suppressions file exists, or it is empty.
 - **Its ticket** is "ESLint: clear the suppressions", a baseline ticket: it stays open across many merge
   requests, and each run plans the next part (`../../planning-a-baseline-ticket.md`).
-- **A part** is one rule's suppressions, or a group of its files where they are too many to review at once: the rule
-  with the fewest suppressed findings first. The fix removes the finding at its cause; an `eslint-disable` comment is
-  no fix. `npx eslint . --prune-suppressions` then removes what the fix made obsolete.
+- **A part** is as many rules as fit one merge request, the rule with the fewest suppressed findings first. It ends
+  before the first rule whose commit a reviewer could no longer check by one pattern (`../../principles.md`, *A merge
+  request a person can review*); where that is the first one, the part is a group of its files. The fix removes the
+  finding at its cause; an `eslint-disable` comment is no fix. `npx eslint . --prune-suppressions` then removes what
+  the fix made obsolete. One commit per rule holds both, so ESLint is green after each.
 - **MR scope** of a part: the fixes and the pruned suppressions file. A finding that only a change of behaviour could
   remove stays suppressed and is named in the plan.
 

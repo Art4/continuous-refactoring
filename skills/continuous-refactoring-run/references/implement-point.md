@@ -64,7 +64,7 @@ merge request is its own matter. Then go to step 4.
 - **A baseline ticket** (any other) → no new test is written: the existing suite is what notices a behaviour change; repairs as for a tooling ticket. By its list:
   - a baseline: fix file by file, one commit per file, following the tool's diagnosis; then regenerate the
     baseline with the command the plan names and commit it by itself;
-  - suppressions: fix the part's rule at its cause, then prune the suppressions file and commit it by itself;
+  - suppressions: rule by rule, fix the findings at their cause, prune the suppressions file and commit both together;
   - rules marked `Not yet:`: the tool's own run is the commit, where the tool fixes; PHPMD's findings are fixed
     by hand, file by file.
 - **Any other ticket** → first the pin: where the plan's pin is new, write it (its tests marked as characterization tests, as above), run it on the code as it
