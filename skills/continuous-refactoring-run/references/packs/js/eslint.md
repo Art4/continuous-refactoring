@@ -64,7 +64,7 @@ instead of starting afresh; its merge request is titled as a move.
 ### `eslint-suppressions`
 
 - **Purpose:** clear the findings the adoption recorded, so the recommended rules hold for all the code.
-- **Fulfilment check:** `eslint-adoption` is fulfilled and no suppressions file exists, or it is empty.
+- **Fulfilment check:** `eslint-adoption` is fulfilled and no suppressions file exists, or it holds no entry (`{}`).
 - **Its ticket** is "ESLint: clear the suppressions", a baseline ticket: it stays open across many merge
   requests, and each run plans the next part (`../../planning-a-baseline-ticket.md`).
 - **A part** is as many rules as fit one merge request, the rule with the fewest suppressed findings first. It ends
