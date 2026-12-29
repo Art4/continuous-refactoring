@@ -4,7 +4,7 @@
 
 Every decision with the status its banner gives. *Superseded*: nothing of it holds; *superseded in part*: some of it holds, the banner says what; *amended*: it holds with the changes the later ADRs make; *in force*: unchanged.
 
-Superseded: 34 · Superseded in part: 24 · Amended: 26 · In force: 28
+Superseded: 34 · Superseded in part: 24 · Amended: 26 · In force: 29
 
 | ADR | Decision | Status | Changed by | Changes |
 | --- | --- | --- | --- | --- |
@@ -120,3 +120,4 @@ Superseded: 34 · Superseded in part: 24 · Amended: 26 · In force: 28
 | [0110](0110-phpstan-tests-come-after-level-6-into-the-baseline.md) | PHPStan Tests comes after level 6, and its findings go into the baseline | in force |  | [0108](0108-phpstan-analyses-the-tests.md) |
 | [0111](0111-security-fixes-bundled-and-the-scan-line-moves-on.md) | The security fixes are bundled, and the secret scan's line moves on | in force |  | [0106](0106-housekeeping-is-an-ideas-ticket-and-a-list-without-state.md) |
 | [0112](0112-ideas-are-noted-without-asking.md) | Ideas are noted without asking | in force |  | [0106](0106-housekeeping-is-an-ideas-ticket-and-a-list-without-state.md) |
+| [0113](0113-one-javascript-pack-with-conditions-on-its-stages.md) | One JavaScript Pack, with conditions on its Stages | in force |  |  |
