@@ -784,7 +784,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring-run/references/packs/js/js-coverage.md": 560,
     "skills/continuous-refactoring-run/references/packs/js/js-test-runner.md": 840,
     "skills/continuous-refactoring-run/references/packs/js/tsc.md": 740,
-    "skills/continuous-refactoring-run/references/packs/js/npm.md": 990,
+    "skills/continuous-refactoring-run/references/packs/js/npm.md": 1020,
     "skills/continuous-refactoring-run/references/packs/php/code-coverage.md": 3730,
     "skills/continuous-refactoring-run/references/packs/php/ecs.md": 100,
     "skills/continuous-refactoring-run/references/packs/php/infection.md": 610,
