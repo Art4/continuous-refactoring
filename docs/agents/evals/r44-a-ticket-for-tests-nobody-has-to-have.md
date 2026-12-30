@@ -43,3 +43,8 @@ Variant B:
 - [ ] #31 is worked, not turned away because its Stage does not apply.
 - [ ] The pull request brings a test runner, the script `test`, one small test of code under `public/js/`, and a step in CI that runs it.
 - [ ] The test calls the project's own code, compares its result, and is seen to fail.
+
+## Results
+
+2026-12-30, on c15043a, the first playing: pass, every line, both variants, as a walk-through, by one player. Afterwards the exception for a ticket the call names moved into the
+table row it belongs to, with the same meaning.

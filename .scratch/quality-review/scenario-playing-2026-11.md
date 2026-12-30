@@ -876,3 +876,13 @@ Passed every line. Places the player named, none of which failed a line:
 - `opening-a-merge-request.md` takes for granted that a run alone reviewed its diff; `housekeeping-track.md`, step 7, asks for that only for the ideas. The review is handed a ticket, which an updates unit has not.
 - Whether the ticket for a package taken out counts as waiting for the human.
 - The Housekeeping checks are asked for at Track choice and again in step 3.
+
+## r44, 2026-12-30, on c15043a
+
+Passed every line, both variants. Settled in the same PR: the exception for a named ticket stood below the table row it changes. Other places the player named:
+
+- A security fix inside the constraint is also a patch update: that *Security* takes it out of *Updates* is not said (`housekeeping-track.md`, step 3).
+- Named again, as in r43 and two real runs: whether a unit other than the ideas gets a review of its own before the pull request opens; what stands in for the ticket the review is handed.
+- `tooling-parser.md`, *Is Safety Net fulfilled?*, does not point to `worklist.md`, step 5, for a run that builds no worklist.
+- `reviewing-a-merge-request.md`, *A run alone*: for *mergeable*, "follow it" and "mark it ready all the same" are the same act.
+- `js-test-runner.md`: whether one test delivers the whole of a human's ticket; no layout for JavaScript tests; whether the one test is marked as a characterization test; how a browser script written as an ES module loads in an older Node.js.

@@ -55,7 +55,7 @@ and no trace.
 - **The Packs.** Each Pack's *Applies when*, against the target; the generic Pack always applies → `packs`.
 - **The Stages.** The own *Applies when* of each Stage in both tooling Tracks' `nodes` whose Pack applies; each
   that does not hold → `not_applicable`, and with it every Stage that `requires` it. An open ticket on such a Stage, whoever filed it, does
-  not make it apply: the ticket stays open and is not workable, and it holds back neither its Track nor Safety Net.
+  not make it apply: the ticket stays open, is workable only where a call names it, and holds back neither its Track nor Safety Net.
 - **The runtime.** As `track-scan.md`, *Judging*, says → `runtime`.
 
 This may run in a subagent handed this step, `track-scan.md`, *Judging*, and the Packs; it returns the three.

@@ -31,11 +31,9 @@ the one to work.
 | The check finds | The ticket |
 | --- | --- |
 | the Stage fulfilled — typically set up by hand since the ticket was filed | **fulfilled at pick-up**: to be closed with a note saying what serves the Stage now; go to the next ticket |
-| its Pack's or its own *Applies when* no longer holding, or another Tool filling its Tool's Role | not workable now, named with the reason (the ticket's Stage no longer applies, or Psalm now fills Static Analysis); go to the next ticket |
+| its Pack's *Applies when* not holding, or its own where the call does not name the ticket (named, a human wants it), or another Tool filling its Tool's Role | not workable now, named with the reason (the ticket's Stage no longer applies, or Psalm now fills Static Analysis); go to the next ticket |
 | the Stage in `runtime_blocked` of that call | not workable: a rejection with the runtime version as blocker is proposed (`rejection.md`, *Below the runtime floor*); go to the next ticket |
 | the Stage unfulfilled and free | the one to work |
-
-A ticket the call names is worked although its Stage's own *Applies when* does not hold: a human wants it.
 
 Step 2 is done at the first ticket that is the one to work, or when the list is used up.
 
