@@ -78,7 +78,7 @@ Where the target runs CI on merge requests, read its result from the forge. **CI
 | cannot be read | the closing report says so and names the checks that ran locally; a run alone has it reviewed |
 
 A **run alone** is one the Driver did not call: the call does not say `under the Driver`. Its own review ran before
-the merge request opened; now the merge request is reviewed again, and the verdict decides whether it is marked
+the merge request opened, except for a Housekeeping unit other than the ideas; now the merge request is reviewed again, and the verdict decides whether it is marked
 ready (`reviewing-a-merge-request.md`, *A run alone*). Under the Driver it stays a draft until the Driver's verdict.
 
 A claim in the closing report that something is open, fixed or green is read from the forge in this step,

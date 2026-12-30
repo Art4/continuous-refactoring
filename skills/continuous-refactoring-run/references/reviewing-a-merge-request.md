@@ -9,7 +9,7 @@ opens. Under the Driver, the Driver runs it and acts on its **verdict** (`../../
 ## The review
 
 In a subagent of its own, handed this reference, the merge request's link and its ticket, that returns only a
-verdict with its reasons. An environment without subagents → the run does it itself once its own work is done,
+verdict with its reasons. For a Housekeeping unit without a ticket, its mark and the entry of the list it comes from stand in for the ticket. An environment without subagents → the run does it itself once its own work is done,
 from this reference and the forge alone.
 
 Without a forge the branch stands in: the review is handed its name, reads its tip with `git rev-parse` first
