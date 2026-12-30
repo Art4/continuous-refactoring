@@ -17,8 +17,8 @@ without any. So either the Packs are cut by the kind of target, or one Pack tell
   one for every package manager. What is in place is kept.
 
 This held in the scenarios, which play page scripts beside PHP, a single-page application beside PHP and a program in
-JavaScript alone, and in the real runs on one target, a desktop app. No real run has been on a PHP project with
-JavaScript yet. Should one show that the conditions do not carry, the Stages can move to a Pack of their own.
+JavaScript alone, and in the real runs on one target, a desktop app. A dry run on a PHP application with a
+built frontend kept the cut too, but there the kind was a close call. No real run has been on such a project yet. Should one show that the conditions do not carry, the Stages can move to a Pack of their own.
 
 ## Considered Options
 
@@ -34,6 +34,8 @@ JavaScript yet. Should one show that the conditions do not carry, the Stages can
 
 - Whether JavaScript is a program of its own is the agent's judgement. Between the two kinds, two runs may differ; a
   rejection or a first test settles it for good.
+- A Stage that requires one which does not apply does not apply either. The parser reads such a Stage as declined today;
+  that is to be corrected.
 - A new JavaScript Tool goes into this Pack. The question to answer for each of its Stages is whether it fits page
   scripts too.
 - A Stage is judged once for the target. How one with several JavaScript programs is judged, a workspace say, is
