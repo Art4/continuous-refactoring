@@ -886,3 +886,5 @@ Passed every line, both variants. Settled in the same PR: the exception for a na
 - `tooling-parser.md`, *Is Safety Net fulfilled?*, does not point to `worklist.md`, step 5, for a run that builds no worklist.
 - `reviewing-a-merge-request.md`, *A run alone*: for *mergeable*, "follow it" and "mark it ready all the same" are the same act.
 - `js-test-runner.md`: whether one test delivers the whole of a human's ticket; no layout for JavaScript tests; whether the one test is marked as a characterization test; how a browser script written as an ES module loads in an older Node.js.
+
+**Settled in PR #395** (2026-12-30), each named by several plays or runs above: the run's own review for a Housekeeping unit, what stands in for the ticket its review is handed, and a bug no test holds.

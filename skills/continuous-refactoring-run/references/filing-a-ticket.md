@@ -70,8 +70,9 @@ ticket filed with a question still open gets it as its first comment, an open qu
 A test that holds what the code does, where that looks wrong, finds a bug: one a coverage ticket writes, or one a tooling Stage repairs (`implement-point.md`, step 3). It is
 the human's. Search first as in step 1, by the words that name it; with no open hit, file
 it with no decision point, in an autonomous run too: a title that names the behaviour, a text with what the code does,
-what it seems meant to do, where (file and line) and the test that holds it, by file and method. No **Candidate**
-mark, so that no run picks it up. The merge request that brings the test and the closing report link it.
+what it seems meant to do, where (file and line) and the test that holds it, by file and method. A bug found while reading, with no test,
+is filed the same way: in place of the test the text says how it was reproduced, or that it was only read. No **Candidate**
+mark, so that no run picks it up. The merge request that brings the test, if any, and the closing report link it.
 
 Filing is done when every proposal has a ticket, continues on an existing one, or was declined or left
 unfiled by decision.

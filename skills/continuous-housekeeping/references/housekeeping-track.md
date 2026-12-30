@@ -225,7 +225,8 @@ for the ideas the comment is posted.
 - **The branch holds commits** → run the checks of `implement-point.md`, step 4, the target's tests and, standing in
   for the plan's `Done when`, the check of the entry the unit comes from: run again, it no longer reports what the
   unit fixed. For a bot repair, the check that was red on the bot's pull request, green on the branch. The ideas come
-  from no entry: their review stands in, per `reviewing-a-change.md`, the ideas standing in for the plan. Then follow `opening-a-merge-request.md`, handing in
+  from no entry: their review stands in, per `reviewing-a-change.md`, the ideas standing in for the plan. No other unit gets that review:
+  the one of the opened merge request follows. Then follow `opening-a-merge-request.md`, handing in
   the branch, its commits, the checks, and the mark; for the ideas also the Housekeeping ticket, which the branch
   delivers whole, so the merge request closes it. The description says what each package went from and to; for a
   bot repair also that it replaces the bot's pull request, named without a closing keyword, which the bot closes

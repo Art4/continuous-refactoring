@@ -272,7 +272,7 @@ Once the coverage floor and the first metadata step are in place, the suite work
 Guardrails, which comes before structural work. On a target with little coverage that is many merge requests
 before the suite looks for structural candidates again. Code that stays untestable with small changes gets a
 refactoring ticket of its own; when only such code is left, the coverage work stops below 100 % and structural
-work goes on with those tickets. The suite does not fix the bugs its tests find: it opens a ticket for you,
+work goes on with those tickets. The suite does not fix the bugs its tests find, nor those it comes across while reading: it opens a ticket for you,
 without the suite's mark, and a mark you add does not make a run fix it.
 
 **What to do:** name the Investigation Track in the call when structural work should come first for a while.
