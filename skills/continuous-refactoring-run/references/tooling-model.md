@@ -49,7 +49,8 @@ section (`onboarding-setup-interview.md`), and no Stage is workable before it do
 
 `applies_when` is one sentence the agent judges against the target, once per run; the parser is handed the
 Packs that apply. The generic Pack always applies. A Stage may carry an `applies_when` of its own (Composer
-Audit: the repository requires a real package), judged the same way.
+Audit: the repository requires a real package), judged the same way. A Stage that requires one that does not apply
+does not apply either.
 
 A Pack may name a `scope`, the language or area its Tools work on (`php`, `twig-php`, `js`); the generic Pack has
 none. Tools compete for a Role only with Tools of their own scope, so a Pack for Twig and a Pack for PHP can

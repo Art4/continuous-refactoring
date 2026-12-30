@@ -49,7 +49,7 @@ directory outside the target:
 | `fulfilled` | the Stages judged fulfilled |
 | `rejected` | each rejected Role, Tool or Stage, with its blocker: `null`, or the minimum runtime whose arrival lifts the rejection (`rejection.md`) |
 | `packs` | the Packs whose *Applies when* holds; missing means all of them |
-| `not_applicable` | the Stages whose own *Applies when* does not hold |
+| `not_applicable` | the Stages whose own *Applies when* does not hold; the parser adds those that require one of them |
 | `requested` | the Stages of on-request Tools a human asked for: a ticket of them exists, or the call names them. A ticket that still waits for the yes to its Opener question (`tooling-model.md`, *An Opener*) does not count. Naming a Stage of another Tool ends in exit code 2 |
 | `runtime` | the lowest version of each runtime the target allows, read from its manifest and written as a string: for PHP the lowest version `require.php` allows, or `config.platform.php` where that is set. Left out where it is unclear: a missing or unreadable version blocks nothing |
 

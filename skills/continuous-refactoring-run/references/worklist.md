@@ -54,7 +54,7 @@ and no trace.
 
 - **The Packs.** Each Pack's *Applies when*, against the target; the generic Pack always applies → `packs`.
 - **The Stages.** The own *Applies when* of each Stage in both tooling Tracks' `nodes` whose Pack applies; each
-  that does not hold → `not_applicable`.
+  that does not hold → `not_applicable`, and with it every Stage that `requires` it.
 - **The runtime.** As `track-scan.md`, *Judging*, says → `runtime`.
 
 This may run in a subagent handed this step, `track-scan.md`, *Judging*, and the Packs; it returns the three.
