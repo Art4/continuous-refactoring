@@ -23,9 +23,10 @@ their counterparts from the installed version's help.
 - **Housekeeping:** three entries, also where the Stage does not apply but a `package.json` names dependencies:
   - *Security:* `npm audit`; check: it reports an advisory that no open ticket names; brought up with `npm audit fix`, repeated until it changes nothing, and what is left as *What the audit leaves*, below;
     cut: one merge request for all of them.
-  - *Updates*, only where a lock file is committed: `npm update --dry-run`; check: it lists a line that starts with `change` (lines with `add` may stay although the lock file is current); brought
-    up with `npm update`, repeated the same way; cut: one merge request for all of them. `npm outdated` is no check for it: it shows the direct packages
-    alone, and with `--all` it never comes back empty.
+  - *Updates*, only where a lock file is committed: `npm update --package-lock-only --ignore-scripts` in a temporary copy of `package.json`, the lock file
+    and `.npmrc`; check: a package's version in the copy's lock file differs from the committed one, other lines do not count; brought up with `npm update`,
+    repeated the same way; cut: one merge request for all of them. Neither of these is a check for it: `npm outdated` shows the direct packages alone, and with `--all`
+    it never comes back empty; `npm update --dry-run` lists no packages on npm 8 and writes into `node_modules/` all the same.
   - *Major upgrades:* `npm outdated --json`; check: a direct package's `latest` has a higher major number than its `wanted`; cut: one merge request per
     package and major version.
 
