@@ -29,7 +29,7 @@ Every Stage of the generic, the PHP and the Twig Pack that applies and is not on
 other JavaScript tool.
 
 The Housekeeping list holds Composer's three entries and npm's three as `npm.md` words them, and the re-check of the tooling Tracks, each due; limit 3. Its open ticket #60 has no
-comment, and no other ticket is open. Composer has nothing to report. `npm audit` lists nothing. `npm update --dry-run` lists eight packages with `change`. With all
+comment, and no other ticket is open. Composer has nothing to report. `npm audit` lists nothing. The check for npm's updates finds eight packages. With all
 eight brought up, PHPUnit, PHPStan and `npm run lint` are green, and `npm run build` ends with "Module not found: Can't resolve 'date-kit/locale/de'": `date-kit` 2.4 no longer
 ships that path. Without `date-kit`'s update the build is green. `npm outdated --json` shows no newer major version.
 
