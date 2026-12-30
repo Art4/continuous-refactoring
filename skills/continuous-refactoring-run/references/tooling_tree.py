@@ -364,7 +364,8 @@ def load_seed(seed_path: pathlib.Path, model: dict) -> dict:
     and maps it to its blocker: ``null``, or the minimum runtime whose arrival
     lifts the rejection (a plain list of slugs works where no rejection
     carries one). ``packs`` lists the Packs that apply (all, when it is
-    missing), ``not_applicable`` the Stages whose own condition does not hold,
+    missing), ``not_applicable`` the Stages whose own condition does not hold (those that
+    require one of them are added),
     ``requested`` the Stages of on-request Tools a human asked for (a ticket
     of them exists, or the call names them), ``runtime`` the lowest runtime
     the target allows, as a string.
@@ -470,9 +471,10 @@ class _State:
 
         packs = seed["packs"] if seed["packs"] is not None else list(model["packs"])
         self.packs = [p for p in model["packs"] if p in packs]
+        self.not_applicable = self._not_applicable(set(seed["not_applicable"]))
         self.active = {
             s for s in model["stage_order"]
-            if stages[s]["pack"] in self.packs and s not in seed["not_applicable"]
+            if stages[s]["pack"] in self.packs and s not in self.not_applicable
         }
         self.fulfilled = {s for s in seed["fulfilled"] if s in self.active}
         # An on-request Tool is asked for once one of its Stages is.
@@ -497,6 +499,24 @@ class _State:
         self.out = self._out_tools()
         self._closed: dict[str, bool] = {}
         self._levels: dict[str, tuple[int, str | None]] = {}
+
+    def _not_applicable(self, named: set[str]) -> set[str]:
+        """The Stages named, and every Stage that requires one of them or an
+        any-of group of nothing else: what builds on a Stage that has no place
+        in the target has none either, and nobody declined it."""
+        found = set(named)
+        while True:
+            more = {
+                slug for slug, stage in self.model["stages"].items()
+                if slug not in found
+                and any(
+                    set(item) <= found if isinstance(item, list) else item in found
+                    for item in stage["requires"]
+                )
+            }
+            if not more:
+                return found
+            found |= more
 
     # -- roles and tools ----------------------------------------------------
 

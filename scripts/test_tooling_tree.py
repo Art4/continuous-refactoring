@@ -786,6 +786,23 @@ class AppliesWhenTests(unittest.TestCase):
         self.assertEqual(out["tracks"]["Safety Net"]["backlog"], ["g1", "x1"])
         self.assertNotIn("x2", [n["node"] for n in out["tracks"]["Safety Net"]["nodes"]])
 
+    def test_what_requires_a_stage_that_does_not_apply_does_not_apply_either(self):
+        out = chain().compute({"not_applicable": ["a1"]})
+        self.assertEqual(out["closed_by_rejection"], [])
+        for track in out["tracks"].values():
+            self.assertEqual((track["nodes"], track["backlog"], track["withheld"]), ([], [], []))
+
+    def test_an_any_of_group_applies_while_one_member_does(self):
+        m = Model([pack("m", [
+            tool("a", [stage("a1")], roles=["alpha"]),
+            tool("b", [stage("b1")], roles=["beta"]),
+            tool("c", [stage("c1", requires=[["a1", "b1"]])], roles=["gamma"]),
+        ])])
+        def nodes(not_applicable):
+            return [n["node"] for n in m.compute({"not_applicable": not_applicable})["tracks"]["Safety Net"]["nodes"]]
+        self.assertEqual(nodes(["a1"]), ["b1", "c1"])
+        self.assertEqual(nodes(["a1", "b1"]), [])
+
     def test_a_stage_with_its_own_condition_is_in_the_model(self):
         self.assertEqual(self.model().load()["stages"]["x2"]["applies_when"], "Only sometimes.")
 
@@ -1261,6 +1278,8 @@ class JsPackTests(unittest.TestCase):
                             "fulfilled": ["ci-runner", "editorconfig"]})
         self.assertNotIn("js-tests-assert", out["tracks"]["Guardrails"]["workable"])
         self.assertNotIn("js-coverage-floor", out["tracks"]["Guardrails"]["workable"])
+        self.assertNotIn("js-coverage-floor", [n["node"] for n in out["tracks"]["Guardrails"]["nodes"]])
+        self.assertEqual(out["closed_by_rejection"], [])
 
     def test_scripts_beside_php_hold_the_safety_net_back_in_nothing(self):
         fulfilled = [s for s in self.safety_net() if s != "roave-bc-check"]
