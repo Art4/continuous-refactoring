@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Format inspired by
 [Keep a Changelog](https://keepachangelog.com/), kept flat (no `Added`/`Changed`/`Fixed`
 subcategories) — see `CONTRIBUTING.md`'s "Changelog" section for how entries are produced.
 
+## [0.17.1] - 2026-12-30
+
+- The Tracks playbook no longer says the JavaScript Pack is ESLint in Guardrails only: it names the package manager and test runner in the Safety Net, and the type check and coverage in Guardrails.
+
 ## [0.17.0] - 2026-12-30
 
 - A run that comes across a bug while reading your code files a ticket for it also where no test shows the bug, and the ticket says whether it was reproduced or only read. A Housekeeping run for updates or security fixes is told clearly that its merge request gets one review, the independent one after it opened.
@@ -620,6 +624,7 @@ Initial release.
   (#33)
 - Repo prepared for going public. (#37)
 
+[0.17.1]: https://github.com/Art4/continuous-refactoring/compare/0.17.0...0.17.1
 [0.17.0]: https://github.com/Art4/continuous-refactoring/compare/0.16.0...0.17.0
 [0.16.0]: https://github.com/Art4/continuous-refactoring/compare/0.15.0...0.16.0
 [0.15.0]: https://github.com/Art4/continuous-refactoring/compare/0.14.0...0.15.0
