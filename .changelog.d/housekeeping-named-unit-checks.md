@@ -1,0 +1,1 @@
+A Housekeeping call that says what to work on, `/continuous-housekeeping the npm packages` say, now runs only the checks this needs. Before, it went through the whole list first, with a mutation test of a quarter of an hour in one project. The closing report says that the other entries were not checked.

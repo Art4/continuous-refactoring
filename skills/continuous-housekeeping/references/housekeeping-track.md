@@ -73,8 +73,8 @@ Every run, before anything else: *The secret scan*, below. Its findings wait for
 ## 3. The units
 
 Run each check of the list, read the forge for the merge requests that carry the mark and for the open pull
-requests of an update bot (*Update bots*, below), and read the Housekeeping ticket's comments. Sort what was found
-into units, in this order:
+requests of an update bot (*Update bots*, below), and read the Housekeeping ticket's comments. Where the call names an entry, a package or a
+unit, only the checks it needs run, and the closing report says that the others did not. Sort what was found into units, in this order:
 
 1. *To repair* — a merge request carrying the mark that is open and blocked (`updating-the-base.md`, *A blocked
    merge request*), red, or asks for changes: *A merge request that comes back from review*, below. One closed
@@ -114,7 +114,7 @@ One decision point:
   whose replacement was merged.
 - **Options:** work the first unit (the recommendation); work another the human names; end the run.
 - A call that names an entry or a unit has answered it, whatever the order says; what Safety Net and the limit
-  took out stays out.
+  took out stays out. It fits several units → the first of them in the order above. None of them has work → nothing to work; no other unit is taken instead.
 - The answer covers every write of the unit up to its merge request: the branch, its commits, a ticket of its
   own the work proposes in step 6, and for the ideas the next Housekeeping ticket and the closing comment.
 

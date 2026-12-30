@@ -49,7 +49,7 @@ Without a forge the line is a commit trailer, and a branch that is not merged ye
 
 ## Two ways in
 
-- **`/continuous-housekeeping`** runs Housekeeping and nothing else. It needs no Track choice, so it is the one to put on a schedule. Name an entry, a package or the ideas in the call to have that worked first.
+- **`/continuous-housekeeping`** runs Housekeeping and nothing else. It needs no Track choice, so it is the one to put on a schedule. Name an entry, a package or the ideas in the call to have that worked instead of the first in the order; only the checks it needs run then.
 - **A run** (`/continuous-refactoring-run`, or each round of `/continuous-refactoring`) recommends Housekeeping at Track choice when a check of the list finds a unit, or when it is not set up yet.
 
 ## Setting it up
