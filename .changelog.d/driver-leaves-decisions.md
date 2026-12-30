@@ -1,1 +1,0 @@
-With `merge`, the Driver no longer merges a merge request whose description leaves you a decision, such as a changed behaviour that a new major version of a dependency brings. It marks it ready, names the decision, and goes on with the next round.

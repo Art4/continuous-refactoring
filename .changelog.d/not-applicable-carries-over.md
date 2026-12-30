@@ -1,1 +1,0 @@
-A step that builds on one your project has no use for is no longer called declined. In a PHP project whose JavaScript is a few page scripts, the JavaScript coverage floor was reported that way although nobody had turned it down, and since it never counted as dealt with, every run looked through Guardrails again.
