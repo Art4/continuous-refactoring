@@ -23,7 +23,10 @@ lands on code whose old findings are still suppressed.
 - **An existing config.** A target whose ESLint runs keeps its config, whatever it extends: its rules are its
   own choice. That holds for a legacy `.eslintrc*` too, as long as the installed ESLint reads it; its move then belongs to the
   major upgrade of ESLint that stops reading it. What counts is the run, not the file: ESLint 9 and newer end with an error
-  where there is no flat config, and the Stage is not fulfilled (*Moving a legacy config*).
+  where there is no flat config, and the Stage is not fulfilled (*Moving a legacy config*). Such a target's own command counts in place of `npx eslint .`, the one CI
+  runs or else its `lint` script; the scan report and the Stage's ticket name the JavaScript it leaves out.
+- **JavaScript inside other files,** `.vue` say, is read only with the framework's own plugin (`eslint-plugin-vue`). A fresh adoption takes it in, in the release
+  that fits the installed framework and ESLint, with its smallest rule set. An existing config without it stays, and those files count as left out.
 - **A type check is no linter.** `tsc` with `checkJs` finds other defects than ESLint, and neither stands for the other (`tsc.md`).
 - **MR scope** of a fresh adoption, one commit each:
   1. `package.json` (created where there is none, `"private": true`) with `eslint`, `@eslint/js` and `globals` as dev
@@ -40,7 +43,7 @@ lands on code whose old findings are still suppressed.
      `ecmaVersion` of that path is wrong.
   4. Once `ci-runner` is fulfilled, the CI job; in a matrix, on one system. On Windows Git may check out CRLF, which
      `linebreak-style` reports in every line.
-  5. The Housekeeping line below, in the target's Housekeeping list, as a commit of its own before the changelog
+  5. Where a suppressions file was written, the Housekeeping line below, in the target's Housekeeping list, as a commit of its own before the changelog
      entry.
 - The merge request reads in its description the paths it lints, the globals and `sourceType` with their reason, and
   the count of suppressed findings per rule.
@@ -113,5 +116,5 @@ needs. On an older ESLint, the adoption raises the version first.
 
 ### Housekeeping
 
-- **Housekeeping:** run `npx eslint . --prune-suppressions` and commit what it removes; only the suppressions file
+- **Housekeeping,** only where a suppressions file is committed: run `npx eslint . --prune-suppressions` and commit what it removes; only the suppressions file
   changes, never the code.

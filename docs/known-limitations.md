@@ -311,6 +311,14 @@ only after PHPUnit, PHPStan's first levels and Rector's first sets, though linti
 Stages`. Where a PHP tool is not wanted for code that only builds the site, decline it when a run proposes it or picks
 its ticket, and give the reason; the suite records the rejection and does not propose that tool again.
 
+## ESLint may not read all of your JavaScript
+
+Where your project already runs ESLint, the suite keeps your configuration and takes your own command as the measure, the one in CI or
+your `lint` script. Files that command leaves out stay unchecked, and so do `.vue` files where the configuration has no plugin for
+them. The suite names them when it first looks at your linter; it does not change your setup.
+
+**What to do:** add the framework's plugin, `eslint-plugin-vue` say, or widen the paths of your command.
+
 ## Troubleshooting: why did the run end without a merge request?
 
 The closing report's **Status** line always says why. The usual reasons:
