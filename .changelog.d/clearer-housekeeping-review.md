@@ -1,1 +1,0 @@
-A run that comes across a bug while reading your code files a ticket for it also where no test shows the bug, and the ticket says whether it was reproduced or only read. A Housekeeping run for updates or security fixes is told clearly that its merge request gets one review, the independent one after it opened.

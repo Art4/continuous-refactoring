@@ -1,1 +1,0 @@
-An open ticket for a step your project does not need no longer leaves in doubt whether the Safety Net is complete. A wish for JavaScript tests, say, in a PHP project with a few page scripts: the ticket stays open and holds back neither security fixes nor updates. Name it in the call to have it worked.

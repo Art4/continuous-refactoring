@@ -1,1 +1,0 @@
-Clearing ESLint's suppressions no longer takes a merge request per rule. A run takes in as many rules as a person can review at once, those with the fewest findings first, with one commit per rule; before, a rule with a single finding got a merge request of its own.

@@ -1,1 +1,0 @@
-When the independent review of a run alone finds only a wrong sentence in a description, a comment or a ticket, the run corrects it and has the correction checked, up to twice, without using up its one rework. Before, a merge request with sound commits could stay a draft for a sentence.
