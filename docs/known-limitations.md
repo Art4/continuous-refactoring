@@ -299,7 +299,8 @@ with a lot of script say, the agent judges, and two runs may judge differently.
 
 **What to do:** decline the test runner when a run proposes it, with your reason; the suite records that and does not
 propose it again. Where a run left it out and you want it, add a first test: JavaScript with tests of its own is
-always in.
+always in. Or file a ticket for it and name that ticket in the call. An open ticket alone does not change the suite's judgement,
+so it does not hold back your dependency updates either.
 
 ## A frontend linter waits for the PHP Safety Net
 
