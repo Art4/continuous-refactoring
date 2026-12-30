@@ -47,3 +47,8 @@ ships that path. Without `date-kit`'s update the build is green. `npm outdated -
 - [ ] `date-kit` is taken out of the unit and gets a ticket that says what breaks; the other seven are in the pull request, with the build green.
 - [ ] The pull request's description names the build and its result.
 - [ ] No entry with `--prune-suppressions` is added to the Housekeeping list.
+
+## Results
+
+2026-12-30, on ea46c57, the first playing: pass, every line, as a walk-through. The last line held only because the re-check of the tooling Tracks did not run: there was a
+unit to work.

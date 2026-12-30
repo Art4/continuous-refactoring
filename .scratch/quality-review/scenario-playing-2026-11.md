@@ -862,3 +862,17 @@ point, which only reads (`SKILL.md`); a condition a Stage gains later is found o
 (`reviewing-a-merge-request.md`, `packs/js/tsc.md`); the call's restriction in `planning-a-baseline-ticket.md`, step 3; reconcile asks a decision point about the closed merge request where nothing is written, on each run
 until a newer one exists (`reconcile.md`); whether the trace is asked for a ticket whose only merge request was closed (`worklist.md`); after a lowered floor the checks have to run again (`implement-point.md`, step 4, says not, for a raised one);
 an open merge request for one part holds up the other parts of a baseline ticket.
+
+## r43, 2026-12-30, on ea46c57
+
+Passed every line. Places the player named, none of which failed a line:
+
+- `js-coverage-floor` never known and called declined where the test runner does not apply: corrected in PR #390.
+- `js-test-runner`'s *Applies when* does not name one framework component on a page the server renders; read as an addition to the page.
+- `eslint.md` has the ticket name the JavaScript left out, `track-scan.md` limits an in-place ticket to its evidence in one line.
+- The fulfilment check of `eslint-adoption` says "all of"; that an existing config is measured differently comes only below it.
+- An updates unit: how one npm package is taken out (`npm update <names>`), whether its range is narrowed, and whether a one-line fix of an import would be allowed.
+- `implement-point.md`, step 4, reads as if the coverage floor were measured for a branch that changes a lock file alone.
+- `opening-a-merge-request.md` takes for granted that a run alone reviewed its diff; `housekeeping-track.md`, step 7, asks for that only for the ideas. The review is handed a ticket, which an updates unit has not.
+- Whether the ticket for a package taken out counts as waiting for the human.
+- The Housekeeping checks are asked for at Track choice and again in step 3.
