@@ -31,6 +31,9 @@ their counterparts from the installed version's help.
 
   npm has no list of advisories to ignore, so no exception is proposed for it.
 
+  **A build CI does not run before a merge** (the Stage's last point) is run by the unit itself: on the default branch, then on its own.
+  A package that breaks it is treated as one that turns the tests red. The description names the build and its result, or why it could not run.
+
 ## Reading npm's answers
 
 - **A fix may be a step back.** Where no newer version helps, `npm audit` offers an older one, and calls it a major like any other
