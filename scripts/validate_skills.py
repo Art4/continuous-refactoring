@@ -812,7 +812,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring-run/references/reporting-progress.md": 320,
     "skills/continuous-refactoring-run/references/reviewing-a-change.md": 1030,
     "skills/continuous-refactoring-run/references/reviewing-a-merge-request.md": 940,
-    "skills/continuous-refactoring-run/references/selection.md": 720,
+    "skills/continuous-refactoring-run/references/selection.md": 740,
     "skills/continuous-refactoring-run/references/signals.md": 870,
     "skills/continuous-refactoring-run/references/structural-candidate-search.md": 600,
     "skills/continuous-refactoring-run/references/tooling-model.md": 2440,
@@ -821,7 +821,7 @@ WORD_BUDGET = {
     "skills/continuous-refactoring-run/references/track-scan.md": 1900,
     "skills/continuous-refactoring-run/references/tracker-file-templates.md": 930,
     "skills/continuous-refactoring-run/references/updating-the-base.md": 1300,
-    "skills/continuous-refactoring-run/references/worklist.md": 1290,
+    "skills/continuous-refactoring-run/references/worklist.md": 1330,
 }
 
 

@@ -35,6 +35,8 @@ the one to work.
 | the Stage in `runtime_blocked` of that call | not workable: a rejection with the runtime version as blocker is proposed (`rejection.md`, *Below the runtime floor*); go to the next ticket |
 | the Stage unfulfilled and free | the one to work |
 
+A ticket the call names is worked although its Stage's own *Applies when* does not hold: a human wants it.
+
 Step 2 is done at the first ticket that is the one to work, or when the list is used up.
 
 ## 3. The decision point
