@@ -38,6 +38,22 @@ Not settled. The maintainer is still thinking it through; a grilling round comes
    with the CI's. This reverses the reason `packs/php/infection.md` gives for no CI job ("would only inform"): informing
    is now the point. Open: the form of the output, and how it relates to the minimum's CI job.
 
+## The introduction has to be reasoned (maintainer, 2026-12-31)
+
+Mutation testing is still new in the PHP scene, so a maintainer of a target cannot be expected to know it. Whatever the
+answers to the three questions, the way Infection comes in has to give the target's maintainers a chance to:
+
+- understand what it is for (the text of ticket 01: it judges the tests the suite writes, it is no gate and no score,
+  unless the minimum is asked for);
+- understand why runs take longer and why the CI grows, in numbers where they can be had, before the cost arrives;
+- see the impact afterwards (question 3), so "did it bring anything" is not a guess;
+- judge when to do without it for a faster CI, and say no, or take it out again, without the suite taking that as a
+  failure. A way out belongs to the design: the question of an Opener, or a rejection that stays a rejection
+  (`rejection.md`), is part of the grilling.
+
+This weighs on the choice between recommended and on request: a Tool that comes without a question must explain
+itself in the ticket, the merge request and the cost it adds, or it comes as a question.
+
 ## Before the grilling
 
 - Check the two numbers (MSI, covered MSI) against Infection's documentation.
