@@ -27,7 +27,8 @@ Not settled. The maintainer is still thinking it through; a grilling round comes
    checked against Infection's documentation.)
 2. **With or without the minimum.** Should `infection-minimum` come in automatically with `infection`, with an Opener
    at the first coverage part, or stay on request? For: a tool with no score looks unfinished, every other Guardrails
-   Tool ratchets. Against: ADR-0101's reason (no experience with the minimum as a Ratchet), the cost of a full run and a
+   Tool ratchets. Against: ADR-0101's reason (no experience with the minimum as a Ratchet; the maintainer is gathering that experience
+   now, 2026-12-31, so it is no lasting obstacle and is no reason against a change later), the cost of a full run and a
    gate, a score read as a second criterion beside "done at 100 % coverage". A global covered-MSI Ratchet is not a
    minimum per part, but a reviewer sees it in the merge request and it can block a part.
 3. **Visibility.** A tool the agent uses and nobody sees: the maintainer cannot tell whether an agent ran Infection
