@@ -54,6 +54,28 @@ answers to the three questions, the way Infection comes in has to give the targe
 This weighs on the choice between recommended and on request: a Tool that comes without a question must explain
 itself in the ticket, the merge request and the cost it adds, or it comes as a question.
 
+## A CI run over the merge request's part only (2026-12-31)
+
+The cost of a CI run is the whole code's mutants unless the run is narrowed. What Infection offers for that (from
+knowledge of Infection, not checked against its documentation; only `--git-diff-filter=AM` is in `infection.md`
+today): `--git-diff-filter` and `--git-diff-base` select changed source files against a base, `--git-diff-lines` only
+the changed lines, `--filter` named files, `--min-covered-msi` and `--min-msi` the thresholds over what was selected.
+
+**The catch:** Infection mutates source code, not tests. A changed test selects no mutant. A part of a coverage ticket
+writes tests for a class whose code it does not change, so a diff filter finds nothing, the job is green and checked
+nothing. The case Infection is there for would be the one it skips.
+
+What the CI run needs instead: the classes the changed tests cover (`#[CoversClass]`, which the coverage metadata
+Stages already require) as `--filter`, plus the source files the merge request itself changes (dependency-breaking,
+refactorings).
+
+Open for the grilling:
+- Who keeps the script that derives the classes from the changed tests (the suite ships it, or the target owns it);
+  `#[CoversMethod]`, traits and base classes make it less than trivial.
+- The cost of the narrowed run: the test suite once with coverage, plus the mutants of the selected classes; far
+  below the whole code, not free. It is the figure the maintainer needs for "why the CI grows" (see above).
+- Whether a job that selects nothing says so, instead of passing silently.
+
 ## Before the grilling
 
 - Check the two numbers (MSI, covered MSI) against Infection's documentation.
