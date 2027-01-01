@@ -90,7 +90,8 @@ decision unanswered is a **flagged candidate**.
 ## 5. Put the plan on the ticket
 
 A plan the target's skill already wrote onto the ticket stands as it is. Otherwise the plan is this
-step's decision point — findings: the plan in full. Options: post it and go on to the implementation (the
+step's decision point — findings: the plan in full, and in an interactive run, on the ticket's first plan for a tooling
+Stage whose `details` file has a **Why it matters** (`tooling-model.md`), that text before it. Options: post it and go on to the implementation (the
 recommendation); post it and end the run, because the human implements it in a session of their own;
 change it; end the run. Where the human implements, the closing report names the ticket, the plan's
 comment and the branch name the implement point would use (`implement-point.md`, step 2), so that a later

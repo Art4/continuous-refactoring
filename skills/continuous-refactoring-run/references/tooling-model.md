@@ -33,8 +33,10 @@ prerequisites/          git and onboarding-setup, in no Pack
 tooling_tree.py         the parser
 ```
 
-A Tool's `details` file holds what is prose: for each Stage its Purpose where it goes beyond the Role's, the
-Fulfilment check and MR scope, the Ratchet, the Housekeeping line, and a sentence on why the Tool comes
+A Tool's `details` file holds what is prose: for each Stage its Purpose where it goes beyond the Role's, a **Why it
+matters** where a maintainer of a target would not guess the Stage's point from its name (two or three sentences in the
+maintainer's words: the problem, what the Stage changes, and what it is not, such as no gate or no score; the text a
+ticket, a merge request and the design point carry on), the Fulfilment check and MR scope, the Ratchet, the Housekeeping line, and a sentence on why the Tool comes
 after what it comes after. A Tool on request may also name its **Opener** (*An Opener*, below). The JSON holds only what the parser computes with and the generated pages show.
 
 The JSON files are written in one fixed form: two-space indent, objects expanded one key per line, lists

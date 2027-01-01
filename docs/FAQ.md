@@ -408,6 +408,19 @@ Coverage counts lines, over what the PHPUnit configuration measures. Code you do
 code say, belongs in the configuration's exclude list, where you review it; the suite never adds ignore
 annotations.
 
+## Why does the suite run Infection on a class after it wrote tests for it?
+
+Coverage counts what a test runs, not what it checks: a test with no assertion reaches 100 %. Infection changes the
+code one small fault at a time, for example `>` to `>=` or a removed call, and runs the tests that reach that line. A
+fault no test notices shows a test that checks too little. So after a part of a coverage ticket has written its tests,
+the suite mutates that part's class alone and adds assertions where a fault escaped. The merge request names the faults
+that are left, each with its reason.
+
+This is a tool for writing tests, not a gate: there is no score and no minimum, and a part is done at 100 % coverage as
+before. It costs run time, one class at a time and never the whole code. A minimum score over the whole suite is a
+separate tool you ask for. If the longer runs are too much for your pipeline, decline the Infection Stage when its ticket
+is proposed; the coverage work goes on without it, and the merge request says so.
+
 ## Why does the suite want small tests when coverage is already 100 %?
 
 At 100 % every class is run by some test, but not every class has a test that says what it should do. A class
