@@ -92,7 +92,7 @@ Open for the grilling:
   an older one the option. To be corrected.
 - `--skip-initial-tests` with `--coverage=<dir>` reuses a coverage run the CI already made, `--only-covering-test-cases`
   runs only the tests that cover a mutated line, `--logger-github` prints escaped mutants as annotations on the pull
-  request (only for `--git-diff-filter` / `--git-diff-lines` runs it limits itself to the change). These bear on the cost and on
+  request, for the mutants of the selection a `--git-diff-filter` or `--git-diff-lines` run makes. These bear on the cost and on
   question 3.
 - **An empty selection passes.** The tool says "No mutations were generated for the selected code covered by tests. Set
   a minimum MSI score to make this outcome fail." A CI job that selects nothing is green unless a minimum is set, as
