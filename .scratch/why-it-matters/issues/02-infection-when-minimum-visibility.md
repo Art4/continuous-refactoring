@@ -76,9 +76,50 @@ Open for the grilling:
   below the whole code, not free. It is the figure the maintainer needs for "why the CI grows" (see above).
 - Whether a job that selects nothing says so, instead of passing silently.
 
+## Facts checked (2027-01-01)
+
+**Against Infection's documentation (0.35.12):**
+
+- MSI and Covered Code MSI are as stated above: MSI is defeated mutants over all generated mutants; Covered Code MSI is
+  defeated over the mutants of code a test covers. `minMsi` and `minCoveredMsi` exist as options and as config keys.
+  Since 0.31 code not covered by tests is not mutated unless `--with-uncovered` is given, so by default the two numbers
+  should lie close together; to be confirmed with a run, not read as settled.
+- Selection by the change: `--git-diff-filter=AM` (whole changed source files), `--git-diff-lines` (only changed lines),
+  `--git-diff-base` (from 0.35.11 on GitHub Actions and GitLab CI a base is chosen automatically from the request).
+- **`--filter` is deprecated since 0.34.0** and prints a warning; a positional argument selects source paths instead
+  (`infection src/Service/Mailer.php`), and a class or method can be named too. `packs/php/code-coverage.md` still says
+  `infection --filter=src/Checkout.php`; a later Infection than the Pack's minimum runtime allows needs the positional form,
+  an older one the option. To be corrected.
+- `--skip-initial-tests` with `--coverage=<dir>` reuses a coverage run the CI already made, `--only-covering-test-cases`
+  runs only the tests that cover a mutated line, `--logger-github` prints escaped mutants as annotations on the pull
+  request (only for `--git-diff-filter` / `--git-diff-lines` runs it limits itself to the change). These bear on the cost and on
+  question 3.
+- **An empty selection passes.** The tool says "No mutations were generated for the selected code covered by tests. Set
+  a minimum MSI score to make this outcome fail." A CI job that selects nothing is green unless a minimum is set, as
+  feared above.
+
+**Measured** (a small PHP library, about 5,800 source lines and 930 tests; PHP 8.3, Xdebug as the driver, Infection
+0.35.12 with 4 threads, one machine, single runs, no repeat):
+
+| Run | Time |
+| --- | --- |
+| the test suite, no coverage | 0.9 s |
+| the test suite with coverage | 7.6 s |
+| Infection over all the code (1,592 mutants, Covered Code MSI 77 %) | 88 s |
+| Infection over one class of 300 lines | 13 s |
+| Infection over one file of 220 lines (68 mutants) | 9 s |
+| Infection over the lines of a two-line change (`--git-diff-lines`), or the files (`--git-diff-filter=AM`) | 6.5 s |
+| a selection that matched nothing | 4 to 6 s, exit green |
+
+So the whole code costs about twelve times a run with coverage here, a narrowed run about the same as one run with
+coverage, and the cost grows with the mutants and the tests behind them, not with the changed lines alone. The
+two-line change produced 10 mutants in both modes; the difference between `AM` and `--git-diff-lines` was not visible
+on it, which the documentation says should differ, and was not looked into. One library, one run each: a figure to
+show the order of magnitude, not a promise for a target.
+
 ## Before the grilling
 
-- Check the two numbers (MSI, covered MSI) against Infection's documentation.
+- ~~Check the two numbers (MSI, covered MSI) against Infection's documentation.~~ Done, see *Facts checked*.
 - Decide whether the Why-it-matters text of ticket 01 comes first (it answers "surprising" without any change of
   behaviour) or together with this.
 - If the answers move ADR-0101, a new ADR amends it; nothing in the Pack changes before that.
