@@ -37,3 +37,5 @@ bullet; the play also wrote `Opener: bc-promise`, which a project without that b
 2026-12-18, on daa5044 with the call naming #40: pass, every line, as a walk-through.
 
 2026-12-27, on b386cf4 with a pin seen to fail before structure moves: pass, every line, as a walk-through.
+
+2027-01-01, on a81ce00 with the Stage's **Why it matters** in ticket, merge request and plan: pass, every line, as a walk-through.
