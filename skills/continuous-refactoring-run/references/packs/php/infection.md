@@ -22,6 +22,7 @@ Mutation Testing filled, and Infection is out (`pest-mutate.md`).
 
 - **Purpose:** the tests a coverage ticket writes check what they run, not only reach its lines
   (`code-coverage.md`, *`test-coverage-complete`*). It sets no score and gates nothing.
+- **Why it matters:** coverage counts what a test runs, not what it checks: a test with no assertion reaches 100 %. Infection plants one small fault at a time and runs the tests that reach it; a fault none notices shows a test that checks too little. Here it is a tool for writing tests: a part mutates its own class alone, never the whole code, and adds assertions where a fault escaped. No score, no gate; the minimum is the separate Infection Minimum.
 - **Fulfilment check:** `infection/infection` is a dev dependency, or its PHAR is committed; an Infection
   config (`infection.json5`, `infection.json5.dist`, `infection.json` or `infection.json.dist`) is committed;
   and a local run over one source file exits without an error of its own.

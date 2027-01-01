@@ -59,7 +59,8 @@ same → make it a draft now.
    far it was proved (read in the source, shown that the bad case cannot occur, run, reproduced), or that
    it is not proved and what a reviewer should check.
 5. Decisions of the plan, each in a sentence, with the ADR's path where one was committed.
-6. An entry this branch added to the Housekeeping list, in one line; where the branch created the list,
+6. Where the Stage has a **Why it matters** (`tooling-model.md`) and the merge request does what its title does not show, such as mutating one class after new tests: one sentence from it on what that is for.
+7. An entry this branch added to the Housekeeping list, in one line; where the branch created the list,
    say that too.
 
 *Done when* the merge request is open, read back from the forge as a draft, and reported with its link.
