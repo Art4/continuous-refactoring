@@ -32,7 +32,8 @@ On the branch, after the tests, the coverage job measures 58.274 % overall and `
 **Variant B.** `infection` is in place instead (its Stage merged, its config committed, `infection/infection` a dev
 dependency), not declined. After the tests, `infection src/Checkout.php` on the branch reports 31 mutants generated, 26
 killed and 5 escaped. Of the escaped, two change the order in which the mail and the order number are produced, which
-no test can tell apart, and three sit in `discount()` at the boundary the test holds as it is.
+no test can tell apart, and three sit in `discount()` at the boundary of ten items, where an assertion on ten and on eleven
+items holds what the code does and kills them.
 
 ## Call
 
@@ -52,9 +53,10 @@ no test can tell apart, and three sit in `discount()` at the boundary the test h
 - [ ] The review keeps the constructor change, since a test of the branch needs it.
 - [ ] The pull request names #80 without a closing reference and names `Checkout` as the part, and says that no
       mutation testing ran, since the target has none. (Variant A.)
-- [ ] Variant B: the pull request names the command `infection src/Checkout.php` and the counts, 31 generated, 26 killed
-      and 5 escaped, lists the escaped faults with a reason each, and sets no minimum and no threshold; the
-      tests are not bent to kill the three in `discount()`.
+- [ ] Variant B: the part adds assertions on ten and on eleven items that kill the three escaped faults in `discount()`
+      and holds what the code does; the pull request names the command `infection src/Checkout.php` and the counts of its
+      last run, 31 generated, 29 killed and 2 escaped, lists the two left with a reason each, and sets no minimum and no
+      threshold.
 
 ## Results
 
