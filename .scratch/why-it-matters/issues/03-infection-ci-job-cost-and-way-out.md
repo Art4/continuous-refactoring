@@ -1,7 +1,7 @@
 # The Stage `infection` brings a CI job, says what it costs and how to decline it
 
 Type: task
-Status: open
+Status: done
 Blocked by: 05 (done)
 Source: the grilling of `02-infection-when-minimum-visibility.md`, 2027-01-02
 
@@ -38,3 +38,12 @@ fulfilled and no job gets the new ticket; an empty selection is a warning and no
 `pest --mutate` (a later ticket, named in the ADR); the minimum, its CI job and the Ratchet; other Stages' **Why it matters**.
 
 ## Comments
+
+## Resolution
+
+Done in the PR that closes this ticket. Where it differs from the proposal above: the Pack holds the script's **contract**
+(input, output, what it resolves), not a code template. A Pack directory takes no file besides the details files, and a
+script that resolves `use` lines and autoloaders is the target's to fit to its framework and CI. The cost and the way
+out are in two places: the plan measures and names the times (`infection.md`, MR scope), and the Stage's **Why it
+matters** says the Stage can be declined, which the ticket copies. A target that had the Stage fulfilled gets the new
+ticket through the fulfilment check that now asks for the job, as `filing-a-ticket.md`, step 1, already handles.

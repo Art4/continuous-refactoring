@@ -22,13 +22,30 @@ Mutation Testing filled, and Infection is out (`pest-mutate.md`).
 
 - **Purpose:** the tests a coverage ticket writes check what they run, not only reach its lines
   (`code-coverage.md`, *`test-coverage-complete`*). It sets no score and gates nothing.
-- **Why it matters:** coverage counts what a test runs, not what it checks: a test with no assertion reaches 100 %. Infection plants one small fault at a time and runs the tests that reach it; a fault none notices shows a test that checks too little. Here it is a tool for writing tests: a part mutates its own class alone, never the whole code, and adds assertions where a fault escaped. No score, no gate; the minimum is the separate Infection Minimum.
+- **Why it matters:** coverage counts what a test runs, not what it checks: a test with no assertion reaches 100 %. Infection plants one small fault at a time and runs the tests that reach it; a fault none notices shows a test that checks too little. Here it is a tool for writing tests: a part mutates its own class alone, never the whole code, and adds assertions where a fault escaped. No score, no gate; the minimum is the separate Infection Minimum. A CI job shows each merge request's run, and the Stage can be declined: the coverage work then goes on without mutation.
 - **Fulfilment check:** `infection/infection` is a dev dependency, or its PHAR is committed; an Infection
   config (`infection.json5`, `infection.json5.dist`, `infection.json` or `infection.json.dist`) is committed;
-  and a local run over one source file exits without an error of its own.
+  and a local run over one source file exits without an error of its own. Once `ci-runner` is fulfilled, the Stage
+  additionally needs the CI job below, with no separate Stage for it; with no CI yet, local adoption alone fulfils it.
 - **MR scope:** the dependency and the config with `testFramework` set to the target's framework (`pest` on a
-  Pest project) and `source` naming the code directories. No minimum, no CI job, no full run: a CI job with
-  nothing to fail on would only inform, and a target may add one itself.
+  Pest project) and `source` naming the code directories; the CI job and its script below; no minimum and no full run.
+  The plan measures in the target the test suite with coverage and one class with Infection, names both times in the
+  ticket's comment and estimates the job's run time from them.
+
+**The CI job.** On a merge request, with no threshold, never red: a maintainer sees that Infection ran and what it found.
+It mutates the classes the changed tests cover (`#[CoversClass]`) and the source files the merge request changes, which the
+target's script names (*The script*), handed to Infection as paths. It reuses the test job's coverage run where there is
+one (`--coverage`, `--skip-initial-tests`) and writes the selection and the counts of mutants generated, killed and
+escaped to its log and the job's summary; on GitHub Actions `--logger-github` shows the escaped faults in the merge
+request. No service outside the forge. A selection of nothing, though tests changed, is a warning in the summary:
+Infection itself exits green on an empty selection unless a minimum is set, and a green tick must not stand for a run that
+checked nothing.
+
+**The script.** The Stage's merge request writes it into the target, fitted to its test framework and CI; the target owns
+it afterwards, and the suite keeps no script that runs in a target. Contract: the base in; the test files added or
+modified since; their `#[CoversClass]` and `#[CoversMethod]` classes, resolved through the `use` lines; each class's file
+through the autoloader; plus the source files changed since the base; files out, one per line, an empty result stated. A
+changed test with no `#[CoversClass]` is named in the summary.
 
 ### `infection-minimum`
 

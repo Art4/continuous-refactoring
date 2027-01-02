@@ -417,7 +417,9 @@ the suite mutates that part's class alone and adds assertions where a fault esca
 the counts of mutants generated, killed and escaped, and the faults that are left, each with its reason.
 
 This is a tool for writing tests, not a gate: there is no score and no minimum, and a part is done at 100 % coverage as
-before. It costs run time, one class at a time and never the whole code. A minimum score over the whole suite is a
+before. It costs run time, one class at a time and never the whole code. So that you can see it ran, a CI job runs it on
+every merge request, on the classes the changed tests cover, shows the counts in its summary and never turns red; the
+ticket gives the run times measured in your project before you agree. A minimum score over the whole suite is a
 separate tool you ask for. If the longer runs are too much for your pipeline, decline the Infection Stage when its ticket
 is proposed; the coverage work goes on without it, and the merge request says so.
 
