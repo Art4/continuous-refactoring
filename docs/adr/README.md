@@ -4,7 +4,7 @@
 
 Every decision with the status its banner gives. *Superseded*: nothing of it holds; *superseded in part*: some of it holds, the banner says what; *amended*: it holds with the changes the later ADRs make; *in force*: unchanged.
 
-Superseded: 34 · Superseded in part: 24 · Amended: 26 · In force: 29
+Superseded: 34 · Superseded in part: 24 · Amended: 27 · In force: 29
 
 | ADR | Decision | Status | Changed by | Changes |
 | --- | --- | --- | --- | --- |
@@ -108,7 +108,7 @@ Superseded: 34 · Superseded in part: 24 · Amended: 26 · In force: 29
 | [0098](0098-a-scan-files-two-levels-of-a-chain.md) | A scan files two levels of a chain | in force |  | [0073](0073-a-run-is-a-chain-of-decision-points.md) |
 | [0099](0099-every-ticket-of-the-suite-carries-the-candidate-mark.md) | Every ticket of the suite carries the Candidate mark | amended | [0100](0100-the-suite-raises-test-coverage-to-100-percent.md) | [0074](0074-state-lives-in-the-tracker-found-by-search.md) |
 | [0100](0100-the-suite-raises-test-coverage-to-100-percent.md) | The suite raises test coverage to 100 % | amended | [0101](0101-infection-helps-reach-full-coverage.md), [0104](0104-the-coverage-stages-take-the-test-coverage-prefix.md), [0105](0105-small-tests-for-every-class.md) | [0099](0099-every-ticket-of-the-suite-carries-the-candidate-mark.md) |
-| [0101](0101-infection-helps-reach-full-coverage.md) | Infection helps reach full coverage; its minimum score is on request | in force |  | [0086](0086-tools-on-request.md), [0100](0100-the-suite-raises-test-coverage-to-100-percent.md) |
+| [0101](0101-infection-helps-reach-full-coverage.md) | Infection helps reach full coverage; its minimum score is on request | amended | [0114](0114-infection-is-visible-and-explained.md) | [0086](0086-tools-on-request.md), [0100](0100-the-suite-raises-test-coverage-to-100-percent.md) |
 | [0102](0102-a-strict-phpunit-configuration-in-three-stages.md) | A strict PHPUnit configuration in three Stages | in force |  | [0044](0044-coverage-floor-node.md), [0090](0090-coverage-metadata-stages.md) |
 | [0103](0103-phpstan-extensions-take-no-baseline.md) | PHPStan's PHPUnit extension and strict rules, taken in without a baseline | amended | [0108](0108-phpstan-analyses-the-tests.md) | [0084](0084-phpstan-levels-wait-for-rector-and-the-phpunit-set-is-guardrails.md) |
 | [0104](0104-the-coverage-stages-take-the-test-coverage-prefix.md) | The coverage Stages' slugs take the prefix `test-coverage-`; the Tool is `code-coverage` | in force |  | [0044](0044-coverage-floor-node.md), [0090](0090-coverage-metadata-stages.md), [0100](0100-the-suite-raises-test-coverage-to-100-percent.md) |
@@ -121,3 +121,4 @@ Superseded: 34 · Superseded in part: 24 · Amended: 26 · In force: 29
 | [0111](0111-security-fixes-bundled-and-the-scan-line-moves-on.md) | The security fixes are bundled, and the secret scan's line moves on | in force |  | [0106](0106-housekeeping-is-an-ideas-ticket-and-a-list-without-state.md) |
 | [0112](0112-ideas-are-noted-without-asking.md) | Ideas are noted without asking | in force |  | [0106](0106-housekeeping-is-an-ideas-ticket-and-a-list-without-state.md) |
 | [0113](0113-one-javascript-pack-with-conditions-on-its-stages.md) | One JavaScript Pack, with conditions on its Stages | in force |  |  |
+| [0114](0114-infection-is-visible-and-explained.md) | Infection is visible and explained; its minimum stays an open goal | in force |  | [0101](0101-infection-helps-reach-full-coverage.md) |
