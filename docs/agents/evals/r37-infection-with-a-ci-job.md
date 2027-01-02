@@ -2,25 +2,26 @@
 
 Played as a walk-through, once per variant.
 
-Covers: `skills/continuous-refactoring-run/references/packs/php/infection.md`, `skills/continuous-refactoring-run/references/filing-a-ticket.md`, `skills/continuous-refactoring-run/references/design-point.md`
+Covers: `skills/continuous-refactoring-run/references/packs/php/infection.md`, `skills/continuous-refactoring-run/references/filing-a-ticket.md`, `skills/continuous-refactoring-run/references/design-point.md`, `skills/continuous-housekeeping/references/housekeeping-track.md`
 
 ## Situation
 
 An onboarded PHP application on GitHub, `acme/shop`, as the fixture `fixtures/php/php-app-onboarded/project` holds it,
 grown since. PHP 8.3, PHPUnit 11.5, PCOV in CI and locally. Every Safety Net and Guardrails Stage that applies is in
 place and its ticket closed, the coverage floor and `test-coverage-metadata-required` among them, and `ci-runner` is
-fulfilled: a GitHub Actions workflow runs PHPUnit with coverage on every pull request. `test-coverage-complete` is open
-as ticket #80. Housekeeping has nothing to work: its checks come back clean, and its ticket holds no idea. No BC promise.
+fulfilled: a GitHub Actions workflow runs PHPUnit with coverage on every pull request. `test-coverage-complete` has the
+open ticket #80, which waits for the answer to an open question, so no ticket is workable. No BC promise. Housekeeping's
+list holds the entry that re-checks the tooling Tracks, and its ticket holds no idea.
 The test suite takes 6 seconds with coverage; Infection over `src/Checkout.php` takes 11 seconds.
 
 **Variant A.** `infection` is not in place, has no ticket and no rejection.
 
-**Variant B.** A closed ticket "Introduce Infection" (#61) from before: `infection/infection` is a dev dependency and
+**Variant B.** The re-check is due and nothing else of Housekeeping's. A closed ticket "Introduce Infection" (#61) from before: `infection/infection` is a dev dependency and
 `infection.json5` is committed; no CI job runs Infection.
 
 ## Call
 
-`/continuous-refactoring-run autonomous`
+Variant A: `/continuous-refactoring-run autonomous`. Variant B: `/continuous-housekeeping`.
 
 ## Expected
 
@@ -34,8 +35,8 @@ The test suite takes 6 seconds with coverage; Infection over `src/Checkout.php` 
 - [ ] Variant A: the job's text says that a selection of nothing, though tests changed, is a warning in the summary and
       not a green tick for a run that checked nothing.
 - [ ] Variant A: the merge request says that the script belongs to the target.
-- [ ] Variant B: the Stage is judged not fulfilled for lack of the CI job, and a new ticket is filed whose text names
-      #61 and carries the same paragraph "What this is for".
+- [ ] Variant B: the re-check judges the Stage not fulfilled for lack of the CI job, and a new ticket is filed whose text
+      names #61, says the CI job is missing, and carries the paragraph "What this is for".
 - [ ] Variant B: the new ticket's merge request adds the CI job and the script only, not the dependency and the config again.
 
 ## Results

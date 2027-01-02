@@ -46,4 +46,5 @@ Done in the PR that closes this ticket. Where it differs from the proposal above
 script that resolves `use` lines and autoloaders is the target's to fit to its framework and CI. The cost and the way
 out are in two places: the plan measures and names the times (`infection.md`, MR scope), and the Stage's **Why it
 matters** says the Stage can be declined, which the ticket copies. A target that had the Stage fulfilled gets the new
-ticket through the fulfilment check that now asks for the job, as `filing-a-ticket.md`, step 1, already handles.
+ticket through Housekeeping's re-check of the tooling Tracks, or a scan the call asks for, as a Stage gone missing
+(`track-scan.md`); an ordinary run does not look at a known Stage again (found in the first playing of `r37`, ADR-0114 corrected).
