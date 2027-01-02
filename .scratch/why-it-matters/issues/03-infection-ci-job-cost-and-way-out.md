@@ -2,7 +2,7 @@
 
 Type: task
 Status: open
-Blocked by: 05
+Blocked by: 05 (done)
 Source: the grilling of `02-infection-when-minimum-visibility.md`, 2027-01-02
 
 ## What to build

@@ -1,7 +1,7 @@
 # ADR: Infection is visible and explained, its minimum stays an open goal
 
 Type: task
-Status: open
+Status: done
 Source: the grilling of `02-infection-when-minimum-visibility.md`, 2027-01-02
 
 ## What to write
@@ -29,3 +29,7 @@ The ADR is in `docs/adr/` with banner and index regenerated (`scripts/adr_index.
 no other text changes.
 
 ## Comments
+
+## Resolution
+
+ADR-0114 (`docs/adr/0114-infection-is-visible-and-explained.md`) amends ADR-0101; its banner and the index are regenerated. Tickets 03 and 04 are unblocked.

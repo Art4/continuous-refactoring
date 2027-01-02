@@ -4,6 +4,8 @@
 > of its own, with no Opener.
 > Amends [ADR-0100](0100-the-suite-raises-test-coverage-to-100-percent.md): a coverage ticket's part judges its tests
 > by mutation testing where the target has it.
+> Amended by [ADR-0114](0114-infection-is-visible-and-explained.md): its Stage gets a CI job with no threshold, a part's
+> merge request names the command and counts, the ticket states the cost.
 
 A coverage ticket writes many characterization tests, and coverage counts what runs, not what is checked: a test
 without an assertion reaches 100 %. Infection was on request for lack of experience with it; the maintainer has
