@@ -1,7 +1,7 @@
 ---
 name: play-scenarios
 description: Play the suite's scenarios against this checkout — those a branch's changes cover, a named list, or all — each by a fresh player and judged by a fresh judge.
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # Play the scenarios
