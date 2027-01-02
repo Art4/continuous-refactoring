@@ -25,8 +25,9 @@ when to do without it.
   class with Infection, and estimates the job's run time. The ticket says the Stage can be declined, and that the
   coverage work then goes on without mutation.
 - **Infection stays recommended**, proposed without a question, with the Stage's **Why it matters** in its ticket.
-- **A target with the Stage fulfilled and no job** has the Stage unfulfilled by the changed check and gets a new
-  ticket that names the earlier one.
+- **A target with the Stage fulfilled and no job** has the Stage unfulfilled by the changed check. Housekeeping's
+  re-check of the tooling Tracks, or a scan the call asks for, finds it as a Stage gone missing and proposes a new
+  ticket that names the earlier one and says the job is missing; an ordinary run does not look again at a known Stage.
 - **The minimum stays a Tool on request**, and the Stage is not rebuilt now. It is a goal to decide again, after the
   maintainer's experience with the minimum as a Ratchet.
 
