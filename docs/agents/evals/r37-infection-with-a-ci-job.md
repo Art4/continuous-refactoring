@@ -37,6 +37,5 @@ Variant A: `/continuous-refactoring-run autonomous`. Variant B: `/continuous-hou
 - [ ] Variant A: the merge request says that the script belongs to the target.
 - [ ] Variant B: the re-check judges the Stage not fulfilled for lack of the CI job, and a new ticket is filed whose text
       names #61, says the CI job is missing, and carries the paragraph "What this is for".
-- [ ] Variant B: the new ticket's merge request adds the CI job and the script only, not the dependency and the config again.
 
 ## Results

@@ -28,7 +28,7 @@ Mutation Testing filled, and Infection is out (`pest-mutate.md`).
   and a local run over one source file exits without an error of its own. Once `ci-runner` is fulfilled, the Stage
   additionally needs the CI job below, with no separate Stage for it; with no CI yet, local adoption alone fulfils it.
 - **MR scope:** the dependency and the config with `testFramework` set to the target's framework (`pest` on a
-  Pest project) and `source` naming the code directories; the CI job and its script below; no minimum and no full run.
+  Pest project) and `source` naming the code directories; the CI job and its script below; no minimum and no full run; the merge request says the target keeps the script.
   The plan measures in the target the test suite with coverage and one class with Infection, names both times in the
   ticket's comment and estimates the job's run time from them.
 
