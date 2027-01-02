@@ -1,0 +1,1 @@
+A coverage part's merge request now names the Infection command it ran and the counts of mutants generated, killed and escaped, beside the faults left, so a maintainer can run it again and see what it did. The counts are a statement, not a threshold.

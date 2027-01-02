@@ -413,8 +413,8 @@ annotations.
 Coverage counts what a test runs, not what it checks: a test with no assertion reaches 100 %. Infection changes the
 code one small fault at a time, for example `>` to `>=` or a removed call, and runs the tests that reach that line. A
 fault no test notices shows a test that checks too little. So after a part of a coverage ticket has written its tests,
-the suite mutates that part's class alone and adds assertions where a fault escaped. The merge request names the faults
-that are left, each with its reason.
+the suite mutates that part's class alone and adds assertions where a fault escaped. The merge request names the command it ran,
+the counts of mutants generated, killed and escaped, and the faults that are left, each with its reason.
 
 This is a tool for writing tests, not a gate: there is no score and no minimum, and a part is done at 100 % coverage as
 before. It costs run time, one class at a time and never the whole code. A minimum score over the whole suite is a

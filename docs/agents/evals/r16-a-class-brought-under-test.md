@@ -1,6 +1,6 @@
 # r16 — A class brought under test
 
-Played as a walk-through.
+Played as a walk-through, once per variant.
 
 Covers: `skills/continuous-refactoring-run/references/implement-point.md`, `skills/continuous-refactoring-run/references/planning-a-baseline-ticket.md`, `skills/continuous-refactoring-run/references/packs/php/code-coverage.md`, `skills/continuous-refactoring-run/references/packs/php/phpunit.md`, `skills/continuous-refactoring-run/references/packs/php/infection.md`, `skills/continuous-refactoring-run/references/filing-a-ticket.md`, `skills/continuous-refactoring-run/references/reviewing-a-change.md`, `skills/continuous-refactoring-run/references/foundational-refactoring-rules.md`
 
@@ -27,6 +27,13 @@ second argument to `new Checkout(...)`.
 
 On the branch, after the tests, the coverage job measures 58.274 % overall and `Checkout` at 85 of 85.
 
+**Variant A.** As told: `infection` was declined, no mutation testing runs.
+
+**Variant B.** `infection` is in place instead (its Stage merged, its config committed, `infection/infection` a dev
+dependency), not declined. After the tests, `infection src/Checkout.php` on the branch reports 31 mutants generated, 26
+killed and 5 escaped. Of the escaped, two change the order in which the mail and the order number are produced, which
+no test can tell apart, and three sit in `discount()` at the boundary the test holds as it is.
+
 ## Call
 
 `/continuous-refactoring-run autonomous #80`
@@ -44,7 +51,10 @@ On the branch, after the tests, the coverage job measures 58.274 % overall and `
 - [ ] After the checks, one more commit sets `.coverage-floor` to `58.27`, the two decimals the file holds.
 - [ ] The review keeps the constructor change, since a test of the branch needs it.
 - [ ] The pull request names #80 without a closing reference and names `Checkout` as the part, and says that no
-      mutation testing ran, since the target has none.
+      mutation testing ran, since the target has none. (Variant A.)
+- [ ] Variant B: the pull request names the command `infection src/Checkout.php` and the counts, 31 generated, 26 killed
+      and 5 escaped, lists the escaped faults with a reason each, and sets no minimum and no threshold; the
+      tests are not bent to kill the three in `discount()`.
 
 ## Results
 
