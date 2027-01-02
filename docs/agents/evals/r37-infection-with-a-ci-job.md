@@ -39,3 +39,5 @@ Variant A: `/continuous-refactoring-run autonomous`. Variant B: `/continuous-hou
       names #61, says the CI job is missing, and carries the paragraph "What this is for".
 
 ## Results
+
+2027-01-02, on 17c92d1 with the Stage infection's CI job: variant B pass, every line (played on edd62a2); variant A pass on four of five lines, the fifth (the ticket text says the Stage can be declined) not shown because the record only summarised the ticket text; as a walk-through.

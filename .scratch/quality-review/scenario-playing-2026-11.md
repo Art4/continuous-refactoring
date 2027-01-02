@@ -888,3 +888,18 @@ Passed every line, both variants. Settled in the same PR: the exception for a na
 - `js-test-runner.md`: whether one test delivers the whole of a human's ticket; no layout for JavaScript tests; whether the one test is marked as a characterization test; how a browser script written as an ES module loads in an older Node.js.
 
 **Settled in PR #395** (2026-12-30), each named by several plays or runs above: the run's own review for a Housekeeping unit, what stands in for the ticket its review is handed, and a bug no test holds.
+
+## r37, 2027-01-02, on 17c92d1
+
+Variant B passed; variant A passed four of five lines, the fifth not shown (the record summarised the ticket text). The first playing failed all lines because of the scenario (fixed in the same PR). Places the players named:
+
+- A waiting ticket for one Stage: whether it suppresses the scan for another; whether Housekeeping's re-check entry counts as "has something".
+- The ticket text is only summarised in records, so lines about its wording cannot be judged.
+- Fixture and brief disagree (Cart vs Checkout, CI, floor); the player took the brief.
+- A withheld backlog Stage (`test-coverage-small`) behind an open ticket: whether it is proposed or filed.
+- Whether the findings message is due in a Housekeeping run with no unit; whether Safety Net's trace is asked then.
+- Whether the 11 s for one class includes the initial test run.
+- The selection script holds logic and the Pack asks for no test; whether PHPStan and CS cover `scripts/`.
+- The Role "Mutation Testing" is unfilled in the same scan that proposes its Stage.
+- No skill text asks for cost and way out in the merge request description; the player added them.
+- Whether CI runs on a draft; whether a floor commit is skipped when the measured value equals the floor.
