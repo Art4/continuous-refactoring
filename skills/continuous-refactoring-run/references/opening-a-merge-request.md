@@ -59,7 +59,7 @@ same → make it a draft now.
    far it was proved (read in the source, shown that the bad case cannot occur, run, reproduced), or that
    it is not proved and what a reviewer should check.
 5. Decisions of the plan, each in a sentence, with the ADR's path where one was committed.
-6. Where the Stage has a **Why it matters** (`tooling-model.md`) and the merge request does what its title does not show, such as mutating one class after new tests: one sentence from it on what that is for. A part that mutated names its command and counts (`packs/php/code-coverage.md`).
+6. Where the Stage has a **Why it matters** (`tooling-model.md`) and the merge request does what its title does not show, such as mutating one class after new tests: one sentence from it on what that is for. A part that mutated names its command and counts (`packs/php/code-coverage.md`). A merge request that adds a script or config to the target says the target keeps it and may change it.
 7. An entry this branch added to the Housekeeping list, in one line; where the branch created the list,
    say that too.
 
