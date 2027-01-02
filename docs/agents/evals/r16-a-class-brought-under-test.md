@@ -70,3 +70,5 @@ not give. With the line added to the situation, on 1524bc6 and on 75c4215: pass,
 2026-12-18, on daa5044 with Infection declined and the README's line missing: pass, every line, as a walk-through.
 
 2026-12-19, on 2c9e7f8 with the clean-up of the December plays: pass, every line, as a walk-through.
+
+2027-01-02, with the counts of a part's Infection run in its merge request: variant A on 741f6fe, pass, every line, as a walk-through. Variant B on 741f6fe failed one line, the scenario's fault (it kept the three faults in `discount()` escaped although the skill asks for an assertion that kills them); after the correction, on 608ad98: pass, every line, as a walk-through. The two escaped faults got one shared reason in the description, which the judge counted as a reason each.
