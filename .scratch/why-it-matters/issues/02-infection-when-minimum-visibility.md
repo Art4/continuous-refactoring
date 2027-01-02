@@ -1,10 +1,10 @@
 # Infection: when, with or without its minimum, and how a maintainer sees it ran
 
 Type: grilling
-Status: open
+Status: done
 Related: `01-why-it-matters-for-maintainers.md`
 
-Not settled. The maintainer is still thinking it through; a grilling round comes before any change.
+Grilled 2027-01-02; see *Resolution*.
 
 ## What is there today
 
@@ -125,3 +125,22 @@ show the order of magnitude, not a promise for a target.
 - If the answers move ADR-0101, a new ADR amends it; nothing in the Pack changes before that.
 
 ## Comments
+
+## Resolution
+
+Decided in a grilling of four questions, then two rounds, all answered as recommended:
+
+- The Stage `infection` gets a CI job with no threshold, never red: the classes of the changed tests plus the changed
+  source, the selection and the counts in the job's log and summary, the forge's own output where Infection has it
+  (`--logger-github`), no external service. An empty selection warns. The script that derives the classes from the tests
+  is written into the target by the Stage's merge request, owned by the target, with a template in the Pack.
+- A coverage part's merge request names the Infection command and its counts (generated, killed, escaped), with no
+  threshold.
+- The ticket for the Stage states the cost, measured in the target (the suite with coverage, one class with Infection),
+  and that the Stage can be declined, the coverage work then going on without mutation.
+- Infection stays recommended; an Opener stays rejected. A target with the Stage fulfilled and no job gets a new ticket.
+- The minimum stays on request, the Stage is not rebuilt now; the minimum as a default is decided again after the
+  maintainer's experience, and whether Covered MSI comes early is open (still to see: what Infection mutates without
+  `--with-uncovered`). `pest --mutate` is a later ticket.
+- Done in three tickets: `05` the ADR (first), `03` the CI job, cost and way out, `04` the counts in the merge request.
+  Ticket 01's pilot merged before (PR #401).
